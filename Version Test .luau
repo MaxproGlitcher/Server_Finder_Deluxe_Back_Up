@@ -910,7 +910,7 @@ currentServerTitle.Text = "Current Server"
 currentServerTitle.ZIndex = 30
 
 local currentServerInfo = Instance.new("TextLabel", headerFrame)
-currentServerInfo.Size = UDim2.new(1, -20, 0, 55)
+currentServerInfo.Size = UDim2.new(1, -230, 0, 55)
 currentServerInfo.Position = UDim2.new(0, 10, 0, 22)
 currentServerInfo.BackgroundTransparency = 1
 currentServerInfo.TextColor3 = Color3.fromRGB(255, 255, 255)
@@ -1747,7 +1747,7 @@ versionLabel = Instance.new("TextLabel", mainFrame)
 versionLabel.Size = UDim2.new(0, 150, 0, 25)
 versionLabel.Position = UDim2.new(0, 10, 0, 8)
 versionLabel.BackgroundTransparency = 1
-versionLabel.Text = "v8.3"
+versionLabel.Text = "v8.4"
 versionLabel.Font = Enum.Font.Ubuntu
 versionLabel.TextSize = 16
 versionLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
@@ -1767,10 +1767,10 @@ local allServers = {}
 -- ════════════════════════════════════════
 
 bestLatencyBtn = Instance.new("TextButton")
-bestLatencyBtn.Parent = mainFrame
-bestLatencyBtn.AnchorPoint = Vector2.new(0.5,0.5)
-bestLatencyBtn.Size = UDim2.new(0,100,0,30)
-bestLatencyBtn.Position = UDim2.new(1, -69, 0, 110)
+bestLatencyBtn.Parent = headerFrame
+bestLatencyBtn.AnchorPoint = Vector2.new(1, 1)
+bestLatencyBtn.Size = UDim2.new(0, 100, 0, 26)
+bestLatencyBtn.Position = UDim2.new(1, -10, 1, -6)
 
 bestLatencyBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
 bestLatencyBtn.BorderSizePixel = 0
@@ -1804,10 +1804,10 @@ end)
 
 
 historyBtn = Instance.new("TextButton")
-historyBtn.Parent = mainFrame
-historyBtn.AnchorPoint = Vector2.new(0.5,0.5)
-historyBtn.Size = UDim2.new(0,110,0,30)
-historyBtn.Position = UDim2.new(1, -190, 0, 110)
+historyBtn.Parent = headerFrame
+historyBtn.AnchorPoint = Vector2.new(1, 1)
+historyBtn.Size = UDim2.new(0, 110, 0, 26)
+historyBtn.Position = UDim2.new(1, -120, 1, -6)
 historyBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
 historyBtn.BorderSizePixel = 0
 historyBtn.Text = "History Servers"
@@ -1826,10 +1826,10 @@ clickSoundHistory.PlayOnRemove = false
 
 
 backFromHistoryBtn = Instance.new("TextButton")
-backFromHistoryBtn.Parent = mainFrame
-backFromHistoryBtn.AnchorPoint = Vector2.new(0.5,0.5)
-backFromHistoryBtn.Size = UDim2.new(0,100,0,30)
-backFromHistoryBtn.Position = UDim2.new(1, -69, 0, 110)
+backFromHistoryBtn.Parent = headerFrame
+backFromHistoryBtn.AnchorPoint = Vector2.new(1, 1)
+backFromHistoryBtn.Size = UDim2.new(0, 100, 0, 26)
+backFromHistoryBtn.Position = UDim2.new(1, -10, 1, -6)
 backFromHistoryBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
 backFromHistoryBtn.BorderSizePixel = 0
 backFromHistoryBtn.Text = "Back"
@@ -1849,10 +1849,10 @@ clickSoundBack.PlayOnRemove = false
 
 
 refreshHistoryBtn = Instance.new("TextButton")
-refreshHistoryBtn.Parent = mainFrame
-refreshHistoryBtn.AnchorPoint = Vector2.new(0.5,0.5)
-refreshHistoryBtn.Size = UDim2.new(0,110,0,30)
-refreshHistoryBtn.Position = UDim2.new(1, -190, 0, 110)
+refreshHistoryBtn.Parent = headerFrame
+refreshHistoryBtn.AnchorPoint = Vector2.new(1, 1)
+refreshHistoryBtn.Size = UDim2.new(0, 110, 0, 26)
+refreshHistoryBtn.Position = UDim2.new(1, -120, 1, -6)
 refreshHistoryBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
 refreshHistoryBtn.BorderSizePixel = 0
 refreshHistoryBtn.Text = "Refresh History"
@@ -2993,29 +2993,7 @@ local function toggleGuiSize()
             maxPlayersBtn.Position = UDim2.new(0.5, -235, 0.5, -224)
         end
 
-		if bestLatencyBtn then
-           bestLatencyBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-           bestLatencyBtn.Size = UDim2.new(0, 100, 0, 30)
-           bestLatencyBtn.Position = UDim2.new(1, -69, 0, 110)
-       end
-
-		if historyBtn then
-           historyBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-           historyBtn.Size = UDim2.new(0, 110, 0, 30)
-           historyBtn.Position = UDim2.new(1, -190, 0, 110)
-       end
-
-		if backFromHistoryBtn then
-           backFromHistoryBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-           backFromHistoryBtn.Size = UDim2.new(0, 100, 0, 30)
-           backFromHistoryBtn.Position = UDim2.new(1, -69, 0, 110)
-       end
-
-		if refreshHistoryBtn then
-           refreshHistoryBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-           refreshHistoryBtn.Size = UDim2.new(0, 110, 0, 30)
-           refreshHistoryBtn.Position = UDim2.new(1, -190, 0, 110)
-       end
+		-- History / Best Latency / Back / Refresh are parented to headerFrame (auto-align)
    
     else
         
@@ -3061,29 +3039,7 @@ local function toggleGuiSize()
            lowPlayersBtn.Position = UDim2.new(0, 112, 0, 20)
         end
 
-		if bestLatencyBtn then
-           bestLatencyBtn.AnchorPoint = Vector2.new(1, 0)
-           bestLatencyBtn.Size = UDim2.new(0, 100, 0, 30)
-           bestLatencyBtn.Position = UDim2.new(1, -15, 0, 85)
-        end
-
-		if historyBtn then
-           historyBtn.AnchorPoint = Vector2.new(1, 0)
-           historyBtn.Size = UDim2.new(0, 110, 0, 30)
-           historyBtn.Position = UDim2.new(1, -130, 0, 85)
-        end
-
-		if backFromHistoryBtn then
-           backFromHistoryBtn.AnchorPoint = Vector2.new(1, 0)
-           backFromHistoryBtn.Size = UDim2.new(0, 100, 0, 30)
-           backFromHistoryBtn.Position = UDim2.new(1, -15, 0, 85)
-        end
-
-		if refreshHistoryBtn then
-           refreshHistoryBtn.AnchorPoint = Vector2.new(1, 0)
-           refreshHistoryBtn.Size = UDim2.new(0, 110, 0, 30)
-           refreshHistoryBtn.Position = UDim2.new(1, -130, 0, 85)
-        end
+		-- History / Best Latency / Back / Refresh are parented to headerFrame (auto-align)
 
         if resizeButton then
             resizeButton.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -3140,7 +3096,7 @@ Modules.print = function(color, text, size)
 	print(Text)
 end
 
-local version = "8.3"
+local version = "8.4"
 
 local translations = {
 	["fr"] = {
