@@ -14,9 +14,6 @@
 loadstring(game:HttpGet("https://raw.githubusercontent.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/refs/heads/main/.luau"))()
 ```
 
-![image atl](https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/blob/5c06c80b6d1f2a10601410389e2092eca3a8b817/Server%20Finder%20Deluxe%20Logo%20Update.jpg)
-
-
 # Server Finder Deluxe Back Up
 
 # Official New Version Announcement
@@ -31,7 +28,7 @@ To continue the project safely, **Server Finder Deluxe Back Up** is now the **on
 
 # About This Version
 
-#**Server Finder Deluxe Back Up** is the official continuation of the original project, maintained and developed by **MaxproGlitcher**.
+#**Server Finder Deluxe Back Up** is the official continuation of the original project, maintained and developed by **MaxproGlitcher and Claude AI**.
 
 # This repository is the trusted source for:
 
@@ -123,12 +120,5 @@ The priority of **Server Finder Deluxe Back Up** is simple:
 
 **Providing a transparent, safe, and trusted experience for the community.**
 
-**Created and maintained by MaxproGlitcher**
-
-
-
-![image atl](https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/blob/371af49781e77c66890e840f395cd8eeedc5818a/Logo%20m%C3%A9tallique%20de%20Server%20Finder%20Deluxe.png)
-
-
-
+**Created and maintained by MaxproGlitcher and Claude AI**
 
