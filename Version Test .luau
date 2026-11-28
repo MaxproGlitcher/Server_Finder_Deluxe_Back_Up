@@ -882,7 +882,21 @@ headerFrame.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
 headerFrame.BorderSizePixel = 0
 headerFrame.ZIndex = 30
 
+local headerCorner = Instance.new("UICorner")
+headerCorner.CornerRadius = UDim.new(0, 8)
+headerCorner.Parent = headerFrame
+
+-- Séparateur visuel entre Current Server et la liste
+local separator = Instance.new("Frame", mainFrame)
+separator.Name = "SFD_Separator"
+separator.Size = UDim2.new(1, -40, 0, 1)
+separator.Position = UDim2.new(0, 20, 0, 134)
+separator.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
+separator.BorderSizePixel = 0
+separator.ZIndex = 31
+
 headerFrame.Visible = false
+separator.Visible = false
 
 local currentServerTitle = Instance.new("TextLabel", headerFrame)
 currentServerTitle.Size = UDim2.new(1, -20, 0, 18)
@@ -1733,7 +1747,7 @@ versionLabel = Instance.new("TextLabel", mainFrame)
 versionLabel.Size = UDim2.new(0, 150, 0, 25)
 versionLabel.Position = UDim2.new(0, 10, 0, 8)
 versionLabel.BackgroundTransparency = 1
-versionLabel.Text = "v8.2"
+versionLabel.Text = "v8.3"
 versionLabel.Font = Enum.Font.Ubuntu
 versionLabel.TextSize = 16
 versionLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
@@ -1741,6 +1755,12 @@ versionLabel.TextXAlignment = Enum.TextXAlignment.Left
 versionLabel.ZIndex = 16
 
 --------------------------------------------------------------------------------------------------------------------
+
+
+local historyServers = {}
+local historyById = {}
+local isHistoryMode = false
+local allServers = {}
 
 -- ════════════════════════════════════════
 --    (Button bestLatencyBtn)
@@ -1780,6 +1800,107 @@ bestLatencyBtn.MouseButton1Click:Connect(function()
 	if not ok then
 		warn("Error while searching for Best Latency:", err)
 	end
+end)
+
+
+historyBtn = Instance.new("TextButton")
+historyBtn.Parent = mainFrame
+historyBtn.AnchorPoint = Vector2.new(0.5,0.5)
+historyBtn.Size = UDim2.new(0,110,0,30)
+historyBtn.Position = UDim2.new(1, -190, 0, 110)
+historyBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
+historyBtn.BorderSizePixel = 0
+historyBtn.Text = "History Servers"
+historyBtn.Font = Enum.Font.Ubuntu
+historyBtn.TextSize = 14
+historyBtn.TextColor3 = Color3.fromRGB(255,255,255)
+historyBtn.ZIndex = 35
+
+local historyCorner = Instance.new("UICorner")
+historyCorner.Parent = historyBtn
+
+local clickSoundHistory = Instance.new("Sound", historyBtn)
+clickSoundHistory.SoundId = "rbxassetid://9120093264"
+clickSoundHistory.Volume = 1
+clickSoundHistory.PlayOnRemove = false
+
+
+backFromHistoryBtn = Instance.new("TextButton")
+backFromHistoryBtn.Parent = mainFrame
+backFromHistoryBtn.AnchorPoint = Vector2.new(0.5,0.5)
+backFromHistoryBtn.Size = UDim2.new(0,100,0,30)
+backFromHistoryBtn.Position = UDim2.new(1, -69, 0, 110)
+backFromHistoryBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
+backFromHistoryBtn.BorderSizePixel = 0
+backFromHistoryBtn.Text = "Back"
+backFromHistoryBtn.Font = Enum.Font.Ubuntu
+backFromHistoryBtn.TextSize = 14
+backFromHistoryBtn.TextColor3 = Color3.fromRGB(255,255,255)
+backFromHistoryBtn.ZIndex = 35
+backFromHistoryBtn.Visible = false
+
+local backCorner = Instance.new("UICorner")
+backCorner.Parent = backFromHistoryBtn
+
+local clickSoundBack = Instance.new("Sound", backFromHistoryBtn)
+clickSoundBack.SoundId = "rbxassetid://9120093264"
+clickSoundBack.Volume = 1
+clickSoundBack.PlayOnRemove = false
+
+
+refreshHistoryBtn = Instance.new("TextButton")
+refreshHistoryBtn.Parent = mainFrame
+refreshHistoryBtn.AnchorPoint = Vector2.new(0.5,0.5)
+refreshHistoryBtn.Size = UDim2.new(0,110,0,30)
+refreshHistoryBtn.Position = UDim2.new(1, -190, 0, 110)
+refreshHistoryBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
+refreshHistoryBtn.BorderSizePixel = 0
+refreshHistoryBtn.Text = "Refresh History"
+refreshHistoryBtn.Font = Enum.Font.Ubuntu
+refreshHistoryBtn.TextSize = 14
+refreshHistoryBtn.TextColor3 = Color3.fromRGB(255,255,255)
+refreshHistoryBtn.ZIndex = 35
+refreshHistoryBtn.Visible = false
+
+local refreshHistCorner = Instance.new("UICorner")
+refreshHistCorner.Parent = refreshHistoryBtn
+
+local clickSoundRefreshHist = Instance.new("Sound", refreshHistoryBtn)
+clickSoundRefreshHist.SoundId = "rbxassetid://9120093264"
+clickSoundRefreshHist.Volume = 1
+clickSoundRefreshHist.PlayOnRemove = false
+
+local function enterHistoryMode()
+	isHistoryMode = true
+	bestLatencyBtn.Visible = false
+	historyBtn.Visible = false
+	backFromHistoryBtn.Visible = true
+	refreshHistoryBtn.Visible = true
+	updateServerList(historyServers)
+end
+
+local function exitHistoryMode()
+	isHistoryMode = false
+	bestLatencyBtn.Visible = true
+	historyBtn.Visible = true
+	backFromHistoryBtn.Visible = false
+	refreshHistoryBtn.Visible = false
+	updateServerList(allServers)
+end
+
+historyBtn.MouseButton1Click:Connect(function()
+	pcall(function() clickSoundHistory:Play() end)
+	enterHistoryMode()
+end)
+
+backFromHistoryBtn.MouseButton1Click:Connect(function()
+	pcall(function() clickSoundBack:Play() end)
+	exitHistoryMode()
+end)
+
+refreshHistoryBtn.MouseButton1Click:Connect(function()
+	pcall(function() clickSoundRefreshHist:Play() end)
+	updateServerList(historyServers)
 end)
 
 --------------------------------------------------------------------------------------------------------------------
@@ -1823,6 +1944,7 @@ scrollFrame.InputEnded:Connect(function(input)
 end)
 
 headerFrame.Visible = true
+if separator then separator.Visible = true end
 
 
 --------------------------------------------------------------------------------------------------------------------
@@ -1862,6 +1984,8 @@ print(GetTotalPlayers(game.PlaceId))
 
 local posChange = 8
 local serverFrames = {}
+local cachedTotalPlayers = "Loading..."
+
 
 -- ════════════════════════════════════════════════════
 --   (Récupération des Serveurs (API v1) / BestLacency)
@@ -2134,7 +2258,6 @@ end
 --     (Global/Servers/FPS/PING)
 -- ════════════════════════════════════════
 
-local allServers = {}
 local fpsCheckInterval = 1
 local minFPS = 21
 local maxPing = 350 -- au-dessus de ça on passe en mode fluide
@@ -2241,7 +2364,26 @@ end)
         end
 
         allServers = allServersFlat
-        updateServerList(allServers)
+
+        for _, s in ipairs(allServersFlat) do
+            if s.id and not historyById[s.id] then
+                historyById[s.id] = true
+                table.insert(historyServers, {
+                    id = s.id,
+                    playing = s.playing,
+                    maxPlayers = s.maxPlayers,
+                    ping = s.ping,
+                    fps = s.fps,
+                    timeObtained = s.timeObtained or formatTime()
+                })
+            end
+        end
+
+        if isHistoryMode then
+            updateServerList(historyServers)
+        else
+            updateServerList(allServers)
+        end
     else
         warn("No server found or API error.")
         showErrorTween()
@@ -2514,7 +2656,8 @@ lowPlayersBtn.MouseButton1Click:Connect(function()
 	end
 
 	local ok, err = pcall(function()
-		local sorted = sortServers(allServers, "lowPlayers")
+		local source = isHistoryMode and historyServers or allServers
+		local sorted = sortServers(source, "lowPlayers")
 		updateServerList(sorted)
 	end)
 	if not ok then
@@ -2531,7 +2674,8 @@ maxPlayersBtn.MouseButton1Click:Connect(function()
 	end
 
 	local ok, err = pcall(function()
-		local sorted = sortServers(allServers, "maxPlayers")
+		local source = isHistoryMode and historyServers or allServers
+		local sorted = sortServers(source, "maxPlayers")
 		updateServerList(sorted)
 	end)
 	if not ok then
@@ -2808,6 +2952,11 @@ local function toggleGuiSize()
         headerFrame.Size = UDim2.new(1, -20, 0, 80)
         headerFrame.Position = UDim2.new(0, 10, 0, 50)
 
+        if separator then
+            separator.Size = UDim2.new(1, -40, 0, 1)
+            separator.Position = UDim2.new(0, 20, 0, 134)
+        end
+
         if refreshBtn then
             refreshBtn.AnchorPoint = Vector2.new(0.5, 0.5)
             refreshBtn.Size = UDim2.new(0, 47, 0, 47)
@@ -2849,6 +2998,24 @@ local function toggleGuiSize()
            bestLatencyBtn.Size = UDim2.new(0, 100, 0, 30)
            bestLatencyBtn.Position = UDim2.new(1, -69, 0, 110)
        end
+
+		if historyBtn then
+           historyBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+           historyBtn.Size = UDim2.new(0, 110, 0, 30)
+           historyBtn.Position = UDim2.new(1, -190, 0, 110)
+       end
+
+		if backFromHistoryBtn then
+           backFromHistoryBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+           backFromHistoryBtn.Size = UDim2.new(0, 100, 0, 30)
+           backFromHistoryBtn.Position = UDim2.new(1, -69, 0, 110)
+       end
+
+		if refreshHistoryBtn then
+           refreshHistoryBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+           refreshHistoryBtn.Size = UDim2.new(0, 110, 0, 30)
+           refreshHistoryBtn.Position = UDim2.new(1, -190, 0, 110)
+       end
    
     else
         
@@ -2858,6 +3025,11 @@ local function toggleGuiSize()
 
         headerFrame.Size = UDim2.new(1, -10, 0, 80)
         headerFrame.Position = UDim2.new(0, 5, 0, 40)
+
+        if separator then
+            separator.Size = UDim2.new(1, -30, 0, 1)
+            separator.Position = UDim2.new(0, 15, 0, 124)
+        end
 
         if refreshBtn then
             refreshBtn.Position = UDim2.new(0.5, 225, 0.5, -175)
@@ -2893,6 +3065,24 @@ local function toggleGuiSize()
            bestLatencyBtn.AnchorPoint = Vector2.new(1, 0)
            bestLatencyBtn.Size = UDim2.new(0, 100, 0, 30)
            bestLatencyBtn.Position = UDim2.new(1, -15, 0, 85)
+        end
+
+		if historyBtn then
+           historyBtn.AnchorPoint = Vector2.new(1, 0)
+           historyBtn.Size = UDim2.new(0, 110, 0, 30)
+           historyBtn.Position = UDim2.new(1, -130, 0, 85)
+        end
+
+		if backFromHistoryBtn then
+           backFromHistoryBtn.AnchorPoint = Vector2.new(1, 0)
+           backFromHistoryBtn.Size = UDim2.new(0, 100, 0, 30)
+           backFromHistoryBtn.Position = UDim2.new(1, -15, 0, 85)
+        end
+
+		if refreshHistoryBtn then
+           refreshHistoryBtn.AnchorPoint = Vector2.new(1, 0)
+           refreshHistoryBtn.Size = UDim2.new(0, 110, 0, 30)
+           refreshHistoryBtn.Position = UDim2.new(1, -130, 0, 85)
         end
 
         if resizeButton then
@@ -2950,7 +3140,7 @@ Modules.print = function(color, text, size)
 	print(Text)
 end
 
-local version = "8.2"
+local version = "8.3"
 
 local translations = {
 	["fr"] = {
