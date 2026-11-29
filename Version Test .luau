@@ -886,7 +886,7 @@ local headerCorner = Instance.new("UICorner")
 headerCorner.CornerRadius = UDim.new(0, 8)
 headerCorner.Parent = headerFrame
 
--- Séparateur visuel entre Current Server et la liste
+
 local separator = Instance.new("Frame", mainFrame)
 separator.Name = "SFD_Separator"
 separator.Size = UDim2.new(1, -40, 0, 1)
@@ -1803,6 +1803,54 @@ bestLatencyBtn.MouseButton1Click:Connect(function()
 end)
 
 
+local historyServers = {}
+local historyById = {}
+local isHistoryMode = false
+local allServers = {}
+
+-- ════════════════════════════════════════
+--    (Button bestLatencyBtn)
+-- ════════════════════════════════════════
+
+bestLatencyBtn = Instance.new("TextButton")
+bestLatencyBtn.Parent = headerFrame
+bestLatencyBtn.AnchorPoint = Vector2.new(1, 1)
+bestLatencyBtn.Size = UDim2.new(0, 100, 0, 26)
+bestLatencyBtn.Position = UDim2.new(1, -10, 1, -6)
+
+bestLatencyBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
+bestLatencyBtn.BorderSizePixel = 0
+bestLatencyBtn.Text = "Best Latency"
+bestLatencyBtn.Font = Enum.Font.Ubuntu
+bestLatencyBtn.TextSize = 14
+bestLatencyBtn.TextColor3 = Color3.fromRGB(255,255,255)
+bestLatencyBtn.ZIndex = 35
+
+bestCorner = Instance.new("UICorner")
+bestCorner.Parent = bestLatencyBtn
+
+local clickSound = Instance.new("Sound", bestLatencyBtn)
+clickSound.SoundId = "rbxassetid://9120093264"
+clickSound.Volume = 1
+clickSound.PlayOnRemove = false
+
+bestLatencyBtn.MouseButton1Click:Connect(function()
+	local soundOk, soundErr = pcall(function()
+		clickSound:Play()
+	end)
+	if not soundOk then
+		warn("Error playing Best Latency click sound:", soundErr)
+	end
+
+	local ok, err = pcall(function()
+		refreshServers("BestLatency")
+	end)
+	if not ok then
+		warn("Error while searching for Best Latency:", err)
+	end
+end)
+
+
 historyBtn = Instance.new("TextButton")
 historyBtn.Parent = headerFrame
 historyBtn.AnchorPoint = Vector2.new(1, 1)
@@ -2324,72 +2372,76 @@ end
 
 
 function refreshServers(orderBy)
+	task.spawn(function()
+		success, result = pcall(function()
+			return GetTotalPlayers(game.PlaceId)
+		end)
 
-task.spawn(function()
-    local success, result = pcall(function()
-        return GetTotalPlayers(game.PlaceId)
-    end)
+		if success and result then
+			cachedTotalPlayers = result
+		else
+			cachedTotalPlayers = "N/A"
+			warn("Unable to retrieve the total number of players :", result)
+		end
+	end)
 
-    if success and result then
-        cachedTotalPlayers = result
-    else
-        cachedTotalPlayers = "N/A"
-        warn("Unable to retrieve the total number of players :", result)
-    end
-end)
+	ok, servers = pcall(GetAllServers, game.PlaceId, orderBy)
 
-     local ok, servers = pcall(GetAllServers, game.PlaceId, orderBy)
+	if typeof(servers) == "table" and #servers > 0 then
+		allServersFlat = {}
 
-    if typeof(servers) == "table" and #servers > 0 then
-        local allServersFlat = {}
+		success, err = pcall(function()
+			for _, batch in ipairs(servers) do
+				for _, s in ipairs(batch) do
+					table.insert(allServersFlat, {
+						id = s.id,
+						playing = s.playing,
+						maxPlayers = s.maxPlayers,
+						ping = s.ping,
+						fps = s.fps,
+						timeObtained = formatTime()
+					})
+				end
+			end
+		end)
 
-        local success, err = pcall(function()
-            for _, batch in ipairs(servers) do
-                for _, s in ipairs(batch) do
-                    table.insert(allServersFlat, {
-                        id = s.id,
-                        playing = s.playing,
-                        maxPlayers = s.maxPlayers,
-                        ping = s.ping,
-                        fps = s.fps,
-                        timeObtained = formatTime()
-                    })
-                end
-            end
-        end)
+		if not success then
+			warn("Flatten error:", err)
+			return
+		end
 
-        if not success then
-            warn("Flatten error:", err)
-            return
-        end
+		allServers = allServersFlat
 
-        allServers = allServersFlat
+		successHist, errHist = pcall(function()
+			for _, s in ipairs(allServersFlat) do
+				if s.id and not historyById[s.id] then
+					historyById[s.id] = true
+					table.insert(historyServers, {
+						id = s.id,
+						playing = s.playing,
+						maxPlayers = s.maxPlayers,
+						ping = s.ping,
+						fps = s.fps,
+						timeObtained = s.timeObtained or formatTime()
+					})
+				end
+			end
+		end)
 
-        for _, s in ipairs(allServersFlat) do
-            if s.id and not historyById[s.id] then
-                historyById[s.id] = true
-                table.insert(historyServers, {
-                    id = s.id,
-                    playing = s.playing,
-                    maxPlayers = s.maxPlayers,
-                    ping = s.ping,
-                    fps = s.fps,
-                    timeObtained = s.timeObtained or formatTime()
-                })
-            end
-        end
+		if not successHist then
+			warn("History insert error:", errHist)
+		end
 
-        if isHistoryMode then
-            updateServerList(historyServers)
-        else
-            updateServerList(allServers)
-        end
-    else
-        warn("No server found or API error.")
-        showErrorTween()
-    end
+		if isHistoryMode then
+			updateServerList(historyServers)
+		else
+			updateServerList(allServers)
+		end
+	else
+		warn("No server found or API error.")
+		showErrorTween()
+	end
 end
-
 
 
 refreshServers()
@@ -2993,7 +3045,7 @@ local function toggleGuiSize()
             maxPlayersBtn.Position = UDim2.new(0.5, -235, 0.5, -224)
         end
 
-		-- History / Best Latency / Back / Refresh are parented to headerFrame (auto-align)
+		
    
     else
         
@@ -3039,7 +3091,7 @@ local function toggleGuiSize()
            lowPlayersBtn.Position = UDim2.new(0, 112, 0, 20)
         end
 
-		-- History / Best Latency / Back / Refresh are parented to headerFrame (auto-align)
+		
 
         if resizeButton then
             resizeButton.AnchorPoint = Vector2.new(0.5, 0.5)
