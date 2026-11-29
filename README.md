@@ -98,6 +98,16 @@ The **BestLatency** functionality is designed to help users find public servers 
 
 Server Finder Deluxe Back Up is focused on providing a fast, transparent, and reliable way to search and analyze public Roblox servers.
 
+# Server History
+
+Server Finder Deluxe Back Up now includes a new **History Servers** feature.
+
+This option allows users to access previously discovered servers through a server history system.
+
+The feature makes it easier to review previously found public servers without having to perform a new search every time.
+
+**History Servers** adds another layer of convenience to Server Finder Deluxe Back Up, making server discovery and management even more efficient.
+
 # Privacy Commitment
 
 #1**Server Finder Deluxe Back Up does not collect any personal information.**
