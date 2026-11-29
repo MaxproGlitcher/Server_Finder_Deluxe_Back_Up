@@ -14,7 +14,9 @@
 loadstring(game:HttpGet("https://raw.githubusercontent.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/refs/heads/main/.luau"))()
 ```
 
-![image atl](https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/blob/cb7b9d44f180da45ef17f5aa08117f8fe48b4566/Server%20Finder%20Deluxe%20Logo%20Updated.jpg)
+![image atl](https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/blob/bdd3906bfc69ebffb31a00b7eb07a9fa3c78f34d/Server%20Finder%20Deluxe%20Logo%20.jpg)
+
+
 
 
 # Server Finder Deluxe Back Up
