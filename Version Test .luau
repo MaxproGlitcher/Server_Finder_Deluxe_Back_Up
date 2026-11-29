@@ -1803,54 +1803,6 @@ bestLatencyBtn.MouseButton1Click:Connect(function()
 end)
 
 
-local historyServers = {}
-local historyById = {}
-local isHistoryMode = false
-local allServers = {}
-
--- ════════════════════════════════════════
---    (Button bestLatencyBtn)
--- ════════════════════════════════════════
-
-bestLatencyBtn = Instance.new("TextButton")
-bestLatencyBtn.Parent = headerFrame
-bestLatencyBtn.AnchorPoint = Vector2.new(1, 1)
-bestLatencyBtn.Size = UDim2.new(0, 100, 0, 26)
-bestLatencyBtn.Position = UDim2.new(1, -10, 1, -6)
-
-bestLatencyBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
-bestLatencyBtn.BorderSizePixel = 0
-bestLatencyBtn.Text = "Best Latency"
-bestLatencyBtn.Font = Enum.Font.Ubuntu
-bestLatencyBtn.TextSize = 14
-bestLatencyBtn.TextColor3 = Color3.fromRGB(255,255,255)
-bestLatencyBtn.ZIndex = 35
-
-bestCorner = Instance.new("UICorner")
-bestCorner.Parent = bestLatencyBtn
-
-local clickSound = Instance.new("Sound", bestLatencyBtn)
-clickSound.SoundId = "rbxassetid://9120093264"
-clickSound.Volume = 1
-clickSound.PlayOnRemove = false
-
-bestLatencyBtn.MouseButton1Click:Connect(function()
-	local soundOk, soundErr = pcall(function()
-		clickSound:Play()
-	end)
-	if not soundOk then
-		warn("Error playing Best Latency click sound:", soundErr)
-	end
-
-	local ok, err = pcall(function()
-		refreshServers("BestLatency")
-	end)
-	if not ok then
-		warn("Error while searching for Best Latency:", err)
-	end
-end)
-
-
 historyBtn = Instance.new("TextButton")
 historyBtn.Parent = headerFrame
 historyBtn.AnchorPoint = Vector2.new(1, 1)
@@ -2308,7 +2260,7 @@ end
 
 local fpsCheckInterval = 1
 local minFPS = 21
-local maxPing = 350 -- au-dessus de ça on passe en mode fluide
+local maxPing = 350 
 local smoothMode = false
 
 -- FPS Calculateurs
@@ -2320,13 +2272,13 @@ RunService.RenderStepped:Connect(function()
 	frames += 1
 	if tick() - lastTime >= fpsCheckInterval then
 		local fps = frames / (tick() - lastTime)
-		smoothMode = fps < minFPS -- si FPS trop bas, mode fluide
+		smoothMode = fps < minFPS 
 		frames = 0
 		lastTime = tick()
 	end
 end)
 
--- Vérifie si un serveur a un ping trop élevé
+
 local function hasHighPing(servers)
 	if typeof(servers) ~= "table" then return false end
 	for _, server in ipairs(servers) do
@@ -2348,7 +2300,7 @@ function updateServerList(servers)
 		posChange = 8
 		table.clear(serverFrames)
 
-		-- si FPS bas OU pings trop élevés
+		
 		if smoothMode or hasHighPing(servers) then
 			task.spawn(function()
 				for _, server in ipairs(servers) do
@@ -2452,7 +2404,6 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 		screenGui:Destroy()
 	end
 end)
-
 
 --------------------------------------------------------------------------------------------------------------------
 
