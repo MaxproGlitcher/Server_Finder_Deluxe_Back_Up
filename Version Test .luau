@@ -217,13 +217,13 @@ discord.TextXAlignment = Enum.TextXAlignment.Left
 discord.Text = "Discord : maxproglitcher"
 
 local function GetEasterDate(year)
-    A = math.floor(year/100)
-    B = math.floor((13+8*A)/25)
-    C = (15-B+A-math.floor(A/4))%30
-    D = (4+A-math.floor(A/4))%7
-    E = (19*(year%19)+C)%30
-    F = (2*(year%4)+4*(year%7)+6*E+D)%7
-    G = 22 + E + F
+    local A = math.floor(year/100)
+    local B = math.floor((13+8*A)/25)
+    local C = (15-B+A-math.floor(A/4))%30
+    local D = (4+A-math.floor(A/4))%7
+    local E = (19*(year%19)+C)%30
+    local F = (2*(year%4)+4*(year%7)+6*E+D)%7
+    local G = 22 + E + F
 
     if E == 29 and F == 6 then
         return 4, 19
@@ -258,12 +258,12 @@ local function decorate(startEmoji, endEmoji)
 end
 
 local function cycle(colors)
-    i = 1
+    local i = 1
 
     task.spawn(function()
         while gui and gui.Parent do
-            success, err = pcall(function()
-                c = colors[i]
+            local success, err = pcall(function()
+                local c = colors[i]
 
                 title.TextColor3 = c
                 versionLabel.TextColor3 = c
@@ -392,7 +392,7 @@ pcall(function()
 	if game:GetService("CoreGui"):FindFirstChild("incognito") then
 		oldstring = loadstring
 		getfenv().loadstring = function(code)
-			source = code
+			local source = code
 			source = source:gsub("(%a+)%s*([%+%-%*/])=%s*", "%1 = %1 %2 ")
 			return oldstring(source)
 		end
@@ -414,7 +414,7 @@ getgenv().HasScannedAll = false
 
 Services = setmetatable({}, { 
 	__index = function(self, name) 
-		success, service = pcall(function() 
+		local success, service = pcall(function() 
 			return game:GetService(name) 
 		end) 
  
@@ -448,7 +448,7 @@ clipBoard = (setclipboard) or (toclipboard) or (set_clipboard) or (Clipboard and
 setthreadidentity = (setthreadidentity) or (syn and syn.set_thread_identity) or (syn_context_set) or (setthreadcontext)
 
 local function v8(v6)
-    v7 = false
+    local v7 = false
     pcall(function()
         if not setclipboard then
             if syn and syn.set_clipboard then
@@ -464,15 +464,15 @@ local function v8(v6)
 end
 
 local function HttpGet(url)
-    ok, status, body = pcall(function()
+    local ok, status, body = pcall(function()
         if request then
-            res = request({Url = url, Method = "GET"})
+            local res = request({Url = url, Method = "GET"})
             return res.StatusCode, res.Body
         elseif http_request then
-            res = http_request({Url = url, Method = "GET"})
+            local res = http_request({Url = url, Method = "GET"})
             return res.StatusCode, res.Body
         elseif syn and syn.request then
-            res = syn.request({Url = url, Method = "GET"})
+            local res = syn.request({Url = url, Method = "GET"})
             return res.StatusCode, res.Body
         end
         return 200, game:HttpGet(url)
@@ -676,8 +676,8 @@ translations = {
 }
 
 local function getTranslatedMessage(key)
-	langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1, 2)
-	language = translations[langCode] or translations.en
+	local langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1, 2)
+	local language = translations[langCode] or translations.en
 
 	return language[key] or translations.en[key] or key
 end
@@ -721,7 +721,7 @@ function NotificationLib:_calculatePosition(i)
 end
 
 function NotificationLib:_animateOut(frame)
-	tween = TweenService:Create(
+	local tween = TweenService:Create(
 		frame,
 		TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad),
 		{
@@ -743,7 +743,7 @@ function NotificationLib:Notify(opt)
 	self:_init()
 	opt = opt or {}
 
-	frame = Instance.new("Frame")
+	local frame = Instance.new("Frame")
 	frame.Size = UDim2.new(0, 340, 0, 90)
 	frame.AnchorPoint = Vector2.new(1, 1)
 	frame.Position = self:_calculatePosition(#self._notifications + 1)
@@ -752,7 +752,7 @@ function NotificationLib:Notify(opt)
 
 	Instance.new("UICorner", frame).CornerRadius = self._theme.cornerRadius
 
-	title = Instance.new("TextLabel", frame)
+	local title = Instance.new("TextLabel", frame)
 	title.Text = opt.Title or "Notification"
 	title.Font = self._theme.font
 	title.TextColor3 = self._theme.textColor
@@ -762,7 +762,7 @@ function NotificationLib:Notify(opt)
 	title.Size = UDim2.new(1, -60, 0, 22)
 	title.Position = UDim2.new(0, 48, 0, 10)
 
-	msg = Instance.new("TextLabel", frame)
+	local msg = Instance.new("TextLabel", frame)
 	msg.Text = opt.Message or ""
 	msg.Font = Enum.Font.Gotham
 	msg.TextColor3 = self._theme.textColor
@@ -923,9 +923,9 @@ currentServerInfo.TextWrapped = true
 
 
 local function safeGetPing()
-    stats = game:GetService("Stats")
-    ok, value = pcall(function()
-        item = stats.Network.ServerStatsItem["Data Ping"]
+    local stats = game:GetService("Stats")
+    local ok, value = pcall(function()
+        local item = stats.Network.ServerStatsItem["Data Ping"]
         if item and item.GetValue then
             return item:GetValue()
         end
@@ -936,7 +936,7 @@ end
 
 
 local function safeGetFPS()
-    ok, value = pcall(function()
+    local ok, value = pcall(function()
         if workspace.GetRealPhysicsFPS then
             return workspace:GetRealPhysicsFPS()
         end
@@ -947,12 +947,12 @@ end
 
 local function updateCurrentServerHeader()
     pcall(function()
-        ping = safeGetPing()
-        fps = safeGetFPS()
-        players = #game.Players:GetPlayers()
-        maxPlayers = game.Players.MaxPlayers
-        gameId = game.PlaceId
-        serverId = game.JobId
+        local ping = safeGetPing()
+        local fps = safeGetFPS()
+        local players = #game.Players:GetPlayers()
+        local maxPlayers = game.Players.MaxPlayers
+        local gameId = game.PlaceId
+        local serverId = game.JobId
 
         currentServerInfo.Text =
             "Ping: " .. math.floor(ping) ..
@@ -981,8 +981,8 @@ end
 
 dragging, dragInput, dragStart, startPos
 local function updateDrag(input)
-	delta = input.Position - dragStart
-	pos = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X,
+	local delta = input.Position - dragStart
+	local pos = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X,
 		startPos.Y.Scale, startPos.Y.Offset + delta.Y)
 	TweenService:Create(mainFrame, TweenInfo.new(0.15), {Position = pos}):Play()
 end
@@ -1040,14 +1040,14 @@ logo.ZIndex = 20
 TweenService = game:GetService("TweenService")
 
 local function isAprilFools()
-	d = os.date("*t")
+	local d = os.date("*t")
 	return d.day == 1 and d.month == 4
 end
 
 
 local function spinLogo()
 	while logo and logo.Parent do
-		tween = TweenService:Create(
+		local tween = TweenService:Create(
 			logo,
 			TweenInfo.new(2, Enum.EasingStyle.Linear),
 			{Rotation = logo.Rotation + 360}
@@ -1067,7 +1067,7 @@ end
 
 
 local function downloadLogo()
-	ok, data = pcall(function()
+	local ok, data = pcall(function()
 		return game:HttpGet(link)
 	end)
 
@@ -1118,7 +1118,7 @@ end
 
 
 local function loadLogo()
-	myAsset = getLogoAsset()
+	local myAsset = getLogoAsset()
 	if not myAsset then return end
 
 	logo.Image = myAsset
@@ -1162,13 +1162,13 @@ task.defer(loadLogo)
 -- ═════════════════════════════════════════
 
 local function GetEasterDate(year)
-	A = math.floor(year/100)
-	B = math.floor((13+8*A)/25)
-	C = (15-B+A-math.floor(A/4))%30
-	D = (4+A-math.floor(A/4))%7
-	E = (19*(year%19)+C)%30
-	F = (2*(year%4)+4*(year%7)+6*E+D)%7
-	G = 22 + E + F
+	local A = math.floor(year/100)
+	local B = math.floor((13+8*A)/25)
+	local C = (15-B+A-math.floor(A/4))%30
+	local D = (4+A-math.floor(A/4))%7
+	local E = (19*(year%19)+C)%30
+	local F = (2*(year%4)+4*(year%7)+6*E+D)%7
+	local G = 22 + E + F
 
 	if E == 29 and F == 6 then
 		return 4, 19
@@ -1280,8 +1280,8 @@ holidayTexts = {
 
 
 local function getHolidayMessage(eventKey)
-	langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1,2)
-	eventTable = holidayTexts[eventKey]
+	local langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1,2)
+	local eventTable = holidayTexts[eventKey]
 	return eventTable and (eventTable[langCode] or eventTable["en"]) or "Happy holidays! 🎉"
 end
 
@@ -1314,13 +1314,13 @@ function NotificationLib:_init()
 end
 
 function NotificationLib:_calculatePosition(index)
-	spacing = self._settings.spacing
-	height = 90
+	local spacing = self._settings.spacing
+	local height = 90
 	return UDim2.new(1, -24, 1, -24 - (index-1)*(height+spacing))
 end
 
 function NotificationLib:_animateOut(frame, callback)
-	tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
+	local tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
 		Position = frame.Position + UDim2.new(0,0,0,self._settings.slideDistance),
 		BackgroundTransparency = 1
 	})
@@ -1334,11 +1334,11 @@ end
 function NotificationLib:Notify(opt)
 	self:_init()
 	opt = opt or {}
-	title = opt.Title or "Notification"
-	message = opt.Message or ""
-	duration = opt.Duration or self._settings.duration
+	local title = opt.Title or "Notification"
+	local message = opt.Message or ""
+	local duration = opt.Duration or self._settings.duration
 
-	frame = Instance.new("Frame")
+	local frame = Instance.new("Frame")
 	frame.BackgroundColor3 = self._theme.primaryColor
 	frame.Size = UDim2.new(0, 340, 0, 90)
 	frame.AnchorPoint = Vector2.new(1,1)
@@ -1346,13 +1346,13 @@ function NotificationLib:Notify(opt)
 	frame.Parent = self._container
 	Instance.new("UICorner", frame).CornerRadius = self._theme.cornerRadius
 
-	icon = Instance.new("ImageLabel", frame)
+	local icon = Instance.new("ImageLabel", frame)
 	icon.Image = self._icons.info
 	icon.Size = UDim2.new(0,28,0,28)
 	icon.Position = UDim2.new(0,12,0,12)
 	icon.BackgroundTransparency = 1
 
-	titleLabel = Instance.new("TextLabel", frame)
+	local titleLabel = Instance.new("TextLabel", frame)
 	titleLabel.Font = self._theme.font
 	titleLabel.TextColor3 = self._theme.textColor
 	titleLabel.TextSize = 16
@@ -1362,7 +1362,7 @@ function NotificationLib:Notify(opt)
 	titleLabel.Size = UDim2.new(1,-60,0,22)
 	titleLabel.Position = UDim2.new(0,48,0,10)
 
-	msgLabel = Instance.new("TextLabel", frame)
+	local msgLabel = Instance.new("TextLabel", frame)
 	msgLabel.Font = Enum.Font.Gotham
 	msgLabel.TextColor3 = self._theme.textColor
 	msgLabel.TextSize = 14
@@ -1453,13 +1453,13 @@ function NotificationLib:_init()
 end
 
 function NotificationLib:_calculatePosition(index)
-	spacing = self._settings.spacing
-	height = 90
+	local spacing = self._settings.spacing
+	local height = 90
 	return UDim2.new(1, -24, 1, -24 - (index-1)*(height+spacing))
 end
 
 function NotificationLib:_animateOut(frame, callback)
-	tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
+	local tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
 		Position = frame.Position + UDim2.new(0,0,0,self._settings.slideDistance),
 		BackgroundTransparency = 1
 	})
@@ -1473,11 +1473,11 @@ end
 function NotificationLib:Notify(opt)
 	self:_init()
 	opt = opt or {}
-	title = opt.Title or "Notification"
-	message = opt.Message or ""
-	duration = opt.Duration or self._settings.duration
+	local title = opt.Title or "Notification"
+	local message = opt.Message or ""
+	local duration = opt.Duration or self._settings.duration
 
-	frame = Instance.new("Frame")
+	local frame = Instance.new("Frame")
 	frame.BackgroundColor3 = self._theme.primaryColor
 	frame.Size = UDim2.new(0, 340, 0, 90)
 	frame.AnchorPoint = Vector2.new(1,1)
@@ -1485,13 +1485,13 @@ function NotificationLib:Notify(opt)
 	frame.Parent = self._container
 	Instance.new("UICorner", frame).CornerRadius = self._theme.cornerRadius
 
-	icon = Instance.new("ImageLabel", frame)
+	local icon = Instance.new("ImageLabel", frame)
 	icon.Image = self._icons.info
 	icon.Size = UDim2.new(0,28,0,28)
 	icon.Position = UDim2.new(0,12,0,12)
 	icon.BackgroundTransparency = 1
 
-	titleLabel = Instance.new("TextLabel", frame)
+	local titleLabel = Instance.new("TextLabel", frame)
 	titleLabel.Font = self._theme.font
 	titleLabel.TextColor3 = self._theme.textColor
 	titleLabel.TextSize = 16
@@ -1501,7 +1501,7 @@ function NotificationLib:Notify(opt)
 	titleLabel.Size = UDim2.new(1,-60,0,22)
 	titleLabel.Position = UDim2.new(0,48,0,10)
 
-	msgLabel = Instance.new("TextLabel", frame)
+	local msgLabel = Instance.new("TextLabel", frame)
 	msgLabel.Font = Enum.Font.Gotham
 	msgLabel.TextColor3 = self._theme.textColor
 	msgLabel.TextSize = 14
@@ -1564,7 +1564,7 @@ langText = {
 }
 
 local function getLang()
-	code = LocalizationService.RobloxLocaleId
+	local code = LocalizationService.RobloxLocaleId
 	if type(code) ~= "string" then
 		return "en"
 	end
@@ -1572,7 +1572,7 @@ local function getLang()
 end
 
 local function getTranslatedPrefix()
-	lang = getLang()
+	local lang = getLang()
 	return langText[lang] or langText["en"]
 end
 
@@ -1604,13 +1604,13 @@ function NotificationLib:_init()
 end
 
 function NotificationLib:_calculatePosition(index)
-	spacing = self._settings.spacing
-	height = 90
+	local spacing = self._settings.spacing
+	local height = 90
 	return UDim2.new(1, -24, 1, -24 - (index-1)*(height+spacing))
 end
 
 function NotificationLib:_animateOut(frame, callback)
-	tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
+	local tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
 		Position = frame.Position + UDim2.new(0,0,0,self._settings.slideDistance),
 		BackgroundTransparency = 1
 	})
@@ -1624,11 +1624,11 @@ end
 function NotificationLib:Notify(opt)
 	self:_init()
 	opt = opt or {}
-	title = opt.Title or "Notification"
-	message = opt.Message or ""
-	duration = opt.Duration or self._settings.duration
+	local title = opt.Title or "Notification"
+	local message = opt.Message or ""
+	local duration = opt.Duration or self._settings.duration
 
-	frame = Instance.new("Frame")
+	local frame = Instance.new("Frame")
 	frame.BackgroundColor3 = self._theme.primaryColor
 	frame.Size = UDim2.new(0, 340, 0, 90)
 	frame.AnchorPoint = Vector2.new(1,1)
@@ -1636,13 +1636,13 @@ function NotificationLib:Notify(opt)
 	frame.Parent = self._container
 	Instance.new("UICorner", frame).CornerRadius = self._theme.cornerRadius
 
-	icon = Instance.new("ImageLabel", frame)
+	local icon = Instance.new("ImageLabel", frame)
 	icon.Image = self._icons.info
 	icon.Size = UDim2.new(0,28,0,28)
 	icon.Position = UDim2.new(0,12,0,12)
 	icon.BackgroundTransparency = 1
 
-	titleLabel = Instance.new("TextLabel", frame)
+	local titleLabel = Instance.new("TextLabel", frame)
 	titleLabel.Font = self._theme.font
 	titleLabel.TextColor3 = self._theme.textColor
 	titleLabel.TextSize = 16
@@ -1652,7 +1652,7 @@ function NotificationLib:Notify(opt)
 	titleLabel.Size = UDim2.new(1,-60,0,22)
 	titleLabel.Position = UDim2.new(0,48,0,10)
 
-	msgLabel = Instance.new("TextLabel", frame)
+	local msgLabel = Instance.new("TextLabel", frame)
 	msgLabel.Font = Enum.Font.Gotham
 	msgLabel.TextColor3 = self._theme.textColor
 	msgLabel.TextSize = 14
@@ -1679,7 +1679,7 @@ end
 MarketplaceService = game:GetService("MarketplaceService")
 
 local function getGameName()
-	success, result = pcall(function()
+	local success, result = pcall(function()
 		return MarketplaceService:GetProductInfo(game.PlaceId)
 	end)
 
@@ -1958,17 +1958,17 @@ if separator then separator.Visible = true end
 -- ═══════════════════════════════════════════════
 
 local function GetTotalPlayers(placeId)
-    total = "N/A"
+    local total = "N/A"
     xpcall(function()
         
-        placeUrl = "https://apis.roblox.com/universes/v1/places/" .. tostring(placeId) .. "/universe"
-        placeRes = game:GetService("HttpService"):JSONDecode(game:HttpGet(placeUrl))
-        universeId = placeRes and placeRes.universeId
+        local placeUrl = "https://apis.roblox.com/universes/v1/places/" .. tostring(placeId) .. "/universe"
+        local placeRes = game:GetService("HttpService"):JSONDecode(game:HttpGet(placeUrl))
+        local universeId = placeRes and placeRes.universeId
 
         if universeId then
             
-            universeUrl = "https://games.roblox.com/v1/games?universeIds=" .. tostring(universeId)
-            universeRes = game:GetService("HttpService"):JSONDecode(game:HttpGet(universeUrl))
+            local universeUrl = "https://games.roblox.com/v1/games?universeIds=" .. tostring(universeId)
+            local universeRes = game:GetService("HttpService"):JSONDecode(game:HttpGet(universeUrl))
             if universeRes and universeRes.data and universeRes.data[1] then
                 total = tostring(universeRes.data[1].playing or "N/A")
             end
@@ -1994,13 +1994,13 @@ cachedTotalPlayers = "Loading..."
 local function GetAllServers(PlaceID, orderBy)
     getgenv().NextServer = nil
     getgenv().HasScannedAll = false
-    T = {}
+    local T = {}
 
     xpcall(function()
         if orderBy == "BestLatency" then
             
-            baseUrl = 'https://games.roblox.com/v1/games/' .. PlaceID .. '/servers/Public?orderBy=BestLatency&limit=100'
-            Site = HttpService:JSONDecode(game:HttpGet(baseUrl))
+            local baseUrl = 'https://games.roblox.com/v1/games/' .. PlaceID .. '/servers/Public?orderBy=BestLatency&limit=100'
+            local Site = HttpService:JSONDecode(game:HttpGet(baseUrl))
             
             if Site.nextPageCursor and Site.nextPageCursor ~= "null" then
                 getgenv().NextServer = HttpService:JSONDecode(game:HttpGet(baseUrl .. '&cursor=' .. Site.nextPageCursor))
@@ -2050,10 +2050,10 @@ end
 
  
 local function formatTime()
-	success, result = pcall(function()
-		dt = DateTime.now():ToLocalTime()
-		hour = dt.Hour
-		ampm = "AM"
+	local success, result = pcall(function()
+		local dt = DateTime.now():ToLocalTime()
+		local hour = dt.Hour
+		local ampm = "AM"
 
 		if hour >= 12 then
 			ampm = "PM"
@@ -2078,7 +2078,7 @@ end
 
 
 local function CreateServerFrame(server)
-	serverFrame = Instance.new("Frame", scrollFrame)
+	local serverFrame = Instance.new("Frame", scrollFrame)
 	serverFrame.Size = UDim2.new(1, 0, 0, 120)
 	serverFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
 	serverFrame.BorderSizePixel = 0
@@ -2087,7 +2087,7 @@ local function CreateServerFrame(server)
 	server.timeObtained = server.timeObtained or formatTime()
 
 	
-	infoLabel = Instance.new("TextLabel", serverFrame)
+	local infoLabel = Instance.new("TextLabel", serverFrame)
 	infoLabel.Size = UDim2.new(0, 300, 0, 60)
 	infoLabel.Position = UDim2.new(0, 10, 0, 10)
 	infoLabel.BackgroundTransparency = 1
@@ -2099,14 +2099,14 @@ local function CreateServerFrame(server)
 	infoLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
 	infoLabel.ZIndex = 12
 	
-	ping = server.ping or 0
-	players = server.playing or 0
-	maxPlayers = server.maxPlayers or 0
-	rawFps = tonumber(server.fps) or 0
-    fps = string.format("%.1f", rawFps)  
+	local ping = server.ping or 0
+	local players = server.playing or 0
+	local maxPlayers = server.maxPlayers or 0
+	local rawFps = tonumber(server.fps) or 0
+    local fps = string.format("%.1f", rawFps)  
 
 	
-	quality, qualityColor
+	local quality, qualityColor
 	pcall(function()
 		quality = "Good"
 		qualityColor = Color3.fromRGB(0, 255, 0)
@@ -2290,7 +2290,7 @@ local function hasHighPing(servers)
 end
 
 function updateServerList(servers)
-	ok, err = pcall(function()
+	local ok, err = pcall(function()
 		-- sécurité
 		if typeof(servers) ~= "table" then return end
 
@@ -2326,7 +2326,7 @@ end
 function refreshServers(orderBy)
 
 task.spawn(function()
-    success, result = pcall(function()
+    local success, result = pcall(function()
         return GetTotalPlayers(game.PlaceId)
     end)
 
@@ -2423,7 +2423,7 @@ langText = {
 }
 
 local function getTranslatedMessage()
-	langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1,2)
+	local langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1,2)
 	return langText[langCode] or langText["en"]
 end
 
@@ -2456,13 +2456,13 @@ function NotificationLib:_init()
 end
 
 function NotificationLib:_calculatePosition(index)
-	spacing = self._settings.spacing
-	height = 90
+	local spacing = self._settings.spacing
+	local height = 90
 	return UDim2.new(1, -24, 1, -24 - (index-1)*(height+spacing))
 end
 
 function NotificationLib:_animateOut(frame, callback)
-	tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
+	local tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
 		Position = frame.Position + UDim2.new(0,0,0,self._settings.slideDistance),
 		BackgroundTransparency = 1
 	})
@@ -2476,11 +2476,11 @@ end
 function NotificationLib:Notify(opt)
 	self:_init()
 	opt = opt or {}
-	title = opt.Title or "Notification"
-	message = opt.Message or ""
-	duration = opt.Duration or self._settings.duration
+	local title = opt.Title or "Notification"
+	local message = opt.Message or ""
+	local duration = opt.Duration or self._settings.duration
 
-	frame = Instance.new("Frame")
+	local frame = Instance.new("Frame")
 	frame.BackgroundColor3 = self._theme.primaryColor
 	frame.Size = UDim2.new(0, 340, 0, 90)
 	frame.AnchorPoint = Vector2.new(1,1)
@@ -2488,13 +2488,13 @@ function NotificationLib:Notify(opt)
 	frame.Parent = self._container
 	Instance.new("UICorner", frame).CornerRadius = self._theme.cornerRadius
 
-	icon = Instance.new("ImageLabel", frame)
+	local icon = Instance.new("ImageLabel", frame)
 	icon.Image = self._icons.info
 	icon.Size = UDim2.new(0,28,0,28)
 	icon.Position = UDim2.new(0,12,0,12)
 	icon.BackgroundTransparency = 1
 
-	titleLabel = Instance.new("TextLabel", frame)
+	local titleLabel = Instance.new("TextLabel", frame)
 	titleLabel.Font = self._theme.font
 	titleLabel.TextColor3 = self._theme.textColor
 	titleLabel.TextSize = 16
@@ -2504,7 +2504,7 @@ function NotificationLib:Notify(opt)
 	titleLabel.Size = UDim2.new(1,-60,0,22)
 	titleLabel.Position = UDim2.new(0,48,0,10)
 
-	msgLabel = Instance.new("TextLabel", frame)
+	local msgLabel = Instance.new("TextLabel", frame)
 	msgLabel.Font = Enum.Font.Gotham
 	msgLabel.TextColor3 = self._theme.textColor
 	msgLabel.TextSize = 14
@@ -2530,7 +2530,7 @@ end
 
 
 local function CreateRefreshButton(mainFrame)
-	refreshBtn = Instance.new("ImageButton")
+	local refreshBtn = Instance.new("ImageButton")
 	refreshBtn.Parent = mainFrame
 	refreshBtn.AnchorPoint = Vector2.new(0.5,0.5)
 	refreshBtn.Size = UDim2.new(0,47,0,47)
@@ -2539,14 +2539,14 @@ local function CreateRefreshButton(mainFrame)
 	refreshBtn.BackgroundTransparency = 1
 	refreshBtn.ZIndex = 7
 
-	clickSound = Instance.new("Sound", refreshBtn)
+	local clickSound = Instance.new("Sound", refreshBtn)
 	clickSound.SoundId = "rbxassetid://9120093264"
 	clickSound.Volume = 1
 	clickSound.PlayOnRemove = false
 
 	refreshBtn.MouseButton1Click:Connect(function()
 
-		soundOk, soundErr = pcall(function()
+		local soundOk, soundErr = pcall(function()
 			clickSound:Play()
 		end)
 		if not soundOk then
@@ -2649,15 +2649,15 @@ clickSoundMax.PlayOnRemove = false
 
 lowPlayersBtn.MouseButton1Click:Connect(function()
 	clickSoundLow:Play()
-	source = isHistoryMode and historyServers or allServers
-	sorted = sortServers(source, "lowPlayers")
+	local source = isHistoryMode and historyServers or allServers
+	local sorted = sortServers(source, "lowPlayers")
 	updateServerList(sorted)
 end)
 
 maxPlayersBtn.MouseButton1Click:Connect(function()
 	clickSoundMax:Play()
-	source = isHistoryMode and historyServers or allServers
-	sorted = sortServers(source, "maxPlayers")
+	local source = isHistoryMode and historyServers or allServers
+	local sorted = sortServers(source, "maxPlayers")
 	updateServerList(sorted)
 end)
 
@@ -2722,7 +2722,7 @@ langText = {
 
 local function getTranslatedMessage()
 
-	tries = 0
+	local tries = 0
 	while (not LocalizationService.RobloxLocaleId or #LocalizationService.RobloxLocaleId < 2) and tries < 20 do
 		tries = tries + 1
 		task.wait(0.05)
@@ -2767,13 +2767,13 @@ function NotificationLib:_init()
 end
 
 function NotificationLib:_calculatePosition(index)
-	spacing = self._settings.spacing
-	height = 90
+	local spacing = self._settings.spacing
+	local height = 90
 	return UDim2.new(1, -24, 1, -24 - (index - 1) * (height + spacing))
 end
 
 function NotificationLib:_animateOut(frame, callback)
-	tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
+	local tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
 		Position = frame.Position + UDim2.new(0, 0, 0, self._settings.slideDistance),
 		BackgroundTransparency = 1
 	})
@@ -2787,11 +2787,11 @@ end
 function NotificationLib:Notify(opt)
 	self:_init()
 	opt = opt or {}
-	title = opt.Title or "Notification"
-	message = opt.Message or ""
-	duration = opt.Duration or self._settings.duration
+	local title = opt.Title or "Notification"
+	local message = opt.Message or ""
+	local duration = opt.Duration or self._settings.duration
 
-	frame = Instance.new("Frame")
+	local frame = Instance.new("Frame")
 	frame.BackgroundColor3 = self._theme.primaryColor
 	frame.Size = UDim2.new(0, 340, 0, 90)
 	frame.AnchorPoint = Vector2.new(1, 1)
@@ -2799,13 +2799,13 @@ function NotificationLib:Notify(opt)
 	frame.Parent = self._container
 	Instance.new("UICorner", frame).CornerRadius = self._theme.cornerRadius
 
-	icon = Instance.new("ImageLabel", frame)
+	local icon = Instance.new("ImageLabel", frame)
 	icon.Image = self._icons.info
 	icon.Size = UDim2.new(0, 28, 0, 28)
 	icon.Position = UDim2.new(0, 12, 0, 12)
 	icon.BackgroundTransparency = 1
 
-	titleLabel = Instance.new("TextLabel", frame)
+	local titleLabel = Instance.new("TextLabel", frame)
 	titleLabel.Font = self._theme.font
 	titleLabel.TextColor3 = self._theme.textColor
 	titleLabel.TextSize = 16
@@ -2815,7 +2815,7 @@ function NotificationLib:Notify(opt)
 	titleLabel.Size = UDim2.new(1, -60, 0, 22)
 	titleLabel.Position = UDim2.new(0, 48, 0, 10)
 
-	msgLabel = Instance.new("TextLabel", frame)
+	local msgLabel = Instance.new("TextLabel", frame)
 	msgLabel.Font = Enum.Font.Gotham
 	msgLabel.TextColor3 = self._theme.textColor
 	msgLabel.TextSize = 14
@@ -2914,7 +2914,7 @@ clickSoundResize.PlayOnRemove = false
 
 local function toggleGuiSize()
 	
-	soundOk, soundErr = pcall(function()
+	local soundOk, soundErr = pcall(function()
 		clickSoundResize:Play()
 	end)
 	if not soundOk then
@@ -3049,7 +3049,7 @@ Modules = {
 
 Modules.ChangeColor = function() 
 	game:GetService("RunService").Heartbeat:Connect(function()
-		console = game:GetService("CoreGui"):FindFirstChild("DevConsoleMaster")
+		local console = game:GetService("CoreGui"):FindFirstChild("DevConsoleMaster")
 		if console then
 			for _, v in pairs(console:GetDescendants()) do
 				if v:IsA("TextLabel") then 
