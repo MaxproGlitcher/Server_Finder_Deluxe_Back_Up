@@ -49,22 +49,22 @@ end
 --        (Chargement/Décoration)
 -- ════════════════════════════════════════
 
-TweenService = game:GetService("TweenService")
-Lighting = game:GetService("Lighting")
-CoreGui = game:GetService("CoreGui")
-LocalizationService = game:GetService("LocalizationService") 
+local TweenService = game:GetService("TweenService")
+local Lighting = game:GetService("Lighting")
+local CoreGui = game:GetService("CoreGui")
+local LocalizationService = game:GetService("LocalizationService") 
 
-gui = Instance.new("ScreenGui", game.CoreGui)
+local gui = Instance.new("ScreenGui", game.CoreGui)
 gui.Parent = CoreGui
 gui.IgnoreGuiInset = true
 gui.ResetOnSpawn = false
 
-blur = Instance.new("BlurEffect")
+local blur = Instance.new("BlurEffect")
 blur.Parent = Lighting
 blur.Size = 12
 
 
-main = Instance.new("Frame")
+local main = Instance.new("Frame")
 main.Parent = gui
 main.Size = UDim2.new(0, 420, 0, 410) 
 main.Position = UDim2.new(0.5, -210, 0.5, -205)
@@ -72,7 +72,7 @@ main.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
 main.BorderSizePixel = 0
 Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
 
-title = Instance.new("TextLabel")
+local title = Instance.new("TextLabel")
 title.Parent = main
 title.BackgroundTransparency = 1
 title.Size = UDim2.new(1, 0, 0, 50)
@@ -82,7 +82,7 @@ title.TextSize = 40
 title.TextColor3 = Color3.fromRGB(240, 240, 240)
 title.Text = "Server Finder Deluxe"
 
-versionLabel = Instance.new("TextLabel")
+local versionLabel = Instance.new("TextLabel")
 versionLabel.Parent = main
 versionLabel.BackgroundTransparency = 1
 versionLabel.Size = UDim2.new(1, 0, 0, 20)
@@ -92,7 +92,7 @@ versionLabel.TextSize = 16
 versionLabel.TextColor3 = Color3.fromRGB(210, 210, 210)
 versionLabel.Text = "Ultimate Server Scanner"
 
-status = Instance.new("TextLabel")
+local status = Instance.new("TextLabel")
 status.Parent = main
 status.BackgroundTransparency = 1
 status.Size = UDim2.new(1, 0, 0, 30)
@@ -102,7 +102,7 @@ status.TextSize = 18
 status.TextColor3 = Color3.fromRGB(200, 200, 200)
 status.Text = "Loading..."
 
-percent = Instance.new("TextLabel")
+local percent = Instance.new("TextLabel")
 percent.Parent = main
 percent.BackgroundTransparency = 1
 percent.Size = UDim2.new(1, 0, 0, 25)
@@ -112,7 +112,7 @@ percent.TextSize = 20
 percent.TextColor3 = Color3.fromRGB(200, 200, 200)
 percent.Text = "0%"
 
-barBack = Instance.new("Frame")
+local barBack = Instance.new("Frame")
 barBack.Parent = main
 barBack.Size = UDim2.new(0, 280, 0, 8)
 barBack.Position = UDim2.new(0.5, -140, 0, 165)
@@ -120,14 +120,14 @@ barBack.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
 barBack.BorderSizePixel = 0
 Instance.new("UICorner", barBack).CornerRadius = UDim.new(0, 4)
 
-bar = Instance.new("Frame")
+local bar = Instance.new("Frame")
 bar.Parent = barBack
 bar.Size = UDim2.new(0, 0, 1, 0)
 bar.BackgroundColor3 = Color3.fromRGB(180, 180, 180)
 bar.BorderSizePixel = 0
 Instance.new("UICorner", bar).CornerRadius = UDim.new(0, 4)
 
-CopyGithubSFD = Instance.new("TextButton")
+local CopyGithubSFD = Instance.new("TextButton")
 CopyGithubSFD.Parent = barBack
 CopyGithubSFD.Size = UDim2.new(0, 120, 0, 25)
 CopyGithubSFD.Position = UDim2.new(0.5, -60, -3, -30)
@@ -139,7 +139,7 @@ CopyGithubSFD.TextSize = 14
 CopyGithubSFD.TextColor3 = Color3.fromRGB(220, 220, 220)
 Instance.new("UICorner", CopyGithubSFD).CornerRadius = UDim.new(0, 6)
 
-githubLink = "https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up"
+local githubLink = "https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up"
 
 CopyGithubSFD.MouseButton1Click:Connect(function()
     pcall(function()
@@ -154,7 +154,7 @@ CopyGithubSFD.MouseButton1Click:Connect(function()
 end)
 
 
-infoLabel = Instance.new("TextLabel")
+local infoLabel = Instance.new("TextLabel")
 infoLabel.Parent = main
 infoLabel.BackgroundTransparency = 1
 infoLabel.Size = UDim2.new(0, 360, 0, 160)
@@ -167,7 +167,7 @@ infoLabel.TextYAlignment = Enum.TextYAlignment.Top
 infoLabel.TextWrapped = true
 
 
-translations = {
+local translations = {
     ["fr"] = "Server Finder Deluxe ne prend aucune information sur votre compte (pas de trackers d'activité ou de dépenses Robux, etc.) et ne contient aucun script malveillant. Ce projet est open source pour vous prouver qu'il est sûr à utiliser.\n\nServer Finder Deluxe se réserve le droit de DMCA si vous utilisez notre nom pour vendre ou diffuser une version malveillante sur le marché des scripts.\n\nSinon, bonne utilisation Guys ! Merci d'utiliser Server Finder Deluxe !!!",
     ["en"] = "Server Finder Deluxe takes zero information from your account (no trackers on what you play, what you pay with your robux, etc.) and contains no malicious scripts. This project is open source to prove it is safe to use.\n\nServer Finder Deluxe reserves the right to DMCA if you use the name Server Finder Deluxe to sell or distribute a malicious version on the script market.\n\nOtherwise, happy tracking guys! Thanks for using Server Finder Deluxe !!!",
     ["es"] = "Server Finder Deluxe no toma ninguna información de su cuenta (sin rastreadores de lo que juega o gasta con sus robux, etc.) y no contiene scripts maliciosos. Este proyecto es de código abierto para demostrar que es seguro.\n\nServer Finder Deluxe se reserva el derecho de DMCA si usa el nombre Server Finder Deluxe para vender o distribuir una versión maliciosa en el mercado de scripts.\n\n¡Disfrútenlo chicos! ¡Gracias por usar Server Finder Deluxe!",
@@ -182,9 +182,9 @@ translations = {
 }
 
 
-userLanguage = "en"
+local userLanguage = "en"
 pcall(function()
-    locale = LocalizationService.RobloxLocaleId:sub(1, 2):lower()
+    local locale = LocalizationService.RobloxLocaleId:sub(1, 2):lower()
     if translations[locale] then
         userLanguage = locale
     end
@@ -194,7 +194,7 @@ infoLabel.Text = translations[userLanguage]
 
 
 
-credit = Instance.new("TextLabel")
+local credit = Instance.new("TextLabel")
 credit.Parent = main
 credit.BackgroundTransparency = 1
 credit.Size = UDim2.new(0, 200, 0, 20)
@@ -205,7 +205,7 @@ credit.TextColor3 = Color3.fromRGB(170, 170, 170)
 credit.TextXAlignment = Enum.TextXAlignment.Right
 credit.Text = "By MaxproGlitcher"
 
-discord = Instance.new("TextLabel")
+local discord = Instance.new("TextLabel")
 discord.Parent = main
 discord.BackgroundTransparency = 1
 discord.Size = UDim2.new(0, 220, 0, 20)
@@ -236,11 +236,11 @@ local function GetEasterDate(year)
     end
 end
 
-isXmas, isHalloween, isNewYear, isEaster, isValentine = false, false, false, false, false
+local isXmas, isHalloween, isNewYear, isEaster, isValentine = false, false, false, false, false
 
-success, err = pcall(function()
-    date = os.date("*t")
-    emonth, eday = GetEasterDate(date.year)
+local success, err = pcall(function()
+    local date = os.date("*t")
+    local emonth, eday = GetEasterDate(date.year)
     isXmas = date.month == 12 and date.day >= 15 and date.day <= 29
     isHalloween = (date.month == 10 and date.day >= 22) or (date.month == 11 and date.day <= 1)
     isNewYear = (date.month == 12 and date.day >= 30) or (date.month == 1 and date.day <= 2)
@@ -325,7 +325,7 @@ elseif isValentine then
         Color3.fromRGB(255,85,127)})
 end
 
-loading = true
+local loading = true
 
 pcall(function()
     task.spawn(function()
@@ -343,7 +343,7 @@ pcall(function()
 end)
 
 pcall(function()
-    duration = 2
+    local duration = 2
     TweenService:Create(
         bar,
         TweenInfo.new(duration, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
@@ -390,7 +390,7 @@ if not game:IsLoaded() then game.Loaded:Wait() end
 
 pcall(function()
 	if game:GetService("CoreGui"):FindFirstChild("incognito") then
-		oldstring = loadstring
+		local oldstring = loadstring
 		getfenv().loadstring = function(code)
 			local source = code
 			source = source:gsub("(%a+)%s*([%+%-%*/])=%s*", "%1 = %1 %2 ")
@@ -497,15 +497,15 @@ isfolder = isfolder or getgenv().isfolder
 isfile = isfile or getgenv().isfile
 
 
-camera = workspace.CurrentCamera or workspace:FindFirstChildOfClass("Camera")
+local camera = workspace.CurrentCamera or workspace:FindFirstChildOfClass("Camera")
 if not camera then
 	repeat task.wait() camera = workspace.CurrentCamera until camera
 end
 
-SCREEN_SIZE = camera.ViewportSize
-platform = UserInputService:GetPlatform()
+local SCREEN_SIZE = camera.ViewportSize
+local platform = UserInputService:GetPlatform()
 
-IsOnMobile = (function() if platform == Enum.Platform.IOS or platform == Enum.Platform.Android or platform == Enum.Platform.AndroidTV or platform == Enum.Platform.Chromecast or platform == Enum.Platform.MetaOS then
+local IsOnMobile = (function() if platform == Enum.Platform.IOS or platform == Enum.Platform.Android or platform == Enum.Platform.AndroidTV or platform == Enum.Platform.Chromecast or platform == Enum.Platform.MetaOS then
 		return true
 	end
 
@@ -516,7 +516,7 @@ IsOnMobile = (function() if platform == Enum.Platform.IOS or platform == Enum.Pl
 	return false
 end)()
 
-IsOnPC = (function() if platform == Enum.Platform.Windows or platform == Enum.Platform.OSX or platform == Enum.Platform.Linux or platform == Enum.Platform.SteamOS or platform == Enum.Platform.UWP or platform == Enum.Platform.DOS or platform == Enum.Platform.BeOS then
+local IsOnPC = (function() if platform == Enum.Platform.Windows or platform == Enum.Platform.OSX or platform == Enum.Platform.Linux or platform == Enum.Platform.SteamOS or platform == Enum.Platform.UWP or platform == Enum.Platform.DOS or platform == Enum.Platform.BeOS then
 		return true
 	end
 
@@ -527,22 +527,22 @@ IsOnPC = (function() if platform == Enum.Platform.Windows or platform == Enum.Pl
 	return false
 end)()
 
-VREnabled = game:GetService("VRService").VREnabled
+local VREnabled = game:GetService("VRService").VREnabled
 
-Syn = getfenv().syn
+local Syn = getfenv().syn
 
-fenv=getfenv()
-HttpService_JSONEncode = game:GetService("HttpService"):JSONEncode({
+local fenv=getfenv()
+local HttpService_JSONEncode = game:GetService("HttpService"):JSONEncode({
     test = 1,
 })
-HttpService_JSONDecode = game:GetService("HttpService"):JSONDecode("{\"test\":1}")
-HttpService_GenerateGUID = game:GetService("HttpService"):GenerateGUID(false)
-HttpService_UrlEncode = game:GetService("HttpService"):UrlEncode("test value")
-New = Instance.new("Part", nil)
+local HttpService_JSONDecode = game:GetService("HttpService"):JSONDecode("{\"test\":1}")
+local HttpService_GenerateGUID = game:GetService("HttpService"):GenerateGUID(false)
+local HttpService_UrlEncode = game:GetService("HttpService"):UrlEncode("test value")
+local New = Instance.new("Part", nil)
 
-queueteleport = (syn and syn.queue_on_teleport) or queue_on_teleport or (fluxus and fluxus.queue_on_teleport)
+local queueteleport = (syn and syn.queue_on_teleport) or queue_on_teleport or (fluxus and fluxus.queue_on_teleport)
 
-httprequest = (syn and syn.request) or (http and http.request) or http_request or (fluxus and fluxus.request) or request
+local httprequest = (syn and syn.request) or (http and http.request) or http_request or (fluxus and fluxus.request) or request
 
 --------------------------------------------------------------------------------------------------------------------
 
@@ -550,7 +550,7 @@ httprequest = (syn and syn.request) or (http and http.request) or http_request o
 --   (Détection HTTP Function / Détection GetGenv / Request) 
 -- ══════════════════════════════════════════════════════════
 
-hasGetGenv = false
+local hasGetGenv = false
 
 pcall(function()
 	if typeof(getgenv) == "function" then
@@ -558,9 +558,9 @@ pcall(function()
 	end
 end)
 
-HttpService
-httpServiceSuccess = false
-jsonDecodeSuccess = false
+local HttpService
+local httpServiceSuccess = false
+local jsonDecodeSuccess = false
 
 pcall(function()
 	HttpService = game:GetService("HttpService")
@@ -569,13 +569,13 @@ end)
 
 pcall(function()
 	if HttpService and typeof(HttpService.JSONDecode) == "function" then
-		result = HttpService:JSONDecode('{"success":true}')
+		local result = HttpService:JSONDecode('{"success":true}')
 		jsonDecodeSuccess = result ~= nil and result.success == true
 	end
 end)
 
-requestFunc
-httpSuccess = false
+local requestFunc
+local httpSuccess = false
 
 pcall(function()
 	if syn and typeof(syn.request) == "function" then
@@ -595,7 +595,7 @@ if requestFunc then
 	httpSuccess = true
 end
 
-translations = {
+local translations = {
 	fr = {
 		getgenv = "La fonction getgenv est introuvable ! ⚠️",
 		http = "Aucune fonction HTTP supportée trouvée ! ⚠️",
@@ -682,7 +682,7 @@ local function getTranslatedMessage(key)
 	return language[key] or translations.en[key] or key
 end
 
-NotificationLib = {
+local NotificationLib = {
 	_notifications = {},
 	_theme = {
 		primaryColor = Color3.fromRGB(30, 30, 30),
@@ -840,7 +840,7 @@ _G.MISSING_JSONDECODE = not jsonDecodeSuccess
 --   (Protection Gui /Main Frame/Protection Logo / Détection Mouse and Touch /Resize Gui / headerFrame)
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
-screenGui = Instance.new("ScreenGui", game:GetService("CoreGui"))
+local screenGui = Instance.new("ScreenGui", game:GetService("CoreGui"))
 
 -- Essayer de créer un parent vers un emplacement protégé
 pcall(function()
@@ -863,7 +863,7 @@ if not screenGui.Parent then
     screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
 end
 
-mainFrame = Instance.new("Frame", screenGui)
+local mainFrame = Instance.new("Frame", screenGui)
 mainFrame.Name = "SFD_ProtectGui" .. tostring(math.random(100, 999)) 
 mainFrame.Size = UDim2.new(0, 650, 0, 500)
 mainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
@@ -872,22 +872,22 @@ mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
 mainFrame.BorderSizePixel = 0
 mainFrame.ZIndex = 5 
 
-corner = Instance.new("UICorner")
+local corner = Instance.new("UICorner")
 corner.Parent = mainFrame
 
-headerFrame = Instance.new("Frame", mainFrame)
+local headerFrame = Instance.new("Frame", mainFrame)
 headerFrame.Size = UDim2.new(1, -20, 0, 80) 
 headerFrame.Position = UDim2.new(0, 10, 0, 50)
 headerFrame.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
 headerFrame.BorderSizePixel = 0
 headerFrame.ZIndex = 30
 
-headerCorner = Instance.new("UICorner")
+local headerCorner = Instance.new("UICorner")
 headerCorner.CornerRadius = UDim.new(0, 8)
 headerCorner.Parent = headerFrame
 
 
-separator = Instance.new("Frame", mainFrame)
+local separator = Instance.new("Frame", mainFrame)
 separator.Name = "SFD_Separator"
 separator.Size = UDim2.new(1, -40, 0, 1)
 separator.Position = UDim2.new(0, 20, 0, 134)
@@ -898,7 +898,7 @@ separator.ZIndex = 31
 headerFrame.Visible = false
 separator.Visible = false
 
-currentServerTitle = Instance.new("TextLabel", headerFrame)
+local currentServerTitle = Instance.new("TextLabel", headerFrame)
 currentServerTitle.Size = UDim2.new(1, -20, 0, 18)
 currentServerTitle.Position = UDim2.new(0, 10, 0, 4)
 currentServerTitle.BackgroundTransparency = 1
@@ -909,7 +909,7 @@ currentServerTitle.TextXAlignment = Enum.TextXAlignment.Left
 currentServerTitle.Text = "Current Server"
 currentServerTitle.ZIndex = 30
 
-currentServerInfo = Instance.new("TextLabel", headerFrame)
+local currentServerInfo = Instance.new("TextLabel", headerFrame)
 currentServerInfo.Size = UDim2.new(1, -230, 0, 55)
 currentServerInfo.Position = UDim2.new(0, 10, 0, 22)
 currentServerInfo.BackgroundTransparency = 1
@@ -979,7 +979,7 @@ else
 	mainFrame.Size = UDim2.new(0, 650, 0, 500)
 end
 
-dragging, dragInput, dragStart, startPos
+local dragging, dragInput, dragStart, startPos
 local function updateDrag(input)
 	local delta = input.Position - dragStart
 	local pos = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X,
@@ -1014,17 +1014,17 @@ end)
 -- ════════════════════════════════════════════════════
 -- (Logo Server Finder Deluxe / plus Events April Day) 
 -- ════════════════════════════════════════════════════
-TweenService = game:GetService("TweenService")
+local TweenService = game:GetService("TweenService")
 
-dir = "Server Finder Deluxe"
-file = dir.."/sfd_logo.png"
-link = "https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/blob/488db584b0491794ae10b06dfe2151004afc970d/Logo%20m%C3%A9tallique%20de%20Server%20Finder%20Deluxe.png"
+local dir = "Server Finder Deluxe"
+local file = dir.."/sfd_logo.png"
+local link = "https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/blob/488db584b0491794ae10b06dfe2151004afc970d/Logo%20m%C3%A9tallique%20de%20Server%20Finder%20Deluxe.png"
 
 if not isfolder(dir) then
 	makefolder(dir)
 end
 
-logo = Instance.new("ImageLabel")
+local logo = Instance.new("ImageLabel")
 logo.Name = "_SFD_Logo_"
 
 logo.Parent = mainFrame
@@ -1037,7 +1037,7 @@ logo.ScaleType = Enum.ScaleType.Fit
 logo.ZIndex = 20
 
 
-TweenService = game:GetService("TweenService")
+local TweenService = game:GetService("TweenService")
 
 local function isAprilFools()
 	local d = os.date("*t")
@@ -1086,7 +1086,7 @@ local function getLogoAsset()
 		task.wait(0.3)
 	end
 
-	success, asset = pcall(function()
+	local success, asset = pcall(function()
 		return getcustomasset(file)
 	end)
 
@@ -1102,7 +1102,7 @@ local function getLogoAsset()
 		downloadLogo()
 		task.wait(0.3)
 
-		retry, newAsset = pcall(function()
+		local retry, newAsset = pcall(function()
 			return getcustomasset(file)
 		end)
 
@@ -1135,7 +1135,7 @@ local function loadLogo()
 			if not mainFrame or not mainFrame.Parent then break end
 
 			if not logo.Image or logo.Image == "" then
-				newAsset = getLogoAsset()
+				local newAsset = getLogoAsset()
 				if newAsset then
 					logo.Image = newAsset
 				end
@@ -1181,11 +1181,11 @@ local function GetEasterDate(year)
 	end
 end
 
-isXmas, isNewYear, isEaster, isHalloween, isValentine = false, false, false, false, false
+local isXmas, isNewYear, isEaster, isHalloween, isValentine = false, false, false, false, false
 
-success, err = pcall(function()
-	date = os.date("*t")
-	emonth, eday = GetEasterDate(date.year)
+local success, err = pcall(function()
+	local date = os.date("*t")
+	local emonth, eday = GetEasterDate(date.year)
 	isXmas = date.month == 12 and date.day >= 15 and date.day <= 29
 	isHalloween = (date.month == 10 and date.day >= 22) or (date.month == 11 and date.day <= 1)
 	isNewYear = (date.month == 12 and date.day >= 30) or (date.month == 1 and date.day <= 2)
@@ -1197,7 +1197,7 @@ if not success then
 	warn("Date system error for the welcome message:", err)
 end
 
-holidayTexts = {
+local holidayTexts = {
 	Christmas = {
 		["fr"] = "🎄 Joyeux Noël !",
 		["en"] = "🎄 Merry Christmas!",
@@ -1286,7 +1286,7 @@ local function getHolidayMessage(eventKey)
 end
 
 
-NotificationLib = {
+local NotificationLib = {
 	_notifications = {},
 	_theme = {
 		primaryColor = Color3.fromRGB(30, 30, 30),
@@ -1387,8 +1387,8 @@ function NotificationLib:Notify(opt)
 end
 
 
-eventName
-message
+local eventName
+local message
 
 if isXmas then
 	eventName = "🎄 Christmas"
@@ -1425,7 +1425,7 @@ task.wait(6)
 --         (IdentifyExecutor)
 -- ════════════════════════════════════════
 
-NotificationLib = {
+local NotificationLib = {
 	_notifications = {},
 	_theme = {
 		primaryColor = Color3.fromRGB(30, 30, 30),
@@ -1526,11 +1526,11 @@ function NotificationLib:Notify(opt)
 end
 
 task.spawn(function()
-	success, result = pcall(function()
+	local success, result = pcall(function()
 		return identifyexecutor()
 	end)
 
-	exploitName = "Unknown"
+	local exploitName = "Unknown"
 
 	if success and result and result ~= "" then
 		exploitName = tostring(result)
@@ -1549,7 +1549,7 @@ end)
 --         (Tracker Game)
 -- ════════════════════════════════════════
 
-langText = {
+local langText = {
 	["fr"] = "Tracker Game 📡 : ",
 	["en"] = "Tracker Game 📡: ",
 	["es"] = "Juego rastreado 📡: ",
@@ -1576,7 +1576,7 @@ local function getTranslatedPrefix()
 	return langText[lang] or langText["en"]
 end
 
-NotificationLib = {
+local NotificationLib = {
 	_notifications = {},
 	_theme = {
 		primaryColor = Color3.fromRGB(30, 30, 30),
@@ -1676,7 +1676,7 @@ function NotificationLib:Notify(opt)
 	end)
 end
 
-MarketplaceService = game:GetService("MarketplaceService")
+local MarketplaceService = game:GetService("MarketplaceService")
 
 local function getGameName()
 	local success, result = pcall(function()
@@ -1691,9 +1691,9 @@ local function getGameName()
 end
 
 task.defer(function()
-	success, err = pcall(function()
-		prefix = getTranslatedPrefix()
-		gameName = getGameName()
+	local success, err = pcall(function()
+		local prefix = getTranslatedPrefix()
+		local gameName = getGameName()
 
 		NotificationLib:Notify({
 			Title = "System",
@@ -1713,7 +1713,7 @@ end)
 -- ════════════════════════════════════════════════════════════════════════════════
 
 pcall(function()
-	CaptureService = game:GetService("CaptureService")
+	local CaptureService = game:GetService("CaptureService")
 
 	CaptureService.CaptureBegan:Connect(function()
 		screenGui.Enabled = false
@@ -1757,10 +1757,10 @@ versionLabel.ZIndex = 16
 --------------------------------------------------------------------------------------------------------------------
 
 
-historyServers = {}
-historyById = {}
-isHistoryMode = false
-allServers = {}
+local historyServers = {}
+local historyById = {}
+local isHistoryMode = false
+local allServers = {}
 
 -- ════════════════════════════════════════
 --    (Button bestLatencyBtn)
@@ -1783,17 +1783,17 @@ bestLatencyBtn.ZIndex = 35
 bestCorner = Instance.new("UICorner")
 bestCorner.Parent = bestLatencyBtn
 
-clickSound = Instance.new("Sound", bestLatencyBtn)
+local clickSound = Instance.new("Sound", bestLatencyBtn)
 clickSound.SoundId = "rbxassetid://9120093264"
 clickSound.Volume = 1
 clickSound.PlayOnRemove = false
 
 bestLatencyBtn.MouseButton1Click:Connect(function()
-	soundOk, soundErr = pcall(function()
+	local soundOk, soundErr = pcall(function()
 		clickSound:Play()
 	end)
 
-	ok, err = pcall(function()
+	local ok, err = pcall(function()
 		refreshServers("BestLatency")
 	end)
 
@@ -1816,10 +1816,10 @@ historyBtn.TextSize = 14
 historyBtn.TextColor3 = Color3.fromRGB(255,255,255)
 historyBtn.ZIndex = 35
 
-historyCorner = Instance.new("UICorner")
+local historyCorner = Instance.new("UICorner")
 historyCorner.Parent = historyBtn
 
-clickSoundHistory = Instance.new("Sound", historyBtn)
+local clickSoundHistory = Instance.new("Sound", historyBtn)
 clickSoundHistory.SoundId = "rbxassetid://9120093264"
 clickSoundHistory.Volume = 1
 clickSoundHistory.PlayOnRemove = false
@@ -1839,10 +1839,10 @@ backFromHistoryBtn.TextColor3 = Color3.fromRGB(255,255,255)
 backFromHistoryBtn.ZIndex = 35
 backFromHistoryBtn.Visible = false
 
-backCorner = Instance.new("UICorner")
+local backCorner = Instance.new("UICorner")
 backCorner.Parent = backFromHistoryBtn
 
-clickSoundBack = Instance.new("Sound", backFromHistoryBtn)
+local clickSoundBack = Instance.new("Sound", backFromHistoryBtn)
 clickSoundBack.SoundId = "rbxassetid://9120093264"
 clickSoundBack.Volume = 1
 clickSoundBack.PlayOnRemove = false
@@ -1862,10 +1862,10 @@ refreshHistoryBtn.TextColor3 = Color3.fromRGB(255,255,255)
 refreshHistoryBtn.ZIndex = 35
 refreshHistoryBtn.Visible = false
 
-refreshHistCorner = Instance.new("UICorner")
+local refreshHistCorner = Instance.new("UICorner")
 refreshHistCorner.Parent = refreshHistoryBtn
 
-clickSoundRefreshHist = Instance.new("Sound", refreshHistoryBtn)
+local clickSoundRefreshHist = Instance.new("Sound", refreshHistoryBtn)
 clickSoundRefreshHist.SoundId = "rbxassetid://9120093264"
 clickSoundRefreshHist.Volume = 1
 clickSoundRefreshHist.PlayOnRemove = false
@@ -1909,7 +1909,7 @@ end)
 --               (Scroll Frame)
 -- ════════════════════════════════════════
 
-scrollFrame = Instance.new("ScrollingFrame", mainFrame)
+local scrollFrame = Instance.new("ScrollingFrame", mainFrame)
 scrollFrame.Position = UDim2.new(0, 10, 0, 140)
 scrollFrame.Size = UDim2.new(1, -20, 1, -150)
 scrollFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
@@ -1919,13 +1919,13 @@ scrollFrame.BackgroundTransparency = 1
 scrollFrame.ClipsDescendants = true
 scrollFrame.ZIndex = 11
 
-layout = Instance.new("UIListLayout", scrollFrame)
+local layout = Instance.new("UIListLayout", scrollFrame)
 layout.SortOrder = Enum.SortOrder.LayoutOrder
 layout.Padding = UDim.new(0, 10)
 layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 
 
-isScrolling = false
+local isScrolling = false
 
 scrollFrame.InputBegan:Connect(function(input)
 	if input.UserInputType == Enum.UserInputType.MouseWheel or input.UserInputType == Enum.UserInputType.Touch then
@@ -1982,9 +1982,9 @@ end
 print(GetTotalPlayers(game.PlaceId))
 
 
-posChange = 8
-serverFrames = {}
-cachedTotalPlayers = "Loading..."
+local posChange = 8
+local serverFrames = {}
+local cachedTotalPlayers = "Loading..."
 
 
 -- ════════════════════════════════════════════════════
@@ -2019,7 +2019,7 @@ local function GetAllServers(PlaceID, orderBy)
             end
         else
             
-            Site = HttpService:JSONDecode(game:HttpGet('https://games.roblox.com/v1/games/' .. PlaceID .. '/servers/Public?sortOrder=Desc&limit=100'))
+            local Site = HttpService:JSONDecode(game:HttpGet('https://games.roblox.com/v1/games/' .. PlaceID .. '/servers/Public?sortOrder=Desc&limit=100'))
             if Site.nextPageCursor and Site.nextPageCursor ~= "null" then
                 getgenv().NextServer = HttpService:JSONDecode(game:HttpGet('https://games.roblox.com/v1/games/' .. PlaceID .. '/servers/Public?sortOrder=Desc&limit=100&cursor=' .. Site.nextPageCursor))
                 table.insert(T, (getgenv().NextServer).data)
@@ -2129,7 +2129,7 @@ local function CreateServerFrame(server)
 
 	infoLabel.TextColor3 = qualityColor
 
-	totalPlayersLabel = Instance.new("TextLabel", serverFrame)
+	local totalPlayersLabel = Instance.new("TextLabel", serverFrame)
     totalPlayersLabel.Size = UDim2.new(0, 300, 0, 20)
     totalPlayersLabel.Position = UDim2.new(0, 10, 0, 58)
     totalPlayersLabel.BackgroundTransparency = 1
@@ -2142,7 +2142,7 @@ local function CreateServerFrame(server)
     totalPlayersLabel.ZIndex = 12
 
 	
-	placeIdLabel = Instance.new("TextLabel", serverFrame)
+	local placeIdLabel = Instance.new("TextLabel", serverFrame)
 	placeIdLabel.Size = UDim2.new(0, 300, 0, 20)
 	placeIdLabel.Position = UDim2.new(0, 10, 0, 76)
 	placeIdLabel.BackgroundTransparency = 1
@@ -2156,7 +2156,7 @@ local function CreateServerFrame(server)
 	placeIdLabel.ZIndex = 12
 
 	
-	idLabel = Instance.new("TextLabel", serverFrame)
+	local idLabel = Instance.new("TextLabel", serverFrame)
 	idLabel.Size = UDim2.new(0, 300, 0, 20)
 	idLabel.Position = UDim2.new(0, 10, 0, 94)
 	idLabel.BackgroundTransparency = 1
@@ -2170,7 +2170,7 @@ local function CreateServerFrame(server)
 	idLabel.ZIndex = 12
 
 	
-	joinButton = Instance.new("TextButton", serverFrame)
+	local joinButton = Instance.new("TextButton", serverFrame)
 	joinButton.Size = UDim2.new(0, 100, 0, 40)
 	joinButton.Position = UDim2.new(1, -110, 0.5, -20)
 	joinButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
@@ -2180,20 +2180,20 @@ local function CreateServerFrame(server)
 	joinButton.TextSize = 18
 	joinButton.ZIndex = 12
 
-	clickSound = Instance.new("Sound", joinButton)
+	local clickSound = Instance.new("Sound", joinButton)
 	clickSound.SoundId = "rbxassetid://9120093264"
 	clickSound.Volume = 1
 	clickSound.PlayOnRemove = false
 
 	joinButton.MouseButton1Click:Connect(function()
-		soundOk, soundErr = pcall(function()
+		local soundOk, soundErr = pcall(function()
 			clickSound:Play()
 		end)
 		if not soundOk then
 			warn("Failed to play click sound Join:", soundErr)
 		end
 
-		ok, err = pcall(function()
+		local ok, err = pcall(function()
 			TeleportService:TeleportToPlaceInstance(game.PlaceId, server.id, LocalPlayer)
 		end)
 		if not ok then
@@ -2204,7 +2204,7 @@ local function CreateServerFrame(server)
        server.timeObtained = server.timeObtained or formatTime()
     
         
-    timeLabel = Instance.new("TextLabel", serverFrame)
+    local timeLabel = Instance.new("TextLabel", serverFrame)
     timeLabel.Size = UDim2.new(0, 100, 0, 20)
     timeLabel.Position = UDim2.new(1, -110, 0.5, -50) 
     timeLabel.BackgroundTransparency = 1
@@ -2216,7 +2216,7 @@ local function CreateServerFrame(server)
     timeLabel.Text = server.timeObtained
 
         
-	copyJoinButton = Instance.new("TextButton", serverFrame)
+	local copyJoinButton = Instance.new("TextButton", serverFrame)
 	copyJoinButton.Size = UDim2.new(0, 100, 0, 30)
 	copyJoinButton.Position = UDim2.new(1, -110, 0.5, 25)
 	copyJoinButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
@@ -2226,21 +2226,21 @@ local function CreateServerFrame(server)
 	copyJoinButton.TextSize = 16
 	copyJoinButton.ZIndex = 12
 
-	clickSoundCopy = Instance.new("Sound", copyJoinButton)
+	local clickSoundCopy = Instance.new("Sound", copyJoinButton)
 	clickSoundCopy.SoundId = "rbxassetid://9120093264"
 	clickSoundCopy.Volume = 1
 	clickSoundCopy.PlayOnRemove = false
 
 	copyJoinButton.MouseButton1Click:Connect(function()
-		soundOk, soundErr = pcall(function()
+		local soundOk, soundErr = pcall(function()
 			clickSoundCopy:Play()
 		end)
 		if not soundOk then
 			warn("Failed to play click sound CopyJoin:", soundErr)
 		end
 
-		ok, err = pcall(function()
-			joinCommand = 'Roblox.GameLauncher.joinGameInstance(' .. game.PlaceId .. ', "' .. server.id .. '")'
+		local ok, err = pcall(function()
+			local joinCommand = 'Roblox.GameLauncher.joinGameInstance(' .. game.PlaceId .. ', "' .. server.id .. '")'
 			setclipboard(joinCommand)
 		end)
 		if not ok then
@@ -2258,27 +2258,27 @@ end
 --     (Global/Servers/FPS/PING)
 -- ════════════════════════════════════════
 
-fpsCheckInterval = 1
-minFPS = 21
-maxPing = 350 -- au-dessus de ça on passe en mode fluide
-smoothMode = false
+local fpsCheckInterval = 1
+local minFPS = 21
+local maxPing = 350 
+local smoothMode = false
 
 -- FPS Calculateurs
-RunService = game:GetService("RunService")
-lastTime = tick()
-frames = 0
+local RunService = game:GetService("RunService")
+local lastTime = tick()
+local frames = 0
 
 RunService.RenderStepped:Connect(function()
 	frames += 1
 	if tick() - lastTime >= fpsCheckInterval then
-		fps = frames / (tick() - lastTime)
-		smoothMode = fps < minFPS -- si FPS trop bas, mode fluide
+		local fps = frames / (tick() - lastTime)
+		smoothMode = fps < minFPS 
 		frames = 0
 		lastTime = tick()
 	end
 end)
 
--- Vérifie si un serveur a un ping trop élevé
+
 local function hasHighPing(servers)
 	if typeof(servers) ~= "table" then return false end
 	for _, server in ipairs(servers) do
@@ -2300,7 +2300,7 @@ function updateServerList(servers)
 		posChange = 8
 		table.clear(serverFrames)
 
-		-- si FPS bas OU pings trop élevés
+		
 		if smoothMode or hasHighPing(servers) then
 			task.spawn(function()
 				for _, server in ipairs(servers) do
@@ -2324,72 +2324,76 @@ end
 
 
 function refreshServers(orderBy)
+	task.spawn(function()
+		success, result = pcall(function()
+			return GetTotalPlayers(game.PlaceId)
+		end)
 
-task.spawn(function()
-    local success, result = pcall(function()
-        return GetTotalPlayers(game.PlaceId)
-    end)
+		if success and result then
+			cachedTotalPlayers = result
+		else
+			cachedTotalPlayers = "N/A"
+			warn("Unable to retrieve the total number of players :", result)
+		end
+	end)
 
-    if success and result then
-        cachedTotalPlayers = result
-    else
-        cachedTotalPlayers = "N/A"
-        warn("Unable to retrieve the total number of players :", result)
-    end
-end)
+	ok, servers = pcall(GetAllServers, game.PlaceId, orderBy)
 
-     ok, servers = pcall(GetAllServers, game.PlaceId, orderBy)
+	if typeof(servers) == "table" and #servers > 0 then
+		allServersFlat = {}
 
-    if typeof(servers) == "table" and #servers > 0 then
-        allServersFlat = {}
+		success, err = pcall(function()
+			for _, batch in ipairs(servers) do
+				for _, s in ipairs(batch) do
+					table.insert(allServersFlat, {
+						id = s.id,
+						playing = s.playing,
+						maxPlayers = s.maxPlayers,
+						ping = s.ping,
+						fps = s.fps,
+						timeObtained = formatTime()
+					})
+				end
+			end
+		end)
 
-        success, err = pcall(function()
-            for _, batch in ipairs(servers) do
-                for _, s in ipairs(batch) do
-                    table.insert(allServersFlat, {
-                        id = s.id,
-                        playing = s.playing,
-                        maxPlayers = s.maxPlayers,
-                        ping = s.ping,
-                        fps = s.fps,
-                        timeObtained = formatTime()
-                    })
-                end
-            end
-        end)
+		if not success then
+			warn("Flatten error:", err)
+			return
+		end
 
-        if not success then
-            warn("Flatten error:", err)
-            return
-        end
+		allServers = allServersFlat
 
-        allServers = allServersFlat
+		successHist, errHist = pcall(function()
+			for _, s in ipairs(allServersFlat) do
+				if s.id and not historyById[s.id] then
+					historyById[s.id] = true
+					table.insert(historyServers, {
+						id = s.id,
+						playing = s.playing,
+						maxPlayers = s.maxPlayers,
+						ping = s.ping,
+						fps = s.fps,
+						timeObtained = s.timeObtained or formatTime()
+					})
+				end
+			end
+		end)
 
-        for _, s in ipairs(allServersFlat) do
-            if s.id and not historyById[s.id] then
-                historyById[s.id] = true
-                table.insert(historyServers, {
-                    id = s.id,
-                    playing = s.playing,
-                    maxPlayers = s.maxPlayers,
-                    ping = s.ping,
-                    fps = s.fps,
-                    timeObtained = s.timeObtained or formatTime()
-                })
-            end
-        end
+		if not successHist then
+			warn("History insert error:", errHist)
+		end
 
-        if isHistoryMode then
-            updateServerList(historyServers)
-        else
-            updateServerList(allServers)
-        end
-    else
-        warn("No server found or API error.")
-        showErrorTween()
-    end
+		if isHistoryMode then
+			updateServerList(historyServers)
+		else
+			updateServerList(allServers)
+		end
+	else
+		warn("No server found or API error.")
+		showErrorTween()
+	end
 end
-
 
 
 refreshServers()
@@ -2401,14 +2405,13 @@ UserInputService.InputBegan:Connect(function(input, gameProcessed)
 	end
 end)
 
-
 --------------------------------------------------------------------------------------------------------------------
 
 -- ════════════════════════════════════════
 --           (Button/Refresh)
 -- ════════════════════════════════════════
 
-langText = {
+local langText = {
 	["fr"] = "Erreur de chargement. Réessaie.",
 	["en"] = "Error loading. Please try again.",
 	["es"] = "Error al cargar. Inténtalo de nuevo.",
@@ -2428,7 +2431,7 @@ local function getTranslatedMessage()
 end
 
 
-NotificationLib = {
+local NotificationLib = {
 	_notifications = {},
 	_theme = {
 		primaryColor = Color3.fromRGB(30, 30, 30),
@@ -2553,7 +2556,7 @@ local function CreateRefreshButton(mainFrame)
 			warn("Failed to play click sound refresh:", soundErr)
 		end
 
-		success, err = pcall(refreshServers)
+		local success, err = pcall(refreshServers)
 		if not success then
 			NotificationLib:Notify({
 				Title = "Error",
@@ -2567,7 +2570,7 @@ local function CreateRefreshButton(mainFrame)
 end
 
 
-refreshBtn = CreateRefreshButton(mainFrame)
+local refreshBtn = CreateRefreshButton(mainFrame)
 
 --------------------------------------------------------------------------------------------------------------------
 
@@ -2636,29 +2639,51 @@ maxCorner = Instance.new("UICorner")
 maxCorner.Parent = maxPlayersBtn
 maxCorner.CornerRadius = UDim.new(0,8)
 
-clickSoundLow = Instance.new("Sound", lowPlayersBtn)
+local clickSoundLow = Instance.new("Sound", lowPlayersBtn)
 clickSoundLow.SoundId = "rbxassetid://9120093264"
 clickSoundLow.Volume = 1
 clickSoundLow.PlayOnRemove = false
 
-clickSoundMax = Instance.new("Sound", maxPlayersBtn)
+local clickSoundMax = Instance.new("Sound", maxPlayersBtn)
 clickSoundMax.SoundId = "rbxassetid://9120093264"
 clickSoundMax.Volume = 1
 clickSoundMax.PlayOnRemove = false
 
 
 lowPlayersBtn.MouseButton1Click:Connect(function()
-	clickSoundLow:Play()
-	local source = isHistoryMode and historyServers or allServers
-	local sorted = sortServers(source, "lowPlayers")
-	updateServerList(sorted)
+	local soundOk, soundErr = pcall(function()
+		clickSoundLow:Play()
+	end)
+	if not soundOk then
+		warn("Failed to play click sound lowPlayers:", soundErr)
+	end
+
+	local ok, err = pcall(function()
+		local source = isHistoryMode and historyServers or allServers
+		local sorted = sortServers(source, "lowPlayers")
+		updateServerList(sorted)
+	end)
+	if not ok then
+		warn("API error during lowPlayers. Please try again.", err)
+	end
 end)
 
 maxPlayersBtn.MouseButton1Click:Connect(function()
-	clickSoundMax:Play()
-	local source = isHistoryMode and historyServers or allServers
-	local sorted = sortServers(source, "maxPlayers")
-	updateServerList(sorted)
+	local soundOk, soundErr = pcall(function()
+		clickSoundMax:Play()
+	end)
+	if not soundOk then
+		warn("Failed to play click sound maxPlayers:", soundErr)
+	end
+
+	local ok, err = pcall(function()
+		local source = isHistoryMode and historyServers or allServers
+		local sorted = sortServers(source, "maxPlayers")
+		updateServerList(sorted)
+	end)
+	if not ok then
+		warn("API error during MaxPlayers. Please try again.", err)
+	end
 end)
 
 --------------------------------------------------------------------------------------------------------------------
@@ -2667,7 +2692,7 @@ end)
 --         (Button/Close)
 -- ════════════════════════════════════════
 
-closeBtn = Instance.new("ImageButton", mainFrame)
+local closeBtn = Instance.new("ImageButton", mainFrame)
 closeBtn.AnchorPoint = Vector2.new(0.5, 0.5)
 closeBtn.Size = UDim2.new(0, 40, 0, 40)
 closeBtn.Position = UDim2.new(0.5, 298, 0.5, -220)
@@ -2675,13 +2700,13 @@ closeBtn.Image = "http://www.roblox.com/asset/?id=138896199949173"
 closeBtn.BackgroundTransparency = 1
 closeBtn.ZIndex = 6
 
-clickSoundClose = Instance.new("Sound")
+local clickSoundClose = Instance.new("Sound")
 clickSoundClose.SoundId = "rbxassetid://9120093264"
 clickSoundClose.Volume = 1
 clickSoundClose.Parent = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui") 
 
 closeBtn.MouseButton1Click:Connect(function()
-	soundOk, soundErr = pcall(function()
+	local soundOk, soundErr = pcall(function()
 		clickSoundClose:Play()
 	end)
 	if not soundOk then
@@ -2706,7 +2731,7 @@ end)
 --         (Button/Rejoin)
 -- ════════════════════════════════════════
 
-langText = {
+local langText = {
 	["fr"] = "Reconnexion au serveur...",
 	["en"] = "Reconnecting to server...",
 	["es"] = "Reconectando al servidor...",
@@ -2727,15 +2752,15 @@ local function getTranslatedMessage()
 		tries = tries + 1
 		task.wait(0.05)
 	end
-	langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1, 2)
+	local langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1, 2)
 	return langText[langCode] or langText["en"]
 end
 
 
-startTime = os.clock()
+local startTime = os.clock()
 
 
-NotificationLib = {
+local NotificationLib = {
 	_notifications = {},
 	_theme = {
 		primaryColor = Color3.fromRGB(30, 30, 30),
@@ -2841,11 +2866,11 @@ end
 
 task.wait(0.1)
 
-SCRIPT_SOURCE_SERVER_FINDER_DELUXE = [=[
+local SCRIPT_SOURCE_SERVER_FINDER_DELUXE = [=[
 loadstring(game:HttpGet("https://raw.githubusercontent.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/refs/heads/main/.luau"))()
 ]=]
 
-RejoinButton = Instance.new("ImageButton")
+local RejoinButton = Instance.new("ImageButton")
 RejoinButton.Parent = mainFrame
 RejoinButton.AnchorPoint = Vector2.new(0.5, 0.5)
 RejoinButton.Size = UDim2.new(0, 40, 0, 40)
@@ -2855,14 +2880,14 @@ RejoinButton.BackgroundTransparency = 1
 RejoinButton.ZIndex = 12
 
 
-clickSoundRejoin = Instance.new("Sound", RejoinButton)
+local clickSoundRejoin = Instance.new("Sound", RejoinButton)
 clickSoundRejoin.SoundId = "rbxassetid://9120093264"
 clickSoundRejoin.Volume = 1
 clickSoundRejoin.PlayOnRemove = false
 
 RejoinButton.MouseButton1Click:Connect(function()
 	
-	soundOk, soundErr = pcall(function()
+	local soundOk, soundErr = pcall(function()
 		clickSoundRejoin:Play()
 	end)
 	if not soundOk then
@@ -2870,7 +2895,7 @@ RejoinButton.MouseButton1Click:Connect(function()
 	end
 
 	
-	success, err = pcall(function()	
+	local success, err = pcall(function()	
 		NotificationLib:Notify({
 			Title = string.format("Time used: %.3f s", os.clock() - startTime),
 			Message = getTranslatedMessage(),
@@ -2897,7 +2922,7 @@ end)
 -- ════════════════════════════════════════
 
 
-resizeButton = Instance.new("ImageButton", mainFrame)
+local resizeButton = Instance.new("ImageButton", mainFrame)
 resizeButton.AnchorPoint = Vector2.new(0.5, 0.5)
 resizeButton.Size = UDim2.new(0, 40, 0, 40)
 resizeButton.Position = UDim2.new(0.5, 157, 0.5, -220)
@@ -2905,9 +2930,9 @@ resizeButton.Image = "http://www.roblox.com/asset/?id=92176830367195"
 resizeButton.BackgroundTransparency = 1
 resizeButton.ZIndex = 12
 
-isSmall = true 
+local isSmall = true 
 
-clickSoundResize = Instance.new("Sound", resizeButton)
+local clickSoundResize = Instance.new("Sound", resizeButton)
 clickSoundResize.SoundId = "rbxassetid://9120093264"
 clickSoundResize.Volume = 1
 clickSoundResize.PlayOnRemove = false
@@ -2971,7 +2996,7 @@ local function toggleGuiSize()
             maxPlayersBtn.Position = UDim2.new(0.5, -235, 0.5, -224)
         end
 
-		-- History / Best Latency / Back / Refresh are parented to headerFrame (auto-align)
+		
    
     else
         
@@ -3040,7 +3065,7 @@ resizeButton.MouseButton1Click:Connect(toggleGuiSize)
 -- ════════════════════════════════════════
 
 pcall(function()
-Modules = {
+local Modules = {
 	Colors = {
 		["Grey"] = "254, 254, 254",
 		["Cyan"] = "33, 161, 163"
@@ -3066,7 +3091,7 @@ Modules.print = function(color, text, size)
 		return 
 	end 
 
-	Text = '<font color="rgb(' .. Modules.Colors[color] .. ')"'
+	local Text = '<font color="rgb(' .. Modules.Colors[color] .. ')"'
 	if size then
 		Text = Text .. ' size="' .. tostring(size) .. '"'
 	end
@@ -3074,9 +3099,9 @@ Modules.print = function(color, text, size)
 	print(Text)
 end
 
-version = "8.4"
+local version = "8.4"
 
-translations = {
+local translations = {
 	["fr"] = {
 		line = "-------------------------------------------------------------------------------------",
 		executed = "Script Server Finder Deluxe lancé !!!",
@@ -3135,8 +3160,8 @@ translations = {
 }
 
 
-langCode = game:GetService("LocalizationService").RobloxLocaleId:lower():match("^([a-z][a-z])") or "en"
-msg = translations[langCode] or translations["en"]
+local langCode = game:GetService("LocalizationService").RobloxLocaleId:lower():match("^([a-z][a-z])") or "en"
+local msg = translations[langCode] or translations["en"]
 
 Modules.ChangeColor()
 Modules.print("Grey", msg.line, 20)
