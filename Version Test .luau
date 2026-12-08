@@ -550,11 +550,20 @@ local httprequest = (syn and syn.request) or (http and http.request) or http_req
 --   (Détection HTTP Function / Détection GetGenv / Request) 
 -- ══════════════════════════════════════════════════════════
 
+
 local hasGetGenv = false
+local hasTostring = false
 
 pcall(function()
 	if typeof(getgenv) == "function" then
 		hasGetGenv = true
+	end
+end)
+
+pcall(function()
+	if typeof(tostring) == "function" then
+		local result = tostring(123)
+		hasTostring = result == "123"
 	end
 end)
 
@@ -598,6 +607,7 @@ end
 local translations = {
 	fr = {
 		getgenv = "La fonction getgenv est introuvable ! ⚠️",
+		tostring = "La fonction tostring est introuvable ou indisponible ! ⚠️",
 		http = "Aucune fonction HTTP supportée trouvée ! ⚠️",
 		request = "Aucune fonction request supportée trouvée ! ⚠️",
 		httpService = "Le service HttpService est introuvable ! ⚠️",
@@ -605,6 +615,7 @@ local translations = {
 	},
 	en = {
 		getgenv = "getgenv function not found! ⚠️",
+		tostring = "tostring function not found or unavailable! ⚠️",
 		http = "No supported HTTP request function found! ⚠️",
 		request = "No supported request function found! ⚠️",
 		httpService = "HttpService service not found! ⚠️",
@@ -612,6 +623,7 @@ local translations = {
 	},
 	es = {
 		getgenv = "¡Función getgenv no encontrada! ⚠️",
+		tostring = "¡La función tostring no se encontró o no está disponible! ⚠️",
 		http = "¡No se encontró ninguna función HTTP compatible! ⚠️",
 		request = "¡No se encontró ninguna función request compatible! ⚠️",
 		httpService = "¡No se encontró el servicio HttpService! ⚠️",
@@ -619,6 +631,7 @@ local translations = {
 	},
 	pt = {
 		getgenv = "Função getgenv não encontrada! ⚠️",
+		tostring = "Função tostring não encontrada ou indisponível! ⚠️",
 		http = "Nenhuma função HTTP suportada encontrada! ⚠️",
 		request = "Nenhuma função request suportada encontrada! ⚠️",
 		httpService = "Serviço HttpService não encontrado! ⚠️",
@@ -626,6 +639,7 @@ local translations = {
 	},
 	tr = {
 		getgenv = "getgenv işlevi bulunamadı! ⚠️",
+		tostring = "tostring işlevi bulunamadı veya kullanılamıyor! ⚠️",
 		http = "Desteklenen HTTP isteği işlevi bulunamadı! ⚠️",
 		request = "Desteklenen request işlevi bulunamadı! ⚠️",
 		httpService = "HttpService servisi bulunamadı! ⚠️",
@@ -633,6 +647,7 @@ local translations = {
 	},
 	it = {
 		getgenv = "Funzione getgenv non trovata! ⚠️",
+		tostring = "Funzione tostring non trovata o non disponibile! ⚠️",
 		http = "Nessuna funzione HTTP supportata trovata! ⚠️",
 		request = "Nessuna funzione request supportata trovata! ⚠️",
 		httpService = "Servizio HttpService non trovato! ⚠️",
@@ -640,6 +655,7 @@ local translations = {
 	},
 	de = {
 		getgenv = "getgenv-Funktion nicht gefunden! ⚠️",
+		tostring = "tostring-Funktion nicht gefunden oder nicht verfügbar! ⚠️",
 		http = "Keine unterstützte HTTP-Anfragefunktion gefunden! ⚠️",
 		request = "Keine unterstützte request-Funktion gefunden! ⚠️",
 		httpService = "HttpService-Dienst nicht gefunden! ⚠️",
@@ -647,6 +663,7 @@ local translations = {
 	},
 	ar = {
 		getgenv = "لم يتم العثور على دالة getgenv! ⚠️",
+		tostring = "دالة tostring غير موجودة أو غير متاحة! ⚠️",
 		http = "لم يتم العثور على أي دالة HTTP مدعومة! ⚠️",
 		request = "لم يتم العثور على أي دالة request مدعومة! ⚠️",
 		httpService = "لم يتم العثور على خدمة HttpService! ⚠️",
@@ -654,6 +671,7 @@ local translations = {
 	},
 	ja = {
 		getgenv = "getgenv 関数が見つかりません！⚠️",
+		tostring = "tostring 関数が見つからないか、利用できません！⚠️",
 		http = "サポートされているHTTPリクエスト機能が見つかりません！⚠️",
 		request = "サポートされているrequest関数が見つかりません！⚠️",
 		httpService = "HttpService が見つかりません！⚠️",
@@ -661,6 +679,7 @@ local translations = {
 	},
 	ru = {
 		getgenv = "Функция getgenv не найдена! ⚠️",
+		tostring = "Функция tostring не найдена или недоступна! ⚠️",
 		http = "Поддерживаемая функция HTTP-запроса не найдена! ⚠️",
 		request = "Поддерживаемая функция request не найдена! ⚠️",
 		httpService = "Служба HttpService не найдена! ⚠️",
@@ -668,6 +687,7 @@ local translations = {
 	},
 	zh = {
 		getgenv = "未找到 getgenv 函数！⚠️",
+		tostring = "未找到或无法使用 tostring 函数！⚠️",
 		http = "未找到受支持的HTTP请求函数！⚠️",
 		request = "未找到受支持的request函数！⚠️",
 		httpService = "未找到 HttpService 服务！⚠️",
@@ -792,6 +812,16 @@ if not hasGetGenv then
 	})
 end
 
+if not hasTostring then
+	warn("[TOSTRING WARNING] tostring function not found or unavailable")
+
+	NotificationLib:Notify({
+		Title = "TOSTRING WARNING",
+		Message = getTranslatedMessage("tostring"),
+		Duration = 5
+	})
+end
+
 if not httpSuccess then
 	warn("[HTTP WARNING] No supported HTTP request function found")
 
@@ -829,10 +859,12 @@ if not jsonDecodeSuccess then
 end
 
 _G.MISSING_GETGENV = not hasGetGenv
+_G.MISSING_TOSTRING = not hasTostring
 _G.MISSING_HTTP = not httpSuccess
 _G.MISSING_REQUEST = not httpSuccess
 _G.MISSING_HTTPSERVICE = not httpServiceSuccess
 _G.MISSING_JSONDECODE = not jsonDecodeSuccess
+
 
 --------------------------------------------------------------------------------------------------------------------
 
@@ -1747,7 +1779,7 @@ versionLabel = Instance.new("TextLabel", mainFrame)
 versionLabel.Size = UDim2.new(0, 150, 0, 25)
 versionLabel.Position = UDim2.new(0, 10, 0, 8)
 versionLabel.BackgroundTransparency = 1
-versionLabel.Text = "v8.4"
+versionLabel.Text = "v8.5"
 versionLabel.Font = Enum.Font.Ubuntu
 versionLabel.TextSize = 16
 versionLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
@@ -3000,7 +3032,7 @@ local function toggleGuiSize()
    
     else
         
-        mainFrame.Size = UDim2.new(0, 549, 0, 390)
+        mainFrame.Size = UDim2.new(0, 575, 0, 390)
         scrollFrame.Position = UDim2.new(0, 5, 0, 130)
         scrollFrame.Size = UDim2.new(1, -10, 1, -135)
 
@@ -3013,13 +3045,13 @@ local function toggleGuiSize()
         end
 
         if refreshBtn then
-            refreshBtn.Position = UDim2.new(0.5, 225, 0.5, -175)
+            refreshBtn.Position = UDim2.new(0.5, 234, 0.5, -175)
             refreshBtn.AnchorPoint = Vector2.new(0.5, 0.5)
             refreshBtn.Size = UDim2.new(0, 30, 0, 30)
         end
 
         if closeBtn then
-            closeBtn.Position = UDim2.new(0.5, 255, 0.5, -175)
+            closeBtn.Position = UDim2.new(0.5, 265, 0.5, -175)
             closeBtn.AnchorPoint = Vector2.new(0.5, 0.5)
             closeBtn.Size = UDim2.new(0, 25, 0, 25)
         end
@@ -3027,27 +3059,26 @@ local function toggleGuiSize()
         if RejoinButton then
             RejoinButton.AnchorPoint = Vector2.new(0.5, 0.5)
             RejoinButton.Size = UDim2.new(0, 25, 0, 25)
-            RejoinButton.Position = UDim2.new(0.5, 195, 0.5, -175)
+            RejoinButton.Position = UDim2.new(0.5, 204, 0.5, -175)
         end
 
         if maxPlayersBtn then
             maxPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-            maxPlayersBtn.Size = UDim2.new(0, 45, 0, 24)
-            maxPlayersBtn.Position = UDim2.new(0, 62, 0, 20)
+            maxPlayersBtn.Size = UDim2.new(0, 49, 0, 24)
+            maxPlayersBtn.Position = UDim2.new(0, 77, 0, 20)
         end
 
         if lowPlayersBtn then
            lowPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-           lowPlayersBtn.Size = UDim2.new(0, 45, 0, 24)
-           lowPlayersBtn.Position = UDim2.new(0, 112, 0, 20)
+           lowPlayersBtn.Size = UDim2.new(0, 49, 0, 24)
+           lowPlayersBtn.Position = UDim2.new(0, 133, 0, 20)
         end
 
 		
-
         if resizeButton then
             resizeButton.AnchorPoint = Vector2.new(0.5, 0.5)
             resizeButton.Size = UDim2.new(0, 25, 0, 25)
-            resizeButton.Position = UDim2.new(0.5, 167, 0.5, -175)
+            resizeButton.Position = UDim2.new(0.5, 175, 0.5, -175)
         end
     end
 
@@ -3099,7 +3130,7 @@ Modules.print = function(color, text, size)
 	print(Text)
 end
 
-local version = "8.4"
+local version = "8.5"
 
 local translations = {
 	["fr"] = {
