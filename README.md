@@ -17,45 +17,46 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/MaxproGlitcher/Server
 ![image atl](https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/blob/bdd3906bfc69ebffb31a00b7eb07a9fa3c78f34d/Server%20Finder%20Deluxe%20Logo%20.jpg)
 
 
-
-
 # Server Finder Deluxe Back Up
 
-# Official New Version Announcement
+# Official Version & Security Announcement
 
-The original **Server Finder Deluxe** project is now considered **discontinued**.
+**Server Finder Deluxe Back Up is the only authentic and officially maintained version of Server Finder Deluxe.**
 
-Due to fraudulent users creating fake and malicious versions using the **Server Finder Deluxe** name, these unauthorized versions were falsely associated with the original project. This caused confusion within the community and damaged the reputation of the original software.
+The original project was targeted by malicious individuals who created unauthorized copies of the script using the Server Finder Deluxe name. Some of these copies contained malicious code and were falsely presented as legitimate versions of the original project.
 
-Because of these issues, the original GitHub repository was removed as a result of these fraudulent and malicious copies.
+To protect users and prevent further confusion, the previously published repository and unauthorized distributions were removed.
 
-To continue the project safely, **Server Finder Deluxe Back Up** is now the **only official and legitimate version** of Server Finder Deluxe.
+**Server Finder Deluxe Back Up** is the official and legitimate continuation of the project, developed and maintained exclusively by **MaxproGlitcher**.
+
+Any other versions claiming to be official but not published through the repository below are not authorized or verified by the developer.
+
+Always verify that you are downloading the script from the official repository.
+
+# Official Repository
+
+https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up
+
+---
 
 # About This Version
 
-#**Server Finder Deluxe Back Up** is the official continuation of the original project, maintained and developed by **MaxproGlitcher**.
+**Server Finder Deluxe Back Up** continues the development of the original Server Finder Deluxe project, introducing improvements, new features, and optimizations.
 
-# This repository is the trusted source for:
+This repository is the trusted source for:
 
-* Official updates and releases.
-* Safe downloads.
-* Continued development of Server Finder Deluxe.
-* Protection against fake and malicious copies.
-* A reliable place for the community to follow the project.
+- Official updates and releases.
+- Safe and verified downloads.
+- Continued development of Server Finder Deluxe.
+- New features and performance improvements.
+- Protection against unauthorized and malicious copies.
+- A reliable place for the community to follow the project.
 
-Always verify that you are using the official GitHub repository before downloading or running any version.
-
-Thank you to everyone who supported the original **Server Finder Deluxe**. This new version continues the project with a safer and more secure future.
-
-
-
-Official Repository:
-https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up
-
+Thank you to everyone who continues to support Server Finder Deluxe and its development.
 
 # Security & Transparency
 
-The main goal of **Server Finder Deluxe Back Up** has always been to provide a free and safe way to search for public servers.
+The main goal of **Server Finder Deluxe Back Up** has always been to provide a free and safe way to search for public Roblox servers.
 
 Server Finder Deluxe Back Up is designed to support different environments, including:
 
@@ -64,7 +65,7 @@ Server Finder Deluxe Back Up is designed to support different environments, incl
 - iOS
 - Mac
 
-The script requires an environment that supports the following functions:
+The script requires an execution environment that supports the following functions:
 
 - **HTTP Request Function** (`request`)
 - **HttpService** support
@@ -73,20 +74,20 @@ The script requires an environment that supports the following functions:
 
 Server Finder Deluxe Back Up does **not require 100UNC** to run. However, the required functions listed above must be available in your execution environment for the script to work correctly.
 
-Server Finder Deluxe Back Up uses advanced server-search engineering designed to efficiently discover and analyze Roblox public servers.
+The script uses advanced server-search engineering designed to efficiently discover and analyze Roblox public servers.
 
 The system can retrieve and display important information about discovered public servers, including:
 
-* Public server IDs Normal Servers / latency
-* Game / Place IDs Normal Servers / latency
-* Current player count and maximum player capacity Normal Servers / latency
-* Server ping Normal Servers / latency
-* Shows the actual FPS Normal Servers / latency
-* Also get the result showing the actual number of players in the game / latency
-* Server performance information Normal Servers / latency
-* BestLatency server results 
+- Public Server IDs (Normal Servers / BestLatency)
+- Game IDs and Place IDs (Normal Servers / BestLatency)
+- Current player count and maximum player capacity
+- Server ping and connection latency
+- Actual server FPS
+- Total player counts
+- Server performance information
+- BestLatency server results
 
-The advanced search system is designed to find public servers efficiently and help identify servers with better latency and performance.
+The advanced search system is designed to find public servers efficiently and help users identify servers with better latency and performance.
 
 # Advanced Server Search
 
@@ -96,11 +97,11 @@ The system analyzes available public-server information and can prioritize serve
 
 The **BestLatency** functionality is designed to help users find public servers with lower latency and better connection performance.
 
-Server Finder Deluxe Back Up is focused on providing a fast, transparent, and reliable way to search and analyze public Roblox servers.
+Server Finder Deluxe Back Up focuses on providing a fast, transparent, and reliable way to search and analyze public Roblox servers.
 
 # Server History
 
-Server Finder Deluxe Back Up now includes a new **History Servers** feature.
+Server Finder Deluxe Back Up includes a **History Servers** feature.
 
 This option allows users to access previously discovered servers through a server history system.
 
@@ -110,32 +111,37 @@ The feature makes it easier to review previously found public servers without ha
 
 # Privacy Commitment
 
-#1**Server Finder Deluxe Back Up does not collect any personal information.**
+**Server Finder Deluxe Back Up does not collect personal information.**
 
-#The project does not request, store, or access:
+The project does not request, store, or access:
 
-* Your account information
-* Your passwords
-* Your location
-* Any private or personal data
+- Your account information
+- Your passwords
+- Your personal location
+- Private or personal data
 
 Your safety and privacy are a priority.
 
-We always recommend checking the source code of any script before executing it, even if it comes from a trusted place. Reviewing the code allows you to verify that the script is safe and understand what it does.
+We always recommend checking the source code of any script before executing it, even if it comes from a trusted source. Reviewing the code allows you to verify its contents and understand what it does.
 
 # Open Source & Safety
 
-Server Finder Deluxe Back Up has always been an **open-source project** and does not use script obfuscation.
+Server Finder Deluxe Back Up is an **open-source project** and does not use script obfuscation.
 
-Be careful: many scripts with similar names or similar purposes may use obfuscated code. Obfuscated scripts can hide malicious actions, including potentially harmful code.
+Be careful: scripts with similar names or purposes may contain obfuscated code. Obfuscation can make it difficult to identify potentially malicious actions hidden within a script.
 
-For your security, always verify the source of the scripts you use.
+For your security, always verify the source of the scripts you use and avoid unauthorized copies.
 
 The priority of **Server Finder Deluxe Back Up** is simple:
 
 **Providing a transparent, safe, and trusted experience for the community.**
 
-**Created and maintained by MaxproGlitcher**
+---
+
+**Created, developed and maintained by MaxproGlitcher.**
+
+© 2026 MaxproGlitcher. All rights reserved.
+
 
 
 
