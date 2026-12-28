@@ -594,6 +594,8 @@ local httprequest = (syn and syn.request) or (http and http.request) or http_req
 
 local hasGetGenv = false
 local hasTostring = false
+local hasTable = false
+local hasData = false
 
 pcall(function()
 	if typeof(getgenv) == "function" then
@@ -605,6 +607,18 @@ pcall(function()
 	if typeof(tostring) == "function" then
 		local result = tostring(123)
 		hasTostring = result == "123"
+	end
+end)
+
+pcall(function()
+	if typeof(table) == "table" and typeof(table.insert) == "function" then
+		hasTable = true
+	end
+end)
+
+pcall(function()
+	if typeof(DATA) == "table" or typeof(Data) == "table" or typeof(_G.DATA) == "table" then
+		hasData = true
 	end
 end)
 
@@ -652,7 +666,9 @@ local translations = {
 		http = "Aucune fonction HTTP supportée trouvée ! ⚠️",
 		request = "Aucune fonction request supportée trouvée ! ⚠️",
 		httpService = "Le service HttpService est introuvable ! ⚠️",
-		jsonDecode = "La fonction JSONDecode est indisponible ! ⚠️"
+		jsonDecode = "La fonction JSONDecode est indisponible ! ⚠️",
+		table = "La table (table library) est introuvable ! ⚠️",
+		data = "DATA / Data est introuvable ! ⚠️"
 	},
 	en = {
 		getgenv = "getgenv function not found! ⚠️",
@@ -660,7 +676,9 @@ local translations = {
 		http = "No supported HTTP request function found! ⚠️",
 		request = "No supported request function found! ⚠️",
 		httpService = "HttpService service not found! ⚠️",
-		jsonDecode = "JSONDecode function unavailable! ⚠️"
+		jsonDecode = "JSONDecode function unavailable! ⚠️",
+		table = "Table library not found! ⚠️",
+		data = "DATA / Data not found! ⚠️"
 	},
 	es = {
 		getgenv = "¡Función getgenv no encontrada! ⚠️",
@@ -668,7 +686,9 @@ local translations = {
 		http = "¡No se encontró ninguna función HTTP compatible! ⚠️",
 		request = "¡No se encontró ninguna función request compatible! ⚠️",
 		httpService = "¡No se encontró el servicio HttpService! ⚠️",
-		jsonDecode = "¡La función JSONDecode no está disponible! ⚠️"
+		jsonDecode = "¡La función JSONDecode no está disponible! ⚠️",
+		table = "¡Biblioteca Table no encontrada! ⚠️",
+		data = "¡DATA / Data no encontrado! ⚠️"
 	},
 	pt = {
 		getgenv = "Função getgenv não encontrada! ⚠️",
@@ -676,7 +696,9 @@ local translations = {
 		http = "Nenhuma função HTTP suportada encontrada! ⚠️",
 		request = "Nenhuma função request suportada encontrada! ⚠️",
 		httpService = "Serviço HttpService não encontrado! ⚠️",
-		jsonDecode = "Função JSONDecode indisponível! ⚠️"
+		jsonDecode = "Função JSONDecode indisponível! ⚠️",
+		table = "Biblioteca Table não encontrada! ⚠️",
+		data = "DATA / Data não encontrado! ⚠️"
 	},
 	tr = {
 		getgenv = "getgenv işlevi bulunamadı! ⚠️",
@@ -684,7 +706,9 @@ local translations = {
 		http = "Desteklenen HTTP isteği işlevi bulunamadı! ⚠️",
 		request = "Desteklenen request işlevi bulunamadı! ⚠️",
 		httpService = "HttpService servisi bulunamadı! ⚠️",
-		jsonDecode = "JSONDecode işlevi kullanılamıyor! ⚠️"
+		jsonDecode = "JSONDecode işlevi kullanılamıyor! ⚠️",
+		table = "Table kütüphanesi bulunamadı! ⚠️",
+		data = "DATA / Data bulunamadı! ⚠️"
 	},
 	it = {
 		getgenv = "Funzione getgenv non trovata! ⚠️",
@@ -692,7 +716,9 @@ local translations = {
 		http = "Nessuna funzione HTTP supportata trovata! ⚠️",
 		request = "Nessuna funzione request supportata trovata! ⚠️",
 		httpService = "Servizio HttpService non trovato! ⚠️",
-		jsonDecode = "Funzione JSONDecode non disponibile! ⚠️"
+		jsonDecode = "Funzione JSONDecode non disponibile! ⚠️",
+		table = "Libreria Table non trovata! ⚠️",
+		data = "DATA / Data non trovato! ⚠️"
 	},
 	de = {
 		getgenv = "getgenv-Funktion nicht gefunden! ⚠️",
@@ -700,7 +726,9 @@ local translations = {
 		http = "Keine unterstützte HTTP-Anfragefunktion gefunden! ⚠️",
 		request = "Keine unterstützte request-Funktion gefunden! ⚠️",
 		httpService = "HttpService-Dienst nicht gefunden! ⚠️",
-		jsonDecode = "JSONDecode-Funktion nicht verfügbar! ⚠️"
+		jsonDecode = "JSONDecode-Funktion nicht verfügbar! ⚠️",
+		table = "Table-Bibliothek nicht gefunden! ⚠️",
+		data = "DATA / Data nicht gefunden! ⚠️"
 	},
 	ar = {
 		getgenv = "لم يتم العثور على دالة getgenv! ⚠️",
@@ -708,7 +736,9 @@ local translations = {
 		http = "لم يتم العثور على أي دالة HTTP مدعومة! ⚠️",
 		request = "لم يتم العثور على أي دالة request مدعومة! ⚠️",
 		httpService = "لم يتم العثور على خدمة HttpService! ⚠️",
-		jsonDecode = "دالة JSONDecode غير متاحة! ⚠️"
+		jsonDecode = "دالة JSONDecode غير متاحة! ⚠️",
+		table = "مكتبة Table غير موجودة! ⚠️",
+		data = "DATA / Data غير موجود! ⚠️"
 	},
 	ja = {
 		getgenv = "getgenv 関数が見つかりません！⚠️",
@@ -716,7 +746,9 @@ local translations = {
 		http = "サポートされているHTTPリクエスト機能が見つかりません！⚠️",
 		request = "サポートされているrequest関数が見つかりません！⚠️",
 		httpService = "HttpService が見つかりません！⚠️",
-		jsonDecode = "JSONDecode 関数が利用できません！⚠️"
+		jsonDecode = "JSONDecode 関数が利用できません！⚠️",
+		table = "Table ライブラリが見つかりません！⚠️",
+		data = "DATA / Data が見つかりません！⚠️"
 	},
 	ru = {
 		getgenv = "Функция getgenv не найдена! ⚠️",
@@ -724,7 +756,9 @@ local translations = {
 		http = "Поддерживаемая функция HTTP-запроса не найдена! ⚠️",
 		request = "Поддерживаемая функция request не найдена! ⚠️",
 		httpService = "Служба HttpService не найдена! ⚠️",
-		jsonDecode = "Функция JSONDecode недоступна! ⚠️"
+		jsonDecode = "Функция JSONDecode недоступна! ⚠️",
+		table = "Библиотека Table не найдена! ⚠️",
+		data = "DATA / Data не найден! ⚠️"
 	},
 	zh = {
 		getgenv = "未找到 getgenv 函数！⚠️",
@@ -732,14 +766,15 @@ local translations = {
 		http = "未找到受支持的HTTP请求函数！⚠️",
 		request = "未找到受支持的request函数！⚠️",
 		httpService = "未找到 HttpService 服务！⚠️",
-		jsonDecode = "JSONDecode 函数不可用！⚠️"
+		jsonDecode = "JSONDecode 函数不可用！⚠️",
+		table = "未找到 Table 库！⚠️",
+		data = "未找到 DATA / Data！⚠️"
 	}
 }
 
 local function getTranslatedMessage(key)
 	local langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1, 2)
 	local language = translations[langCode] or translations.en
-
 	return language[key] or translations.en[key] or key
 end
 
@@ -790,9 +825,7 @@ function NotificationLib:_animateOut(frame)
 			BackgroundTransparency = 1
 		}
 	)
-
 	tween:Play()
-
 	tween.Completed:Connect(function()
 		if frame.Parent then
 			frame:Destroy()
@@ -803,14 +836,12 @@ end
 function NotificationLib:Notify(opt)
 	self:_init()
 	opt = opt or {}
-
 	local frame = Instance.new("Frame")
 	frame.Size = UDim2.new(0, 340, 0, 90)
 	frame.AnchorPoint = Vector2.new(1, 1)
 	frame.Position = self:_calculatePosition(#self._notifications + 1)
 	frame.BackgroundColor3 = self._theme.primaryColor
 	frame.Parent = self._container
-
 	Instance.new("UICorner", frame).CornerRadius = self._theme.cornerRadius
 
 	local title = Instance.new("TextLabel", frame)
@@ -845,7 +876,6 @@ end
 
 if not hasGetGenv then
 	warn("[EXPLOIT WARNING] getgenv function not found")
-
 	NotificationLib:Notify({
 		Title = "EXPLOIT WARNING",
 		Message = getTranslatedMessage("getgenv"),
@@ -855,7 +885,6 @@ end
 
 if not hasTostring then
 	warn("[TOSTRING WARNING] tostring function not found or unavailable")
-
 	NotificationLib:Notify({
 		Title = "TOSTRING WARNING",
 		Message = getTranslatedMessage("tostring"),
@@ -863,15 +892,31 @@ if not hasTostring then
 	})
 end
 
+if not hasTable then
+	warn("[TABLE WARNING] Table library not found")
+	NotificationLib:Notify({
+		Title = "TABLE WARNING",
+		Message = getTranslatedMessage("table"),
+		Duration = 5
+	})
+end
+
+if not hasData then
+	warn("[DATA WARNING] DATA / Data not found")
+	NotificationLib:Notify({
+		Title = "DATA WARNING",
+		Message = getTranslatedMessage("data"),
+		Duration = 5
+	})
+end
+
 if not httpSuccess then
 	warn("[HTTP WARNING] No supported HTTP request function found")
-
 	NotificationLib:Notify({
 		Title = "HTTP WARNING",
 		Message = getTranslatedMessage("http"),
 		Duration = 5
 	})
-
 	NotificationLib:Notify({
 		Title = "REQUEST WARNING",
 		Message = getTranslatedMessage("request"),
@@ -881,7 +926,6 @@ end
 
 if not httpServiceSuccess then
 	warn("[HTTPSERVICE WARNING] HttpService not found")
-
 	NotificationLib:Notify({
 		Title = "HTTPSERVICE WARNING",
 		Message = getTranslatedMessage("httpService"),
@@ -891,7 +935,6 @@ end
 
 if not jsonDecodeSuccess then
 	warn("[JSONDECODE WARNING] JSONDecode unavailable")
-
 	NotificationLib:Notify({
 		Title = "JSONDECODE WARNING",
 		Message = getTranslatedMessage("jsonDecode"),
@@ -901,11 +944,12 @@ end
 
 _G.MISSING_GETGENV = not hasGetGenv
 _G.MISSING_TOSTRING = not hasTostring
+_G.MISSING_TABLE = not hasTable
+_G.MISSING_DATA = not hasData
 _G.MISSING_HTTP = not httpSuccess
 _G.MISSING_REQUEST = not httpSuccess
 _G.MISSING_HTTPSERVICE = not httpServiceSuccess
 _G.MISSING_JSONDECODE = not jsonDecodeSuccess
-
 
 --------------------------------------------------------------------------------------------------------------------
 
