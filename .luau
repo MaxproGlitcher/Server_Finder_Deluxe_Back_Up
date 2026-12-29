@@ -454,200 +454,209 @@ getgenv().HasScannedAll = false
 -- ════════════════════════════════════════
 --         (Service/Info)
 -- ════════════════════════════════════════
+Environment = Environment or {}
 
-Services = setmetatable({}, { 
-	__index = function(self, name) 
-		local success, service = pcall(function() 
-			return game:GetService(name) 
-		end) 
- 
-		if success then 
-			rawset(self, name, service) 
-			return service 
-		end 
- 
-		error("Invalid Service: " .. tostring(name)) 
-	end 
-}) 
- 
-HttpService = (Services.HttpService) 
-TeleportService = (Services.TeleportService) 
-Players = (Services.Players) 
-LocalPlayer = (Players.LocalPlayer) 
-CoreGui = (Services.CoreGui) 
-GuiService = (Services.GuiService) 
-PlayerGui = (LocalPlayer:WaitForChild("PlayerGui")) 
-RobloxGui = (CoreGui:WaitForChild("RobloxGui")) 
-UserInputService = (Services.UserInputService) 
-RunService = (Services.RunService) 
-LocalizationService = (Services.LocalizationService) 
-TweenService = (Services.TweenService) 
-VRService = (Services.VRService) 
-CaptureService = (Services.CaptureService) 
-SoundService = (Services.SoundService) 
-Stats = (Services.Stats) 
-MarketplaceService = (Services.MarketplaceService) 
-clipBoard = (setclipboard) or (toclipboard) or (set_clipboard) or (Clipboard and Clipboard.set) 
-setthreadidentity = (setthreadidentity) or (syn and syn.set_thread_identity) or (syn_context_set) or (setthreadcontext)
-
-local function v8(v6)
-    local v7 = false
-    pcall(function()
-        if not setclipboard then
-            if syn and syn.set_clipboard then
-                syn.set_clipboard(v6)
-                v7 = true
-            end
-        else
-            setclipboard(v6)
-            v7 = true
-        end
-    end)
-    return v7
-end
-
-local function HttpGet(url)
-    local ok, status, body = pcall(function()
-        if request then
-            local res = request({Url = url, Method = "GET"})
-            return res.StatusCode, res.Body
-        elseif http_request then
-            local res = http_request({Url = url, Method = "GET"})
-            return res.StatusCode, res.Body
-        elseif syn and syn.request then
-            local res = syn.request({Url = url, Method = "GET"})
-            return res.StatusCode, res.Body
-        end
-        return 200, game:HttpGet(url)
-    end)
-    if ok then
-        return status, body
-    end
-    return nil, nil
-end
-
--- ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
--- (Service File / Détection combatibilité des appareilles disponible pour exercution du script / Caméra / Service Téléport) 
--- ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-
-writefile = writefile or getgenv().writefile
-makefolder = makefolder or getgenv().makefolder
-readfile = readfile or getgenv().readfile
-delfolder = delfolder or getgenv().delfolder
-delfile = delfile or getgenv().delfile
-listfiles = listfiles or getgenv().listfiles
-isfolder = isfolder or getgenv().isfolder
-isfile = isfile or getgenv().isfile
-
-
-local camera = workspace.CurrentCamera or workspace:FindFirstChildOfClass("Camera")
-if not camera then
-	repeat task.wait() camera = workspace.CurrentCamera until camera
-end
-
-local SCREEN_SIZE = camera.ViewportSize
-local platform = UserInputService:GetPlatform()
-
-local IsOnMobile = (function() if platform == Enum.Platform.IOS or platform == Enum.Platform.Android or platform == Enum.Platform.AndroidTV or platform == Enum.Platform.Chromecast or platform == Enum.Platform.MetaOS then
-		return true
+Environment.Services = setmetatable({}, {
+	__index = function(self, name)
+		local success, service = pcall(function()
+			return game:GetService(name)
+		end)
+		if success then
+			rawset(self, name, service)
+			return service
+		end
+		error("Invalid Service: " .. tostring(name))
 	end
-
-	if platform == Enum.Platform.None then
-		return UserInputService.TouchEnabled and not (UserInputService.KeyboardEnabled or UserInputService.MouseEnabled)
-	end
-
-	return false
-end)()
-
-local IsOnPC = (function() if platform == Enum.Platform.Windows or platform == Enum.Platform.OSX or platform == Enum.Platform.Linux or platform == Enum.Platform.SteamOS or platform == Enum.Platform.UWP or platform == Enum.Platform.DOS or platform == Enum.Platform.BeOS then
-		return true
-	end
-
-	if platform == Enum.Platform.None then
-		return UserInputService.KeyboardEnabled or UserInputService.MouseEnabled
-	end
-
-	return false
-end)()
-
-local VREnabled = game:GetService("VRService").VREnabled
-
-local Syn = getfenv().syn
-
-local fenv=getfenv()
-local HttpService_JSONEncode = game:GetService("HttpService"):JSONEncode({
-    test = 1,
 })
-local HttpService_JSONDecode = game:GetService("HttpService"):JSONDecode("{\"test\":1}")
-local HttpService_GenerateGUID = game:GetService("HttpService"):GenerateGUID(false)
-local HttpService_UrlEncode = game:GetService("HttpService"):UrlEncode("test value")
-local New = Instance.new("Part", nil)
 
-local queueteleport = (syn and syn.queue_on_teleport) or queue_on_teleport or (fluxus and fluxus.queue_on_teleport)
+Environment.Services = Environment.Services
 
-local httprequest = (syn and syn.request) or (http and http.request) or http_request or (fluxus and fluxus.request) or request
+Environment.Instances = Environment.Instances or {}
 
+local Services = Environment.Services
+
+Environment.Services.HttpService = Services.HttpService
+Environment.Services.TeleportService = Services.TeleportService
+Environment.Services.Players = Services.Players
+Environment.Services.CoreGui = Services.CoreGui
+Environment.Services.GuiService = Services.GuiService
+Environment.Services.UserInputService = Services.UserInputService
+Environment.Services.RunService = Services.RunService
+Environment.Services.LocalizationService = Services.LocalizationService
+Environment.Services.TweenService = Services.TweenService
+Environment.Services.VRService = Services.VRService
+Environment.Services.CaptureService = Services.CaptureService
+Environment.Services.SoundService = Services.SoundService
+Environment.Services.Stats = Services.Stats
+Environment.Services.MarketplaceService = Services.MarketplaceService
+Environment.Services.Lighting = Services.Lighting
+
+Environment.Instances.LocalPlayer = Services.Players.LocalPlayer
+Environment.Instances.PlayerGui = Environment.Instances.LocalPlayer:WaitForChild("PlayerGui")
+Environment.Instances.RobloxGui = Services.CoreGui:WaitForChild("RobloxGui")
+
+Environment.clipBoard = setclipboard or toclipboard or set_clipboard or (Clipboard and Clipboard.set)
+Environment.setthreadidentity = setthreadidentity or (syn and syn.set_thread_identity) or syn_context_set or setthreadcontext
+
+Environment.v8 = function(v6)
+	local v7 = false
+	pcall(function()
+		if not setclipboard then
+			if syn and syn.set_clipboard then
+				syn.set_clipboard(v6)
+				v7 = true
+			end
+		else
+			setclipboard(v6)
+			v7 = true
+		end
+	end)
+	return v7
+end
+
+Environment.HttpGet = function(url)
+	local ok, status, body = pcall(function()
+		if request then
+			local res = request({Url = url, Method = "GET"})
+			return res.StatusCode, res.Body
+		elseif http_request then
+			local res = http_request({Url = url, Method = "GET"})
+			return res.StatusCode, res.Body
+		elseif syn and syn.request then
+			local res = syn.request({Url = url, Method = "GET"})
+			return res.StatusCode, res.Body
+		end
+		return 200, game:HttpGet(url)
+	end)
+	if ok then
+		return status, body
+	end
+	return nil, nil
+end
+
+-- ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+-- (Service File / Détection combatibilité des appareilles disponible pour exercution du script / Caméra / Service Téléport)
+-- ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
+Environment.writefile = writefile or getgenv().writefile
+Environment.makefolder = makefolder or getgenv().makefolder
+Environment.readfile = readfile or getgenv().readfile
+Environment.delfolder = delfolder or getgenv().delfolder
+Environment.delfile = delfile or getgenv().delfile
+Environment.listfiles = listfiles or getgenv().listfiles
+Environment.isfolder = isfolder or getgenv().isfolder
+Environment.isfile = isfile or getgenv().isfile
+
+Environment.Instances.Camera = workspace.CurrentCamera or workspace:FindFirstChildOfClass("Camera")
+
+if not Environment.Instances.Camera then
+	repeat
+		task.wait()
+		Environment.Instances.Camera = workspace.CurrentCamera
+	until Environment.Instances.Camera
+end
+
+Environment.SCREEN_SIZE = Environment.Instances.Camera.ViewportSize
+Environment.platform = Environment.Services.UserInputService:GetPlatform()
+
+Environment.IsOnMobile = (function()
+	if Environment.platform == Enum.Platform.IOS or Environment.platform == Enum.Platform.Android or Environment.platform == Enum.Platform.AndroidTV or Environment.platform == Enum.Platform.Chromecast or Environment.platform == Enum.Platform.MetaOS then
+		return true
+	end
+
+	if Environment.platform == Enum.Platform.None then
+		return Environment.Services.UserInputService.TouchEnabled and not (Environment.Services.UserInputService.KeyboardEnabled or Environment.Services.UserInputService.MouseEnabled)
+	end
+
+	return false
+end)()
+
+Environment.IsOnPC = (function()
+	if Environment.platform == Enum.Platform.Windows or Environment.platform == Enum.Platform.OSX or Environment.platform == Enum.Platform.Linux or Environment.platform == Enum.Platform.SteamOS or Environment.platform == Enum.Platform.UWP or Environment.platform == Enum.Platform.DOS or Environment.platform == Enum.Platform.BeOS then
+		return true
+	end
+
+	if Environment.platform == Enum.Platform.None then
+		return Environment.Services.UserInputService.KeyboardEnabled or Environment.Services.UserInputService.MouseEnabled
+	end
+
+	return false
+end)()
+
+Environment.VREnabled = Environment.Services.VRService.VREnabled
+
+Environment.Syn = getfenv().syn
+Environment.fenv = getfenv()
+
+Environment.HttpService_JSONEncode = Environment.Services.HttpService:JSONEncode({
+	test = 1,
+})
+
+Environment.HttpService_JSONDecode = Environment.Services.HttpService:JSONDecode("{\"test\":1}")
+Environment.HttpService_GenerateGUID = Environment.Services.HttpService:GenerateGUID(false)
+Environment.HttpService_UrlEncode = Environment.Services.HttpService:UrlEncode("test value")
+Environment.InstanceNew = Instance.new
+Environment.Instances.New = Environment.InstanceNew("Part")
+Environment.queueteleport = (Environment.Syn and Environment.Syn.queue_on_teleport) or queue_on_teleport or (fluxus and fluxus.queue_on_teleport)
+Environment.httprequest = (Environment.Syn and Environment.Syn.request) or (http and http.request) or http_request or (fluxus and fluxus.request) or request
 --------------------------------------------------------------------------------------------------------------------
 
+
 -- ══════════════════════════════════════════════════════════
---   (Détection HTTP Function / Détection GetGenv / Request) 
+--   (Détection HTTP Function / Détection GetGenv / Request)
 -- ══════════════════════════════════════════════════════════
 
+Environment = Environment or {}
 
-local hasGetGenv = false
-local hasTostring = false
+local Services = Environment.Services
+
+Environment.hasGetGenv = false
+Environment.hasTostring = false
 
 pcall(function()
-	if typeof(getgenv) == "function" then
-		hasGetGenv = true
-	end
+	Environment.hasGetGenv = typeof(getgenv) == "function"
 end)
 
 pcall(function()
 	if typeof(tostring) == "function" then
-		local result = tostring(123)
-		hasTostring = result == "123"
+		Environment.hasTostring = tostring(123) == "123"
 	end
 end)
 
-local HttpService
-local httpServiceSuccess = false
-local jsonDecodeSuccess = false
+Environment.httpServiceSuccess = false
+Environment.jsonDecodeSuccess = false
 
 pcall(function()
-	HttpService = game:GetService("HttpService")
-	httpServiceSuccess = HttpService ~= nil
+	Environment.httpServiceSuccess = Services.HttpService ~= nil
 end)
 
 pcall(function()
-	if HttpService and typeof(HttpService.JSONDecode) == "function" then
-		local result = HttpService:JSONDecode('{"success":true}')
-		jsonDecodeSuccess = result ~= nil and result.success == true
+	if Services.HttpService and typeof(Services.HttpService.JSONDecode) == "function" then
+		local result = Services.HttpService:JSONDecode('{"success":true}')
+		Environment.jsonDecodeSuccess = result ~= nil and result.success == true
 	end
 end)
 
-local requestFunc
-local httpSuccess = false
+Environment.requestFunc = nil
+Environment.httpSuccess = false
 
 pcall(function()
 	if syn and typeof(syn.request) == "function" then
-		requestFunc = syn.request
+		Environment.requestFunc = syn.request
 	elseif http and typeof(http.request) == "function" then
-		requestFunc = http.request
+		Environment.requestFunc = http.request
 	elseif typeof(http_request) == "function" then
-		requestFunc = http_request
+		Environment.requestFunc = http_request
 	elseif fluxus and typeof(fluxus.request) == "function" then
-		requestFunc = fluxus.request
+		Environment.requestFunc = fluxus.request
 	elseif typeof(request) == "function" then
-		requestFunc = request
+		Environment.requestFunc = request
 	end
 end)
 
-if requestFunc then
-	httpSuccess = true
-end
+Environment.httpSuccess = Environment.requestFunc ~= nil
 
-local translations = {
+Environment.translations = {
 	fr = {
 		getgenv = "La fonction getgenv est introuvable ! ⚠️",
 		tostring = "La fonction tostring est introuvable ou indisponible ! ⚠️",
@@ -738,14 +747,13 @@ local translations = {
 	}
 }
 
-local function getTranslatedMessage(key)
-	local langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1, 2)
-	local language = translations[langCode] or translations.en
-
-	return language[key] or translations.en[key] or key
+function Environment.getTranslatedMessage(key)
+	local langCode = (Services.LocalizationService.RobloxLocaleId or "en"):sub(1, 2)
+	local language = Environment.translations[langCode] or Environment.translations.en
+	return language[key] or Environment.translations.en[key] or key
 end
 
-local NotificationLib = {
+Environment.NotificationLib = {
 	_notifications = {},
 	_theme = {
 		primaryColor = Color3.fromRGB(30, 30, 30),
@@ -764,27 +772,22 @@ local NotificationLib = {
 	}
 }
 
-function NotificationLib:_init()
+function Environment.NotificationLib:_init()
 	if not self._container then
 		self._container = Instance.new("ScreenGui")
 		self._container.Name = "NotificationLibrary"
 		self._container.ResetOnSpawn = false
 		self._container.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-		self._container.Parent = game:GetService("CoreGui")
+		self._container.Parent = Services.CoreGui
 	end
 end
 
-function NotificationLib:_calculatePosition(i)
-	return UDim2.new(
-		1,
-		-24,
-		1,
-		-24 - (i - 1) * (90 + self._settings.spacing)
-	)
+function Environment.NotificationLib:_calculatePosition(i)
+	return UDim2.new(1, -24, 1, -24 - (i - 1) * (90 + self._settings.spacing))
 end
 
-function NotificationLib:_animateOut(frame)
-	local tween = TweenService:Create(
+function Environment.NotificationLib:_animateOut(frame)
+	local tween = Services.TweenService:Create(
 		frame,
 		TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad),
 		{
@@ -792,17 +795,21 @@ function NotificationLib:_animateOut(frame)
 			BackgroundTransparency = 1
 		}
 	)
-
 	tween:Play()
-
 	tween.Completed:Connect(function()
 		if frame.Parent then
 			frame:Destroy()
 		end
+		for i, notification in ipairs(self._notifications) do
+			if notification == frame then
+				table.remove(self._notifications, i)
+				break
+			end
+		end
 	end)
 end
 
-function NotificationLib:Notify(opt)
+function Environment.NotificationLib:Notify(opt)
 	self:_init()
 	opt = opt or {}
 
@@ -845,651 +852,748 @@ function NotificationLib:Notify(opt)
 	end)
 end
 
-if not hasGetGenv then
-	warn("[EXPLOIT WARNING] getgenv function not found")
+local function ShowWarning(condition, warningName, messageKey)
+	if condition then
+		return
+	end
 
-	NotificationLib:Notify({
-		Title = "EXPLOIT WARNING",
-		Message = getTranslatedMessage("getgenv"),
+	warn("[" .. warningName .. "] " .. Environment.getTranslatedMessage(messageKey))
+
+	Environment.NotificationLib:Notify({
+		Title = warningName,
+		Message = Environment.getTranslatedMessage(messageKey),
 		Duration = 5
 	})
 end
 
-if not hasTostring then
-	warn("[TOSTRING WARNING] tostring function not found or unavailable")
+ShowWarning(Environment.hasGetGenv, "EXPLOIT WARNING", "getgenv")
+ShowWarning(Environment.hasTostring, "TOSTRING WARNING", "tostring")
+ShowWarning(Environment.httpSuccess, "HTTP WARNING", "http")
+ShowWarning(Environment.httpSuccess, "REQUEST WARNING", "request")
+ShowWarning(Environment.httpServiceSuccess, "HTTPSERVICE WARNING", "httpService")
+ShowWarning(Environment.jsonDecodeSuccess, "JSONDECODE WARNING", "jsonDecode")
 
-	NotificationLib:Notify({
-		Title = "TOSTRING WARNING",
-		Message = getTranslatedMessage("tostring"),
-		Duration = 5
-	})
-end
-
-if not httpSuccess then
-	warn("[HTTP WARNING] No supported HTTP request function found")
-
-	NotificationLib:Notify({
-		Title = "HTTP WARNING",
-		Message = getTranslatedMessage("http"),
-		Duration = 5
-	})
-
-	NotificationLib:Notify({
-		Title = "REQUEST WARNING",
-		Message = getTranslatedMessage("request"),
-		Duration = 5
-	})
-end
-
-if not httpServiceSuccess then
-	warn("[HTTPSERVICE WARNING] HttpService not found")
-
-	NotificationLib:Notify({
-		Title = "HTTPSERVICE WARNING",
-		Message = getTranslatedMessage("httpService"),
-		Duration = 5
-	})
-end
-
-if not jsonDecodeSuccess then
-	warn("[JSONDECODE WARNING] JSONDecode unavailable")
-
-	NotificationLib:Notify({
-		Title = "JSONDECODE WARNING",
-		Message = getTranslatedMessage("jsonDecode"),
-		Duration = 5
-	})
-end
-
-_G.MISSING_GETGENV = not hasGetGenv
-_G.MISSING_TOSTRING = not hasTostring
-_G.MISSING_HTTP = not httpSuccess
-_G.MISSING_REQUEST = not httpSuccess
-_G.MISSING_HTTPSERVICE = not httpServiceSuccess
-_G.MISSING_JSONDECODE = not jsonDecodeSuccess
-
-
+_G.MISSING_GETGENV = not Environment.hasGetGenv
+_G.MISSING_TOSTRING = not Environment.hasTostring
+_G.MISSING_HTTP = not Environment.httpSuccess
+_G.MISSING_REQUEST = not Environment.httpSuccess
+_G.MISSING_HTTPSERVICE = not Environment.httpServiceSuccess
+_G.MISSING_JSONDECODE = not Environment.jsonDecodeSuccess
 --------------------------------------------------------------------------------------------------------------------
 
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 --   (Protection Gui /Main Frame/Protection Logo / Détection Mouse and Touch /Resize Gui / headerFrame)
 -- ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
-local screenGui = Instance.new("ScreenGui", game:GetService("CoreGui"))
+Environment.Services = Environment.Services or setmetatable({}, {
+    __index = function(self, name)
+        local success, service = pcall(function()
+            return game:GetService(name)
+        end)
 
--- Essayer de créer un parent vers un emplacement protégé
+        if success then
+            rawset(self, name, service)
+            return service
+        end
+
+        error("Invalid Service: " .. tostring(name))
+    end
+})
+
+Environment.InstanceNew = Environment.InstanceNew or Instance.new
+Environment.TweenService = Environment.Services.TweenService
+Environment.UserInputService = Environment.Services.UserInputService
+Environment.Players = Environment.Services.Players
+Environment.Stats = Environment.Services.Stats
+
+Environment.screenGui = Environment.InstanceNew("ScreenGui")
+
 pcall(function()
     if get_hidden_gui then
-        screenGui.Parent = get_hidden_gui()
-
+        Environment.screenGui.Parent = get_hidden_gui()
     elseif gethui then
-        screenGui.Parent = gethui()
-
+        Environment.screenGui.Parent = gethui()
     elseif not is_sirhurt_closure and syn and syn.protect_gui then
-        syn.protect_gui(screenGui)
-        screenGui.Parent = game:GetService("CoreGui")
-
+        syn.protect_gui(Environment.screenGui)
+        Environment.screenGui.Parent = game:GetService("CoreGui")
     else
-        screenGui.Parent = game:GetService("CoreGui")
+        Environment.screenGui.Parent = game:GetService("CoreGui")
     end
 end)
 
-if not screenGui.Parent then
-    screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+if not Environment.screenGui.Parent then
+    Environment.screenGui.Parent = Environment.Players.LocalPlayer:WaitForChild("PlayerGui")
 end
 
-local mainFrame = Instance.new("Frame", screenGui)
-mainFrame.Name = "SFD_ProtectGui" .. tostring(math.random(100, 999)) 
-mainFrame.Size = UDim2.new(0, 650, 0, 500)
-mainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
-mainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
-mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
-mainFrame.BorderSizePixel = 0
-mainFrame.ZIndex = 5 
+Environment.mainFrame = Environment.InstanceNew("Frame", Environment.screenGui)
+Environment.mainFrame.Name = "SFD_ProtectGui" .. tostring(math.random(100, 999))
+Environment.mainFrame.Size = UDim2.new(0, 650, 0, 500)
+Environment.mainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+Environment.mainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+Environment.mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Environment.mainFrame.BorderSizePixel = 0
+Environment.mainFrame.ZIndex = 5
 
-local corner = Instance.new("UICorner")
-corner.Parent = mainFrame
+Environment.corner = Environment.InstanceNew("UICorner")
+Environment.corner.Parent = Environment.mainFrame
 
-local headerFrame = Instance.new("Frame", mainFrame)
-headerFrame.Size = UDim2.new(1, -20, 0, 80) 
-headerFrame.Position = UDim2.new(0, 10, 0, 50)
-headerFrame.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
-headerFrame.BorderSizePixel = 0
-headerFrame.ZIndex = 30
+Environment.headerFrame = Environment.InstanceNew("Frame", Environment.mainFrame)
+Environment.headerFrame.Size = UDim2.new(1, -20, 0, 80)
+Environment.headerFrame.Position = UDim2.new(0, 10, 0, 50)
+Environment.headerFrame.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+Environment.headerFrame.BorderSizePixel = 0
+Environment.headerFrame.ZIndex = 30
 
-local headerCorner = Instance.new("UICorner")
-headerCorner.CornerRadius = UDim.new(0, 8)
-headerCorner.Parent = headerFrame
+Environment.headerCorner = Environment.InstanceNew("UICorner")
+Environment.headerCorner.CornerRadius = UDim.new(0, 8)
+Environment.headerCorner.Parent = Environment.headerFrame
 
+Environment.separator = Environment.InstanceNew("Frame", Environment.mainFrame)
+Environment.separator.Name = "SFD_Separator"
+Environment.separator.Size = UDim2.new(1, -40, 0, 1)
+Environment.separator.Position = UDim2.new(0, 20, 0, 134)
+Environment.separator.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
+Environment.separator.BorderSizePixel = 0
+Environment.separator.ZIndex = 31
 
-local separator = Instance.new("Frame", mainFrame)
-separator.Name = "SFD_Separator"
-separator.Size = UDim2.new(1, -40, 0, 1)
-separator.Position = UDim2.new(0, 20, 0, 134)
-separator.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
-separator.BorderSizePixel = 0
-separator.ZIndex = 31
+Environment.headerFrame.Visible = false
+Environment.separator.Visible = false
 
-headerFrame.Visible = false
-separator.Visible = false
+Environment.currentServerTitle = Environment.InstanceNew("TextLabel", Environment.headerFrame)
+Environment.currentServerTitle.Size = UDim2.new(1, -20, 0, 18)
+Environment.currentServerTitle.Position = UDim2.new(0, 10, 0, 4)
+Environment.currentServerTitle.BackgroundTransparency = 1
+Environment.currentServerTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+Environment.currentServerTitle.Font = Enum.Font.Ubuntu
+Environment.currentServerTitle.TextSize = 13
+Environment.currentServerTitle.TextXAlignment = Enum.TextXAlignment.Left
+Environment.currentServerTitle.Text = "Current Server"
+Environment.currentServerTitle.ZIndex = 30
 
-local currentServerTitle = Instance.new("TextLabel", headerFrame)
-currentServerTitle.Size = UDim2.new(1, -20, 0, 18)
-currentServerTitle.Position = UDim2.new(0, 10, 0, 4)
-currentServerTitle.BackgroundTransparency = 1
-currentServerTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
-currentServerTitle.Font = Enum.Font.Ubuntu
-currentServerTitle.TextSize = 13
-currentServerTitle.TextXAlignment = Enum.TextXAlignment.Left
-currentServerTitle.Text = "Current Server"
-currentServerTitle.ZIndex = 30
+Environment.currentServerInfo = Environment.InstanceNew("TextLabel", Environment.headerFrame)
+Environment.currentServerInfo.Size = UDim2.new(1, -230, 0, 55)
+Environment.currentServerInfo.Position = UDim2.new(0, 10, 0, 22)
+Environment.currentServerInfo.BackgroundTransparency = 1
+Environment.currentServerInfo.TextColor3 = Color3.fromRGB(255, 255, 255)
+Environment.currentServerInfo.Font = Enum.Font.Ubuntu
+Environment.currentServerInfo.TextSize = 13
+Environment.currentServerInfo.TextXAlignment = Enum.TextXAlignment.Left
+Environment.currentServerInfo.TextYAlignment = Enum.TextYAlignment.Top
+Environment.currentServerInfo.ZIndex = 30
+Environment.currentServerInfo.TextWrapped = true
 
-local currentServerInfo = Instance.new("TextLabel", headerFrame)
-currentServerInfo.Size = UDim2.new(1, -230, 0, 55)
-currentServerInfo.Position = UDim2.new(0, 10, 0, 22)
-currentServerInfo.BackgroundTransparency = 1
-currentServerInfo.TextColor3 = Color3.fromRGB(255, 255, 255)
-currentServerInfo.Font = Enum.Font.Ubuntu
-currentServerInfo.TextSize = 13
-currentServerInfo.TextXAlignment = Enum.TextXAlignment.Left
-currentServerInfo.TextYAlignment = Enum.TextYAlignment.Top
-currentServerInfo.ZIndex = 30
-currentServerInfo.TextWrapped = true
+Environment.safeGetPing = function()
+    local success, value = pcall(function()
+        local item = Environment.Stats.Network.ServerStatsItem["Data Ping"]
 
-
-local function safeGetPing()
-    local stats = game:GetService("Stats")
-    local ok, value = pcall(function()
-        local item = stats.Network.ServerStatsItem["Data Ping"]
         if item and item.GetValue then
             return item:GetValue()
         end
+
         return 0
     end)
-    return ok and value or 0
+
+    return success and value or 0
 end
 
-
-local function safeGetFPS()
-    local ok, value = pcall(function()
+Environment.safeGetFPS = function()
+    local success, value = pcall(function()
         if workspace.GetRealPhysicsFPS then
             return workspace:GetRealPhysicsFPS()
         end
+
         return 60
     end)
-    return ok and value or 60
+
+    return success and value or 60
 end
 
-local function updateCurrentServerHeader()
-    pcall(function()
-        local ping = safeGetPing()
-        local fps = safeGetFPS()
-        local players = #game.Players:GetPlayers()
-        local maxPlayers = game.Players.MaxPlayers
+Environment.updateCurrentServerHeader = function()
+    local success, err = xpcall(function()
+        local ping = Environment.safeGetPing()
+        local fps = Environment.safeGetFPS()
+        local players = #Environment.Players:GetPlayers()
+        local maxPlayers = Environment.Players.MaxPlayers
         local gameId = game.PlaceId
         local serverId = game.JobId
 
-        currentServerInfo.Text =
+        Environment.currentServerInfo.Text =
             "Ping: " .. math.floor(ping) ..
             "   FPS: " .. string.format("%.1f", fps) ..
             "\nPlayers: " .. players .. "/" .. maxPlayers ..
             "\nGame ID: " .. gameId ..
             "\nServer ID: " .. serverId
+    end, function(message)
+        return tostring(message)
     end)
+
+    if not success then
+        warn("[SFD] Header Error: " .. tostring(err))
+    end
 end
 
+Environment.HeaderUpdateRunning = true
+
 task.spawn(function()
-    while task.wait(0.5) do
-        updateCurrentServerHeader()
+    while Environment.HeaderUpdateRunning and task.wait(0.5) do
+        Environment.updateCurrentServerHeader()
     end
 end)
 
 
 
--- Détection des Screen 
-
-if isOnMobile or SCREEN_SIZE.X < 800 then
-	mainFrame.Size = UDim2.new(0, 800, 0, 600)
+if Environment.isOnMobile or Environment.SCREEN_SIZE.X < 800 then
+    Environment.mainFrame.Size = UDim2.new(0, 800, 0, 600)
 else
-	mainFrame.Size = UDim2.new(0, 650, 0, 500)
+    Environment.mainFrame.Size = UDim2.new(0, 650, 0, 500)
 end
 
-local dragging, dragInput, dragStart, startPos
-local function updateDrag(input)
-	local delta = input.Position - dragStart
-	local pos = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X,
-		startPos.Y.Scale, startPos.Y.Offset + delta.Y)
-	TweenService:Create(mainFrame, TweenInfo.new(0.15), {Position = pos}):Play()
+Environment.dragging = false
+Environment.dragInput = nil
+Environment.dragStart = nil
+Environment.startPos = nil
+
+Environment.updateDrag = function(input)
+    local delta = input.Position - Environment.dragStart
+
+    local pos = UDim2.new(
+        Environment.startPos.X.Scale,
+        Environment.startPos.X.Offset + delta.X,
+        Environment.startPos.Y.Scale,
+        Environment.startPos.Y.Offset + delta.Y
+    )
+
+    Environment.TweenService:Create(
+        Environment.mainFrame,
+        TweenInfo.new(0.15),
+        {Position = pos}
+    ):Play()
 end
 
-mainFrame.InputBegan:Connect(function(input)
-	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-		dragging = true
-		dragStart = input.Position
-		startPos = mainFrame.Position
-		input.Changed:Connect(function()
-			if input.UserInputState == Enum.UserInputState.End then dragging = false end
-		end)
-	end
+Environment.mainFrame.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+
+        Environment.dragging = true
+        Environment.dragStart = input.Position
+        Environment.startPos = Environment.mainFrame.Position
+
+        input.Changed:Connect(function()
+            if input.UserInputState == Enum.UserInputState.End then
+                Environment.dragging = false
+            end
+        end)
+    end
 end)
 
-mainFrame.InputChanged:Connect(function(input)
-	if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-		dragInput = input
-	end
+Environment.mainFrame.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement
+        or input.UserInputType == Enum.UserInputType.Touch then
+
+        Environment.dragInput = input
+    end
 end)
 
-UserInputService.InputChanged:Connect(function(input)
-	if dragging and input == dragInput then updateDrag(input) end
+Environment.UserInputService.InputChanged:Connect(function(input)
+    if Environment.dragging and input == Environment.dragInput then
+        Environment.updateDrag(input)
+    end
 end)
 
 
 --------------------------------------------------------------------------------------------------------------------
 
+
 -- ════════════════════════════════════════════════════
--- (Logo Server Finder Deluxe / plus Events April Day) 
+-- Logo Server Finder Deluxe / April Fools
 -- ════════════════════════════════════════════════════
-local TweenService = game:GetService("TweenService")
 
-local dir = "Server Finder Deluxe"
-local file = dir.."/sfd_logo.png"
-local link = "https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/blob/488db584b0491794ae10b06dfe2151004afc970d/Logo%20m%C3%A9tallique%20de%20Server%20Finder%20Deluxe.png"
+Environment.LocalizationService = Environment.Services.LocalizationService
 
-if not isfolder(dir) then
-	makefolder(dir)
+Environment.LogoDirectory = "Server Finder Deluxe"
+Environment.LogoFile = Environment.LogoDirectory .. "/sfd_logo.png"
+Environment.LogoLink = "https://github.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/blob/488db584b0491794ae10b06dfe2151004afc970d/Logo%20m%C3%A9tallique%20de%20Server%20Finder%20Deluxe.png"
+
+if not isfolder(Environment.LogoDirectory) then
+    makefolder(Environment.LogoDirectory)
 end
 
-local logo = Instance.new("ImageLabel")
-logo.Name = "_SFD_Logo_"
+Environment.logo = Environment.InstanceNew("ImageLabel", Environment.mainFrame)
+Environment.logo.Name = "_SFD_Logo_"
+Environment.logo.Size = UDim2.new(0.8, 0, 0.8, 0)
+Environment.logo.AnchorPoint = Vector2.new(0.5, 0.5)
+Environment.logo.Position = UDim2.new(0.5, 0, 0.5, 0)
+Environment.logo.BackgroundTransparency = 1
+Environment.logo.ImageTransparency = 0.88
+Environment.logo.ScaleType = Enum.ScaleType.Fit
+Environment.logo.ZIndex = 20
 
-logo.Parent = mainFrame
-logo.Size = UDim2.new(0.8, 0, 0.8, 0)
-logo.AnchorPoint = Vector2.new(0.5, 0.5)
-logo.Position = UDim2.new(0.5, 0, 0.5, 0)
-logo.BackgroundTransparency = 1
-logo.ImageTransparency = 0.88
-logo.ScaleType = Enum.ScaleType.Fit
-logo.ZIndex = 20
-
-
-local TweenService = game:GetService("TweenService")
-
-local function isAprilFools()
-	local d = os.date("*t")
-	return d.day == 1 and d.month == 4
+Environment.isAprilFools = function()
+    Environment.currentDate = os.date("*t")
+    return Environment.currentDate.day == 1 and Environment.currentDate.month == 4
 end
 
+Environment.spinLogo = function()
+    while Environment.logo and Environment.logo.Parent do
+        Environment.logoTween = Environment.TweenService:Create(
+            Environment.logo,
+            TweenInfo.new(2, Enum.EasingStyle.Linear),
+            {Rotation = Environment.logo.Rotation + 360}
+        )
 
-local function spinLogo()
-	while logo and logo.Parent do
-		local tween = TweenService:Create(
-			logo,
-			TweenInfo.new(2, Enum.EasingStyle.Linear),
-			{Rotation = logo.Rotation + 360}
-		)
-		tween:Play()
-		tween.Completed:Wait()
-	end
+        Environment.logoTween:Play()
+        Environment.logoTween.Completed:Wait()
+    end
 end
 
+Environment.isValidAsset = function(asset)
+    if not asset or asset == "" then
+        return false
+    end
 
-local function isValidAsset(asset)
-	if not asset or asset == "" then
-		return false
-	end
-	return string.find(asset, "rbxasset") ~= nil
+    return string.find(asset, "rbxasset") ~= nil
 end
 
+Environment.downloadLogo = function()
+    Environment.downloadSuccess, Environment.downloadData = pcall(function()
+        return game:HttpGet(Environment.LogoLink)
+    end)
 
-local function downloadLogo()
-	local ok, data = pcall(function()
-		return game:HttpGet(link)
-	end)
+    if Environment.downloadSuccess and Environment.downloadData then
+        if not isfolder(Environment.LogoDirectory) then
+            makefolder(Environment.LogoDirectory)
+        end
 
-	if ok and data then
-		if not isfolder(dir) then
-			makefolder(dir)
-		end
-		writefile(file, data)
-	end
+        writefile(Environment.LogoFile, Environment.downloadData)
+    end
 end
 
+Environment.getLogoAsset = function()
+    if not isfile(Environment.LogoFile) then
+        Environment.downloadLogo()
+        task.wait(0.3)
+    end
 
-local function getLogoAsset()
-	if not isfile(file) then
-		downloadLogo()
-		task.wait(0.3)
-	end
+    Environment.assetSuccess, Environment.logoAsset = pcall(function()
+        return getcustomasset(Environment.LogoFile)
+    end)
 
-	local success, asset = pcall(function()
-		return getcustomasset(file)
-	end)
+    if not Environment.assetSuccess or not Environment.isValidAsset(Environment.logoAsset) then
+        warn("[SFD] Logo invalide - re-download")
 
-	if not success or not isValidAsset(asset) then
-		warn("Logo invalide → re-download")
+        if isfolder(Environment.LogoDirectory) then
+            delfolder(Environment.LogoDirectory)
+            task.wait()
+        end
 
-		if isfolder(dir) then
-			delfolder(dir)
-			task.wait()
-		end
-		makefolder(dir)
+        makefolder(Environment.LogoDirectory)
 
-		downloadLogo()
-		task.wait(0.3)
+        Environment.downloadLogo()
+        task.wait(0.3)
 
-		local retry, newAsset = pcall(function()
-			return getcustomasset(file)
-		end)
+        Environment.retryAsset, Environment.newLogoAsset = pcall(function()
+            return getcustomasset(Environment.LogoFile)
+        end)
 
-		if retry and isValidAsset(newAsset) then
-			return newAsset
-		end
+        if Environment.retryAsset and Environment.isValidAsset(Environment.newLogoAsset) then
+            return Environment.newLogoAsset
+        end
 
-		return nil
-	end
+        return nil
+    end
 
-	return asset
+    return Environment.logoAsset
 end
 
+Environment.loadLogo = function()
+    Environment.myLogoAsset = Environment.getLogoAsset()
 
-local function loadLogo()
-	local myAsset = getLogoAsset()
-	if not myAsset then return end
+    if not Environment.myLogoAsset then
+        return
+    end
 
-	logo.Image = myAsset
-	logo.Visible = true
+    Environment.logo.Image = Environment.myLogoAsset
+    Environment.logo.Visible = true
 
-	
-	if isAprilFools() then
-		task.spawn(spinLogo)
-	end
+    if Environment.isAprilFools() then
+        task.spawn(Environment.spinLogo)
+    end
 
-	
-	task.spawn(function()
-		while task.wait(0.5) do
-			if not mainFrame or not mainFrame.Parent then break end
+    task.spawn(function()
+        while task.wait(0.5) do
+            if not Environment.mainFrame or not Environment.mainFrame.Parent then
+                break
+            end
 
-			if not logo.Image or logo.Image == "" then
-				local newAsset = getLogoAsset()
-				if newAsset then
-					logo.Image = newAsset
-				end
-			end
+            if not Environment.logo.Image or Environment.logo.Image == "" then
+                Environment.newAsset = Environment.getLogoAsset()
 
-			logo.Visible = true
-			logo.ZIndex = 20
+                if Environment.newAsset then
+                    Environment.logo.Image = Environment.newAsset
+                end
+            end
 
-			if not isAprilFools() then
-				logo.ImageTransparency = 0.88
-				logo.Position = UDim2.new(0.5, 0, 0.5, 0)
-				logo.Rotation = 0
-			end
-		end
-	end)
+            Environment.logo.Visible = true
+            Environment.logo.ZIndex = 20
+
+            if not Environment.isAprilFools() then
+                Environment.logo.ImageTransparency = 0.88
+                Environment.logo.Position = UDim2.new(0.5, 0, 0.5, 0)
+                Environment.logo.Rotation = 0
+            end
+        end
+    end)
 end
 
-task.defer(loadLogo)
+task.defer(Environment.loadLogo)
 
---------------------------------------------------------------------------------------------------------------------
+-- ════════════════════════════════════════════════════
+-- Message de bienvenue / Décorations saisonnières
+-- ════════════════════════════════════════════════════
 
--- ═════════════════════════════════════════
---   (Message de bienvenu / plus décoration) 
--- ═════════════════════════════════════════
+Environment.GetEasterDate = function(year)
+    Environment.A = math.floor(year / 100)
+    Environment.B = math.floor((13 + 8 * Environment.A) / 25)
+    Environment.C = (15 - Environment.B + Environment.A - math.floor(Environment.A / 4)) % 30
+    Environment.D = (4 + Environment.A - math.floor(Environment.A / 4)) % 7
+    Environment.E = (19 * (year % 19) + Environment.C) % 30
+    Environment.F = (2 * (year % 4) + 4 * (year % 7) + 6 * Environment.E + Environment.D) % 7
+    Environment.G = 22 + Environment.E + Environment.F
 
-local function GetEasterDate(year)
-	local A = math.floor(year/100)
-	local B = math.floor((13+8*A)/25)
-	local C = (15-B+A-math.floor(A/4))%30
-	local D = (4+A-math.floor(A/4))%7
-	local E = (19*(year%19)+C)%30
-	local F = (2*(year%4)+4*(year%7)+6*E+D)%7
-	local G = 22 + E + F
-
-	if E == 29 and F == 6 then
-		return 4, 19
-	elseif E == 28 and F == 6 then
-		return 4, 18
-	elseif G > 31 then
-		return 4, G-31
-	else
-		return 3, G
-	end
+    if Environment.E == 29 and Environment.F == 6 then
+        return 4, 19
+    elseif Environment.E == 28 and Environment.F == 6 then
+        return 4, 18
+    elseif Environment.G > 31 then
+        return 4, Environment.G - 31
+    else
+        return 3, Environment.G
+    end
 end
 
-local isXmas, isNewYear, isEaster, isHalloween, isValentine = false, false, false, false, false
+Environment.isXmas = false
+Environment.isNewYear = false
+Environment.isEaster = false
+Environment.isHalloween = false
+Environment.isValentine = false
 
-local success, err = pcall(function()
-	local date = os.date("*t")
-	local emonth, eday = GetEasterDate(date.year)
-	isXmas = date.month == 12 and date.day >= 15 and date.day <= 29
-	isHalloween = (date.month == 10 and date.day >= 22) or (date.month == 11 and date.day <= 1)
-	isNewYear = (date.month == 12 and date.day >= 30) or (date.month == 1 and date.day <= 2)
-	isValentine = (date.month == 2 and date.day == 14)
-	isEaster = (date.month == emonth and date.day == eday)
+Environment.dateSuccess, Environment.dateError = pcall(function()
+    Environment.currentDate = os.date("*t")
+
+    Environment.easterMonth, Environment.easterDay =
+        Environment.GetEasterDate(Environment.currentDate.year)
+
+    Environment.isXmas = Environment.currentDate.month == 12
+        and Environment.currentDate.day >= 15
+        and Environment.currentDate.day <= 29
+
+    Environment.isHalloween =
+        (Environment.currentDate.month == 10 and Environment.currentDate.day >= 22)
+        or (Environment.currentDate.month == 11 and Environment.currentDate.day <= 1)
+
+    Environment.isNewYear =
+        (Environment.currentDate.month == 12 and Environment.currentDate.day >= 30)
+        or (Environment.currentDate.month == 1 and Environment.currentDate.day <= 2)
+
+    Environment.isValentine =
+        Environment.currentDate.month == 2 and Environment.currentDate.day == 14
+
+    Environment.isEaster =
+        Environment.currentDate.month == Environment.easterMonth
+        and Environment.currentDate.day == Environment.easterDay
 end)
 
-if not success then
-	warn("Date system error for the welcome message:", err)
+if not Environment.dateSuccess then
+    warn("[SFD] Date system error:", Environment.dateError)
 end
 
-local holidayTexts = {
-	Christmas = {
-		["fr"] = "🎄 Joyeux Noël !",
-		["en"] = "🎄 Merry Christmas!",
-		["es"] = "🎄 ¡Feliz Navidad!",
-		["pt"] = "🎄 Feliz Natal!",
-		["tr"] = "🎄 Mutlu Noeller!",
-		["it"] = "🎄 Buon Natale!",
-		["de"] = "🎄 Frohe Weihnachten!",
-		["ar"] = "🎄 عيد ميلاد سعيد!",
-		["ja"] = "🎄 メリークリスマス！",
-		["ru"] = "🎄 С Рождеством!",
-		["zh"] = "🎄 圣诞快乐！"
-	},
-	NewYear = {
-		["fr"] = "🎉 Bonne année !",
-		["en"] = "🎉 Happy New Year!",
-		["es"] = "🎉 ¡Feliz Año Nuevo!",
-		["pt"] = "🎉 Feliz Ano Novo!",
-		["tr"] = "🎉 Mutlu Yıllar!",
-		["it"] = "🎉 Buon Anno!",
-		["de"] = "🎉 Frohes Neues Jahr!",
-		["ar"] = "🎉 سنة جديدة سعيدة!",
-		["ja"] = "🎉 明けましておめでとう！",
-		["ru"] = "🎉 С Новым годом!",
-		["zh"] = "🎉 新年快乐！"
-	},
-	Easter = {
-		["fr"] = "🐰 Joyeuses Pâques !",
-		["en"] = "🐰 Happy Easter!",
-		["es"] = "🐰 ¡Feliz Pascua!",
-		["pt"] = "🐰 Feliz Páscoa!",
-		["tr"] = "🐰 Mutlu Paskalyalar!",
-		["it"] = "🐰 Buona Pasqua!",
-		["de"] = "🐰 Frohe Ostern!",
-		["ar"] = "🐰 عيد فصح سعيد!",
-		["ja"] = "🐰 ハッピーイースター！",
-		["ru"] = "🐰 С Пасхой!",
-		["zh"] = "🐰 复活节快乐！"
-	},
-	Halloween = {
-		["fr"] = "🎃 Joyeux Halloween !",
-		["en"] = "🎃 Happy Halloween!",
-		["es"] = "🎃 ¡Feliz Halloween!",
-		["pt"] = "🎃 Feliz Dia das Bruxas!",
-		["tr"] = "🎃 Mutlu Cadılar Bayramı!",
-		["it"] = "🎃 Buon Halloween!",
-		["de"] = "🎃 Frohes Halloween!",
-		["ar"] = "🎃 عيد هالوين سعيد!",
-		["ja"] = "🎃 ハッピーハロウィン！",
-		["ru"] = "🎃 С Хэллоуином!",
-		["zh"] = "🎃 万圣节快乐！"
-	},
-	Valentine = {
-		["fr"] = "💖 Bonne Saint-Valentin !",
-		["en"] = "💖 Happy Valentine's Day!",
-		["es"] = "💖 ¡Feliz Día de San Valentín!",
-		["pt"] = "💖 Feliz Dia dos Namorados!",
-		["tr"] = "💖 Sevgililer Gününüz Kutlu Olsun!",
-		["it"] = "💖 Buon San Valentino!",
-		["de"] = "💖 Alles Gute zum Valentinstag!",
-		["ar"] = "💖 عيد حب سعيد!",
-		["ja"] = "💖 ハッピーバレンタイン！",
-		["ru"] = "💖 С Днем Святого Валентина!",
-		["zh"] = "💖 情人节快乐！"
-	},
-	Welcome = {
-		["fr"] = "👋 Bienvenue sur Server Finder Deluxe !",
-		["en"] = "👋 Welcome to Server Finder Deluxe!",
-		["es"] = "👋 ¡Bienvenido a Server Finder Deluxe!",
-		["pt"] = "👋 Bem-vindo ao Server Finder Deluxe!",
-		["tr"] = "👋 Server Finder Deluxe'a Hoş Geldiniz!",
-		["it"] = "👋 Benvenuto su Server Finder Deluxe!",
-		["de"] = "👋 Willkommen bei Server Finder Deluxe!",
-		["ar"] = "👋 مرحبًا بك في Server Finder Deluxe!",
-		["ja"] = "👋 Server Finder Deluxeへようこそ！",
-		["ru"] = "👋 Добро пожаловать в Server Finder Deluxe!",
-		["zh"] = "👋 欢迎使用 Server Finder Deluxe！"
-	}
+Environment.holidayTexts = {
+    Christmas = {
+        fr = "🎄 Joyeux Noël !",
+        en = "🎄 Merry Christmas!",
+        es = "🎄 ¡Feliz Navidad!",
+        pt = "🎄 Feliz Natal!",
+        tr = "🎄 Mutlu Noeller!",
+        it = "🎄 Buon Natale!",
+        de = "🎄 Frohe Weihnachten!",
+        ar = "🎄 عيد ميلاد سعيد!",
+        ja = "🎄 メリークリスマス！",
+        ru = "🎄 С Рождеством!",
+        zh = "🎄 圣诞快乐!"
+    },
+
+    NewYear = {
+        fr = "🎉 Bonne année !",
+        en = "🎉 Happy New Year!",
+        es = "🎉 ¡Feliz Año Nuevo!",
+        pt = "🎉 Feliz Ano Novo!",
+        tr = "🎉 Mutlu Yıllar!",
+        it = "🎉 Buon Anno!",
+        de = "🎉 Frohes Neues Jahr!",
+        ar = "🎉 سنة جديدة سعيدة!",
+        ja = "🎉 明けましておめでとう！",
+        ru = "🎉 С Новым годом!",
+        zh = "🎉 新年快乐!"
+    },
+
+    Easter = {
+        fr = "🐰 Joyeuses Pâques !",
+        en = "🐰 Happy Easter!",
+        es = "🐰 ¡Feliz Pascua!",
+        pt = "🐰 Feliz Páscoa!",
+        tr = "🐰 Mutlu Paskalyalar!",
+        it = "🐰 Buona Pasqua!",
+        de = "🐰 Frohe Ostern!",
+        ar = "🐰 عيد فصح سعيد!",
+        ja = "🐰 ハッピーイースター！",
+        ru = "🐰 С Пасхой!",
+        zh = "🐰 复活节快乐!"
+    },
+
+    Halloween = {
+        fr = "🎃 Joyeux Halloween !",
+        en = "🎃 Happy Halloween!",
+        es = "🎃 ¡Feliz Halloween!",
+        pt = "🎃 Feliz Dia das Bruxas!",
+        tr = "🎃 Mutlu Cadılar Bayramı!",
+        it = "🎃 Buon Halloween!",
+        de = "🎃 Frohes Halloween!",
+        ar = "🎃 عيد هالوين سعيد!",
+        ja = "🎃 ハッピーハロウィン！",
+        ru = "🎃 С Хэллоуином!",
+        zh = "🎃 万圣节快乐!"
+    },
+
+    Valentine = {
+        fr = "💖 Bonne Saint-Valentin !",
+        en = "💖 Happy Valentine's Day!",
+        es = "💖 ¡Feliz Día de San Valentín!",
+        pt = "💖 Feliz Dia dos Namorados!",
+        tr = "💖 Sevgililer Gününüz Kutlu Olsun!",
+        it = "💖 Buon San Valentino!",
+        de = "💖 Alles Gute zum Valentinstag!",
+        ar = "💖 عيد حب سعيد!",
+        ja = "💖 ハッピーバレンタイン！",
+        ru = "💖 С Днем Святого Валентина!",
+        zh = "💖 情人节快乐!"
+    },
+
+    Welcome = {
+        fr = "👋 Bienvenue sur Server Finder Deluxe !",
+        en = "👋 Welcome to Server Finder Deluxe!",
+        es = "👋 ¡Bienvenido a Server Finder Deluxe!",
+        pt = "👋 Bem-vindo ao Server Finder Deluxe!",
+        tr = "👋 Server Finder Deluxe'a Hoş Geldiniz!",
+        it = "👋 Benvenuto su Server Finder Deluxe!",
+        de = "👋 Willkommen bei Server Finder Deluxe!",
+        ar = "👋 مرحبًا بك في Server Finder Deluxe!",
+        ja = "👋 Server Finder Deluxeへようこそ！",
+        ru = "👋 Добро пожаловать в Server Finder Deluxe!",
+        zh = "👋 欢迎使用 Server Finder Deluxe！"
+    }
 }
 
+Environment.getHolidayMessage = function(eventKey)
+    Environment.langCode =
+        (Environment.LocalizationService.RobloxLocaleId or "en"):sub(1, 2)
 
-local function getHolidayMessage(eventKey)
-	local langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1,2)
-	local eventTable = holidayTexts[eventKey]
-	return eventTable and (eventTable[langCode] or eventTable["en"]) or "Happy holidays! 🎉"
+    Environment.eventTable = Environment.holidayTexts[eventKey]
+
+    return Environment.eventTable
+        and (Environment.eventTable[Environment.langCode] or Environment.eventTable.en)
+        or "Happy holidays! 🎉"
 end
 
+-- ════════════════════════════════════════════════════
+-- Notification Library
+-- ════════════════════════════════════════════════════
 
-local NotificationLib = {
-	_notifications = {},
-	_theme = {
-		primaryColor = Color3.fromRGB(30, 30, 30),
-		textColor = Color3.fromRGB(255, 255, 255),
-		font = Enum.Font.GothamSemibold,
-		cornerRadius = UDim.new(0, 8)
-	},
-	_settings = {
-		duration = 4,
-		spacing = 12,
-		fadeTime = 0.28,
-		slideDistance = 18
-	},
-	_icons = { info = "rbxassetid://9405926389" }
+Environment.NotificationLib = {
+    _notifications = {},
+
+    _theme = {
+        primaryColor = Color3.fromRGB(30, 30, 30),
+        textColor = Color3.fromRGB(255, 255, 255),
+        font = Enum.Font.GothamSemibold,
+        cornerRadius = UDim.new(0, 8)
+    },
+
+    _settings = {
+        duration = 4,
+        spacing = 12,
+        fadeTime = 0.28,
+        slideDistance = 18
+    },
+
+    _icons = {
+        info = "rbxassetid://9405926389"
+    }
 }
 
-function NotificationLib:_init()
-	if not self._container then
-		self._container = Instance.new("ScreenGui")
-		self._container.Name = "NotificationLibrary"
-		self._container.ResetOnSpawn = false
-		self._container.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-		self._container.Parent = game:GetService("CoreGui")
-	end
+function Environment.NotificationLib:_init()
+    if not self._container then
+        self._container = Environment.InstanceNew("ScreenGui")
+        self._container.Name = "NotificationLibrary"
+        self._container.ResetOnSpawn = false
+        self._container.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+        pcall(function()
+            if get_hidden_gui then
+                self._container.Parent = get_hidden_gui()
+            elseif gethui then
+                self._container.Parent = gethui()
+            else
+                self._container.Parent = game:GetService("CoreGui")
+            end
+        end)
+
+        if not self._container.Parent then
+            self._container.Parent =
+                Environment.Players.LocalPlayer:WaitForChild("PlayerGui")
+        end
+    end
 end
 
-function NotificationLib:_calculatePosition(index)
-	local spacing = self._settings.spacing
-	local height = 90
-	return UDim2.new(1, -24, 1, -24 - (index-1)*(height+spacing))
+function Environment.NotificationLib:_calculatePosition(index)
+    Environment.notificationSpacing = self._settings.spacing
+    Environment.notificationHeight = 90
+
+    return UDim2.new(
+        1,
+        -24,
+        1,
+        -24 - (index - 1) * (Environment.notificationHeight + Environment.notificationSpacing)
+    )
 end
 
-function NotificationLib:_animateOut(frame, callback)
-	local tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
-		Position = frame.Position + UDim2.new(0,0,0,self._settings.slideDistance),
-		BackgroundTransparency = 1
-	})
-	tween:Play()
-	tween.Completed:Connect(function()
-		if frame and frame.Parent then frame:Destroy() end
-		if callback then callback() end
-	end)
+function Environment.NotificationLib:_animateOut(frame, callback)
+    Environment.notificationTween = Environment.TweenService:Create(
+        frame,
+        TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad),
+        {
+            Position = frame.Position + UDim2.new(0, 0, 0, self._settings.slideDistance),
+            BackgroundTransparency = 1
+        }
+    )
+
+    Environment.notificationTween:Play()
+
+    Environment.notificationTween.Completed:Connect(function()
+        if frame and frame.Parent then
+            frame:Destroy()
+        end
+
+        if callback then
+            callback()
+        end
+    end)
 end
 
-function NotificationLib:Notify(opt)
-	self:_init()
-	opt = opt or {}
-	local title = opt.Title or "Notification"
-	local message = opt.Message or ""
-	local duration = opt.Duration or self._settings.duration
+function Environment.NotificationLib:Notify(opt)
+    self:_init()
 
-	local frame = Instance.new("Frame")
-	frame.BackgroundColor3 = self._theme.primaryColor
-	frame.Size = UDim2.new(0, 340, 0, 90)
-	frame.AnchorPoint = Vector2.new(1,1)
-	frame.Position = self:_calculatePosition(#self._notifications + 1)
-	frame.Parent = self._container
-	Instance.new("UICorner", frame).CornerRadius = self._theme.cornerRadius
+    opt = opt or {}
 
-	local icon = Instance.new("ImageLabel", frame)
-	icon.Image = self._icons.info
-	icon.Size = UDim2.new(0,28,0,28)
-	icon.Position = UDim2.new(0,12,0,12)
-	icon.BackgroundTransparency = 1
+    Environment.notificationTitle = opt.Title or "Notification"
+    Environment.notificationMessage = opt.Message or ""
+    Environment.notificationDuration = opt.Duration or self._settings.duration
 
-	local titleLabel = Instance.new("TextLabel", frame)
-	titleLabel.Font = self._theme.font
-	titleLabel.TextColor3 = self._theme.textColor
-	titleLabel.TextSize = 16
-	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
-	titleLabel.Text = title
-	titleLabel.BackgroundTransparency = 1
-	titleLabel.Size = UDim2.new(1,-60,0,22)
-	titleLabel.Position = UDim2.new(0,48,0,10)
+    Environment.notificationFrame = Environment.InstanceNew("Frame")
+    Environment.notificationFrame.BackgroundColor3 = self._theme.primaryColor
+    Environment.notificationFrame.Size = UDim2.new(0, 340, 0, 90)
+    Environment.notificationFrame.AnchorPoint = Vector2.new(1, 1)
+    Environment.notificationFrame.Position =
+        self:_calculatePosition(#self._notifications + 1)
+    Environment.notificationFrame.Parent = self._container
 
-	local msgLabel = Instance.new("TextLabel", frame)
-	msgLabel.Font = Enum.Font.Gotham
-	msgLabel.TextColor3 = self._theme.textColor
-	msgLabel.TextSize = 14
-	msgLabel.TextWrapped = true
-	msgLabel.TextXAlignment = Enum.TextXAlignment.Left
-	msgLabel.Text = message
-	msgLabel.BackgroundTransparency = 1
-	msgLabel.Size = UDim2.new(1,-60,0,48)
-	msgLabel.Position = UDim2.new(0,48,0,30)
+    Environment.notificationCorner = Environment.InstanceNew("UICorner")
+    Environment.notificationCorner.CornerRadius = self._theme.cornerRadius
+    Environment.notificationCorner.Parent = Environment.notificationFrame
 
-	table.insert(self._notifications, frame)
+    Environment.notificationIcon = Environment.InstanceNew("ImageLabel")
+    Environment.notificationIcon.Parent = Environment.notificationFrame
+    Environment.notificationIcon.Image = self._icons.info
+    Environment.notificationIcon.Size = UDim2.new(0, 28, 0, 28)
+    Environment.notificationIcon.Position = UDim2.new(0, 12, 0, 12)
+    Environment.notificationIcon.BackgroundTransparency = 1
 
-	task.delay(duration, function()
-		if frame and frame.Parent then
-			self:_animateOut(frame, function()
-				for i,v in ipairs(self._notifications) do
-					if v == frame then table.remove(self._notifications,i); break end
-				end
-			end)
-		end
-	end)
+    Environment.notificationTitleLabel = Environment.InstanceNew("TextLabel")
+    Environment.notificationTitleLabel.Parent = Environment.notificationFrame
+    Environment.notificationTitleLabel.Font = self._theme.font
+    Environment.notificationTitleLabel.TextColor3 = self._theme.textColor
+    Environment.notificationTitleLabel.TextSize = 16
+    Environment.notificationTitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    Environment.notificationTitleLabel.Text = Environment.notificationTitle
+    Environment.notificationTitleLabel.BackgroundTransparency = 1
+    Environment.notificationTitleLabel.Size = UDim2.new(1, -60, 0, 22)
+    Environment.notificationTitleLabel.Position = UDim2.new(0, 48, 0, 10)
+
+    Environment.notificationMessageLabel = Environment.InstanceNew("TextLabel")
+    Environment.notificationMessageLabel.Parent = Environment.notificationFrame
+    Environment.notificationMessageLabel.Font = Enum.Font.Gotham
+    Environment.notificationMessageLabel.TextColor3 = self._theme.textColor
+    Environment.notificationMessageLabel.TextSize = 14
+    Environment.notificationMessageLabel.TextWrapped = true
+    Environment.notificationMessageLabel.TextXAlignment = Enum.TextXAlignment.Left
+    Environment.notificationMessageLabel.Text = Environment.notificationMessage
+    Environment.notificationMessageLabel.BackgroundTransparency = 1
+    Environment.notificationMessageLabel.Size = UDim2.new(1, -60, 0, 48)
+    Environment.notificationMessageLabel.Position = UDim2.new(0, 48, 0, 30)
+
+    table.insert(self._notifications, Environment.notificationFrame)
+
+    task.delay(Environment.notificationDuration, function()
+        if Environment.notificationFrame and Environment.notificationFrame.Parent then
+            self:_animateOut(Environment.notificationFrame, function()
+                for index, notification in ipairs(self._notifications) do
+                    if notification == Environment.notificationFrame then
+                        table.remove(self._notifications, index)
+                        break
+                    end
+                end
+            end)
+        end
+    end)
 end
 
+-- ════════════════════════════════════════════════════
+-- Détection des événements
+-- ════════════════════════════════════════════════════
 
-local eventName
-local message
+Environment.eventName = nil
+Environment.message = nil
 
-if isXmas then
-	eventName = "🎄 Christmas"
-	message = getHolidayMessage("Christmas")
-elseif isNewYear then
-	eventName = "🎉 New Year"
-	message = getHolidayMessage("NewYear")
-elseif isEaster then
-	eventName = "🐰 Easter"
-	message = getHolidayMessage("Easter")
-elseif isHalloween then
-	eventName = "🎃 Halloween"
-	message = getHolidayMessage("Halloween")
-elseif isValentine then
-	eventName = "💖 Valentine's Day"
-	message = getHolidayMessage("Valentine")
+if Environment.isXmas then
+    Environment.eventName = "🎄 Christmas"
+    Environment.message = Environment.getHolidayMessage("Christmas")
+
+elseif Environment.isNewYear then
+    Environment.eventName = "🎉 New Year"
+    Environment.message = Environment.getHolidayMessage("NewYear")
+
+elseif Environment.isEaster then
+    Environment.eventName = "🐰 Easter"
+    Environment.message = Environment.getHolidayMessage("Easter")
+
+elseif Environment.isHalloween then
+    Environment.eventName = "🎃 Halloween"
+    Environment.message = Environment.getHolidayMessage("Halloween")
+
+elseif Environment.isValentine then
+    Environment.eventName = "💖 Valentine's Day"
+    Environment.message = Environment.getHolidayMessage("Valentine")
+
 else
-	eventName = "👋 Welcome"
-	message = getHolidayMessage("Welcome")
+    Environment.eventName = "👋 Welcome"
+    Environment.message = Environment.getHolidayMessage("Welcome")
 end
 
 task.wait(2)
-NotificationLib:Notify({
-	Title = eventName,
-	Message = message,
-	Duration = 6
+
+Environment.NotificationLib:Notify({
+    Title = Environment.eventName,
+    Message = Environment.message,
+    Duration = 6
 })
 
 task.wait(6)
@@ -1497,553 +1601,507 @@ task.wait(6)
 --------------------------------------------------------------------------------------------------------------------
 
 -- ════════════════════════════════════════
---         (IdentifyExecutor)
+-- (IdentifyExecutor)
 -- ════════════════════════════════════════
 
-local NotificationLib = {
-	_notifications = {},
-	_theme = {
-		primaryColor = Color3.fromRGB(30, 30, 30),
-		textColor = Color3.fromRGB(255, 255, 255),
-		font = Enum.Font.GothamSemibold,
-		cornerRadius = UDim.new(0, 8)
-	},
-	_settings = {
-		duration = 4,
-		spacing = 12,
-		fadeTime = 0.28,
-		slideDistance = 18
-	},
-	_icons = { info = "rbxassetid://9405926389" }
+Environment.NotificationLib = Environment.NotificationLib or {
+    _notifications = {},
+    _theme = {
+        primaryColor = Color3.fromRGB(30, 30, 30),
+        textColor = Color3.fromRGB(255, 255, 255),
+        font = Enum.Font.GothamSemibold,
+        cornerRadius = UDim.new(0, 8)
+    },
+    _settings = {
+        duration = 4,
+        spacing = 12,
+        fadeTime = 0.28,
+        slideDistance = 18
+    },
+    _icons = { info = "rbxassetid://9405926389" }
 }
 
-function NotificationLib:_init()
-	if not self._container then
-		self._container = Instance.new("ScreenGui")
-		self._container.Name = "NotificationLibrary"
-		self._container.ResetOnSpawn = false
-		self._container.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-		self._container.Parent = game:GetService("CoreGui")
-	end
+function Environment.NotificationLib:_init()
+    if not self._container then
+        self._container = Environment.InstanceNew("ScreenGui")
+        self._container.Name = "NotificationLibrary"
+        self._container.ResetOnSpawn = false
+        self._container.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+        self._container.Parent = Environment.Services.CoreGui
+    end
 end
 
-function NotificationLib:_calculatePosition(index)
-	local spacing = self._settings.spacing
-	local height = 90
-	return UDim2.new(1, -24, 1, -24 - (index-1)*(height+spacing))
+function Environment.NotificationLib:_calculatePosition(index)
+    local spacing = self._settings.spacing
+    local height = 90
+    return UDim2.new(1, -24, 1, -24 - (index - 1) * (height + spacing))
 end
 
-function NotificationLib:_animateOut(frame, callback)
-	local tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
-		Position = frame.Position + UDim2.new(0,0,0,self._settings.slideDistance),
-		BackgroundTransparency = 1
-	})
-	tween:Play()
-	tween.Completed:Connect(function()
-		if frame and frame.Parent then frame:Destroy() end
-		if callback then callback() end
-	end)
+function Environment.NotificationLib:_animateOut(frame, callback)
+    local tween = Environment.TweenService:Create(
+        frame,
+        TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad),
+        {
+            Position = frame.Position + UDim2.new(0, 0, 0, self._settings.slideDistance),
+            BackgroundTransparency = 1
+        }
+    )
+
+    tween:Play()
+    tween.Completed:Connect(function()
+        if frame and frame.Parent then
+            frame:Destroy()
+        end
+
+        if callback then
+            callback()
+        end
+    end)
 end
 
-function NotificationLib:Notify(opt)
-	self:_init()
-	opt = opt or {}
-	local title = opt.Title or "Notification"
-	local message = opt.Message or ""
-	local duration = opt.Duration or self._settings.duration
+function Environment.NotificationLib:Notify(opt)
+    self:_init()
 
-	local frame = Instance.new("Frame")
-	frame.BackgroundColor3 = self._theme.primaryColor
-	frame.Size = UDim2.new(0, 340, 0, 90)
-	frame.AnchorPoint = Vector2.new(1,1)
-	frame.Position = self:_calculatePosition(#self._notifications + 1)
-	frame.Parent = self._container
-	Instance.new("UICorner", frame).CornerRadius = self._theme.cornerRadius
+    opt = opt or {}
 
-	local icon = Instance.new("ImageLabel", frame)
-	icon.Image = self._icons.info
-	icon.Size = UDim2.new(0,28,0,28)
-	icon.Position = UDim2.new(0,12,0,12)
-	icon.BackgroundTransparency = 1
+    local title = opt.Title or "Notification"
+    local message = opt.Message or ""
+    local duration = opt.Duration or self._settings.duration
 
-	local titleLabel = Instance.new("TextLabel", frame)
-	titleLabel.Font = self._theme.font
-	titleLabel.TextColor3 = self._theme.textColor
-	titleLabel.TextSize = 16
-	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
-	titleLabel.Text = title
-	titleLabel.BackgroundTransparency = 1
-	titleLabel.Size = UDim2.new(1,-60,0,22)
-	titleLabel.Position = UDim2.new(0,48,0,10)
+    local frame = Environment.InstanceNew("Frame")
+    frame.BackgroundColor3 = self._theme.primaryColor
+    frame.Size = UDim2.new(0, 340, 0, 90)
+    frame.AnchorPoint = Vector2.new(1, 1)
+    frame.Position = self:_calculatePosition(#self._notifications + 1)
+    frame.Parent = self._container
 
-	local msgLabel = Instance.new("TextLabel", frame)
-	msgLabel.Font = Enum.Font.Gotham
-	msgLabel.TextColor3 = self._theme.textColor
-	msgLabel.TextSize = 14
-	msgLabel.TextWrapped = true
-	msgLabel.TextXAlignment = Enum.TextXAlignment.Left
-	msgLabel.Text = message
-	msgLabel.BackgroundTransparency = 1
-	msgLabel.Size = UDim2.new(1,-60,0,48)
-	msgLabel.Position = UDim2.new(0,48,0,30)
+    Environment.InstanceNew("UICorner", frame).CornerRadius = self._theme.cornerRadius
 
-	table.insert(self._notifications, frame)
+    local icon = Environment.InstanceNew("ImageLabel", frame)
+    icon.Image = self._icons.info
+    icon.Size = UDim2.new(0, 28, 0, 28)
+    icon.Position = UDim2.new(0, 12, 0, 12)
+    icon.BackgroundTransparency = 1
 
-	task.delay(duration, function()
-		if frame and frame.Parent then
-			self:_animateOut(frame, function()
-				for i,v in ipairs(self._notifications) do
-					if v == frame then table.remove(self._notifications,i); break end
-				end
-			end)
-		end
-	end)
+    local titleLabel = Environment.InstanceNew("TextLabel", frame)
+    titleLabel.Font = self._theme.font
+    titleLabel.TextColor3 = self._theme.textColor
+    titleLabel.TextSize = 16
+    titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    titleLabel.Text = title
+    titleLabel.BackgroundTransparency = 1
+    titleLabel.Size = UDim2.new(1, -60, 0, 22)
+    titleLabel.Position = UDim2.new(0, 48, 0, 10)
+
+    local msgLabel = Environment.InstanceNew("TextLabel", frame)
+    msgLabel.Font = Enum.Font.Gotham
+    msgLabel.TextColor3 = self._theme.textColor
+    msgLabel.TextSize = 14
+    msgLabel.TextWrapped = true
+    msgLabel.TextXAlignment = Enum.TextXAlignment.Left
+    msgLabel.Text = message
+    msgLabel.BackgroundTransparency = 1
+    msgLabel.Size = UDim2.new(1, -60, 0, 48)
+    msgLabel.Position = UDim2.new(0, 48, 0, 30)
+
+    table.insert(self._notifications, frame)
+
+    task.delay(duration, function()
+        if frame and frame.Parent then
+            self:_animateOut(frame, function()
+                for i, v in ipairs(self._notifications) do
+                    if v == frame then
+                        table.remove(self._notifications, i)
+                        break
+                    end
+                end
+            end)
+        end
+    end)
 end
 
 task.spawn(function()
-	local success, result = pcall(function()
-		return identifyexecutor()
-	end)
+    local success, result = pcall(function()
+        return identifyexecutor()
+    end)
 
-	local exploitName = "Unknown"
+    local exploitName = "Unknown"
 
-	if success and result and result ~= "" then
-		exploitName = tostring(result)
-	end
+    if success and result and result ~= "" then
+        exploitName = tostring(result)
+    end
 
-	NotificationLib:Notify({
-		Title = "Exploit Detected",
-		Message = "Exploit detected: " .. exploitName,
-		Duration = 6
-	})
+    Environment.NotificationLib:Notify({
+        Title = "Exploit Detected",
+        Message = "Exploit detected: " .. exploitName,
+        Duration = 6
+    })
 end)
 
---------------------------------------------------------------------------------------------------------------------
-
 -- ════════════════════════════════════════
---         (Tracker Game)
+-- (Tracker Game)
 -- ════════════════════════════════════════
 
-local langText = {
-	["fr"] = "Tracker Game 📡 : ",
-	["en"] = "Tracker Game 📡: ",
-	["es"] = "Juego rastreado 📡: ",
-	["pt"] = "Jogo rastreado 📡: ",
-	["tr"] = "İzlenen oyun 📡: ",
-	["it"] = "Gioco tracciato 📡: ",
-	["de"] = "Verfolgtes Spiel 📡: ",
-	["ar"] = "اللعبة المتتبعة 📡: ",
-	["ja"] = "トラッカーゲーム📡：",
-	["ru"] = "Отслеживаемая игра 📡: ",
-	["zh"] = "追踪游戏 📡："
+Environment.langText = {
+    ["fr"] = "Tracker Game 📡 : ",
+    ["en"] = "Tracker Game 📡: ",
+    ["es"] = "Juego rastreado 📡: ",
+    ["pt"] = "Jogo rastreado 📡: ",
+    ["tr"] = "İzlenen oyun 📡: ",
+    ["it"] = "Gioco tracciato 📡: ",
+    ["de"] = "Verfolgtes Spiel 📡: ",
+    ["ar"] = "اللعبة المتتبعة 📡: ",
+    ["ja"] = "トラッカーゲーム📡：",
+    ["ru"] = "Отслеживаемая игра 📡: ",
+    ["zh"] = "追踪游戏 📡："
 }
 
-local function getLang()
-	local code = LocalizationService.RobloxLocaleId
-	if type(code) ~= "string" then
-		return "en"
-	end
-	return string.lower(code):sub(1,2)
+Environment.getLang = function()
+    local code = Environment.LocalizationService.RobloxLocaleId
+
+    if type(code) ~= "string" then
+        return "en"
+    end
+
+    return string.lower(code):sub(1, 2)
 end
 
-local function getTranslatedPrefix()
-	local lang = getLang()
-	return langText[lang] or langText["en"]
+Environment.getTranslatedPrefix = function()
+    local lang = Environment.getLang()
+    return Environment.langText[lang] or Environment.langText["en"]
 end
 
-local NotificationLib = {
-	_notifications = {},
-	_theme = {
-		primaryColor = Color3.fromRGB(30, 30, 30),
-		textColor = Color3.fromRGB(255, 255, 255),
-		font = Enum.Font.GothamSemibold,
-		cornerRadius = UDim.new(0, 8)
-	},
-	_settings = {
-		duration = 4,
-		spacing = 12,
-		fadeTime = 0.28,
-		slideDistance = 18
-	},
-	_icons = { info = "rbxassetid://9405926389" }
-}
+Environment.MarketplaceService = Environment.Services.MarketplaceService
 
-function NotificationLib:_init()
-	if not self._container then
-		self._container = Instance.new("ScreenGui")
-		self._container.Name = "NotificationLibrary"
-		self._container.ResetOnSpawn = false
-		self._container.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-		self._container.Parent = game:GetService("CoreGui")
-	end
-end
+Environment.getGameName = function()
+    local success, result = pcall(function()
+        return Environment.MarketplaceService:GetProductInfo(game.PlaceId)
+    end)
 
-function NotificationLib:_calculatePosition(index)
-	local spacing = self._settings.spacing
-	local height = 90
-	return UDim2.new(1, -24, 1, -24 - (index-1)*(height+spacing))
-end
+    if success and result and result.Name then
+        return result.Name
+    end
 
-function NotificationLib:_animateOut(frame, callback)
-	local tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
-		Position = frame.Position + UDim2.new(0,0,0,self._settings.slideDistance),
-		BackgroundTransparency = 1
-	})
-	tween:Play()
-	tween.Completed:Connect(function()
-		if frame and frame.Parent then frame:Destroy() end
-		if callback then callback() end
-	end)
-end
-
-function NotificationLib:Notify(opt)
-	self:_init()
-	opt = opt or {}
-	local title = opt.Title or "Notification"
-	local message = opt.Message or ""
-	local duration = opt.Duration or self._settings.duration
-
-	local frame = Instance.new("Frame")
-	frame.BackgroundColor3 = self._theme.primaryColor
-	frame.Size = UDim2.new(0, 340, 0, 90)
-	frame.AnchorPoint = Vector2.new(1,1)
-	frame.Position = self:_calculatePosition(#self._notifications + 1)
-	frame.Parent = self._container
-	Instance.new("UICorner", frame).CornerRadius = self._theme.cornerRadius
-
-	local icon = Instance.new("ImageLabel", frame)
-	icon.Image = self._icons.info
-	icon.Size = UDim2.new(0,28,0,28)
-	icon.Position = UDim2.new(0,12,0,12)
-	icon.BackgroundTransparency = 1
-
-	local titleLabel = Instance.new("TextLabel", frame)
-	titleLabel.Font = self._theme.font
-	titleLabel.TextColor3 = self._theme.textColor
-	titleLabel.TextSize = 16
-	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
-	titleLabel.Text = title
-	titleLabel.BackgroundTransparency = 1
-	titleLabel.Size = UDim2.new(1,-60,0,22)
-	titleLabel.Position = UDim2.new(0,48,0,10)
-
-	local msgLabel = Instance.new("TextLabel", frame)
-	msgLabel.Font = Enum.Font.Gotham
-	msgLabel.TextColor3 = self._theme.textColor
-	msgLabel.TextSize = 14
-	msgLabel.TextWrapped = true
-	msgLabel.TextXAlignment = Enum.TextXAlignment.Left
-	msgLabel.Text = message
-	msgLabel.BackgroundTransparency = 1
-	msgLabel.Size = UDim2.new(1,-60,0,48)
-	msgLabel.Position = UDim2.new(0,48,0,30)
-
-	table.insert(self._notifications, frame)
-
-	task.delay(duration, function()
-		if frame and frame.Parent then
-			self:_animateOut(frame, function()
-				for i,v in ipairs(self._notifications) do
-					if v == frame then table.remove(self._notifications,i); break end
-				end
-			end)
-		end
-	end)
-end
-
-local MarketplaceService = game:GetService("MarketplaceService")
-
-local function getGameName()
-	local success, result = pcall(function()
-		return MarketplaceService:GetProductInfo(game.PlaceId)
-	end)
-
-	if success and result and result.Name then
-		return result.Name
-	end
-
-	return "Unknown Game"
+    return "Unknown Game"
 end
 
 task.defer(function()
-	local success, err = pcall(function()
-		local prefix = getTranslatedPrefix()
-		local gameName = getGameName()
+    local success, err = pcall(function()
+        local prefix = Environment.getTranslatedPrefix()
+        local gameName = Environment.getGameName()
 
-		NotificationLib:Notify({
-			Title = "System",
-			Message = prefix .. gameName,
-			Duration = 5
-		})
-	end)
+        Environment.NotificationLib:Notify({
+            Title = "System",
+            Message = prefix .. gameName,
+            Duration = 5
+        })
+    end)
 
-	if not success then
-		warn("Tracker error:", err)
-	end
+    if not success then
+        warn("Tracker error:", err)
+    end
 end)
---------------------------------------------------------------------------------------------------------------------
 
--- ════════════════════════════════════════════════════════════════════════════════
--- (protection lors du screen shot le Gui deviendras invisible lors du screen shot)
--- ════════════════════════════════════════════════════════════════════════════════
+-- ════════════════════════════════════════
+-- (Protection Capture)
+-- ════════════════════════════════════════
 
 pcall(function()
-	local CaptureService = game:GetService("CaptureService")
+    Environment.CaptureService = Environment.Services.CaptureService
 
-	CaptureService.CaptureBegan:Connect(function()
-		screenGui.Enabled = false
-	end)
+    Environment.CaptureService.CaptureBegan:Connect(function()
+        Environment.screenGui.Enabled = false
+    end)
 
-	CaptureService.CaptureEnded:Connect(function()
-		task.delay(0.5, function()
-			screenGui.Enabled = true
-		end)
-	end)
+    Environment.CaptureService.CaptureEnded:Connect(function()
+        task.delay(0.5, function()
+            Environment.screenGui.Enabled = true
+        end)
+    end)
 end)
 
---------------------------------------------------------------------------------------------------------------------
-
 -- ════════════════════════════════════════
---    (Titre du Gui et la Version)
+-- (Titre du Gui et Version)
 -- ════════════════════════════════════════
 
-title = Instance.new("TextLabel", mainFrame)
-title.Size = UDim2.new(1, 0, 0, 40)
-title.Position = UDim2.new(0, 5, 0, 0) 
-title.BackgroundTransparency = 1
-title.Text = "Server Finder Deluxe"
-title.Font = Enum.Font.Ubuntu
-title.TextSize = 30
-title.TextColor3 = Color3.fromRGB(255, 255, 255)
-title.ZIndex = 12
+Environment.title = Environment.InstanceNew("TextLabel", Environment.mainFrame)
+Environment.title.Size = UDim2.new(1, 0, 0, 40)
+Environment.title.Position = UDim2.new(0, 5, 0, 0)
+Environment.title.BackgroundTransparency = 1
+Environment.title.Text = "Server Finder Deluxe"
+Environment.title.Font = Enum.Font.Ubuntu
+Environment.title.TextSize = 30
+Environment.title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Environment.title.ZIndex = 12
 
-
-versionLabel = Instance.new("TextLabel", mainFrame)
-versionLabel.Size = UDim2.new(0, 150, 0, 25)
-versionLabel.Position = UDim2.new(0, 10, 0, 8)
-versionLabel.BackgroundTransparency = 1
-versionLabel.Text = "v8.5"
-versionLabel.Font = Enum.Font.Ubuntu
-versionLabel.TextSize = 16
-versionLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
-versionLabel.TextXAlignment = Enum.TextXAlignment.Left
-versionLabel.ZIndex = 16
-
---------------------------------------------------------------------------------------------------------------------
-
-
-local historyServers = {}
-local historyById = {}
-local isHistoryMode = false
-local allServers = {}
+Environment.versionLabel = Environment.InstanceNew("TextLabel", Environment.mainFrame)
+Environment.versionLabel.Size = UDim2.new(0, 150, 0, 25)
+Environment.versionLabel.Position = UDim2.new(0, 10, 0, 8)
+Environment.versionLabel.BackgroundTransparency = 1
+Environment.versionLabel.Text = "v8.6"
+Environment.versionLabel.Font = Enum.Font.Ubuntu
+Environment.versionLabel.TextSize = 16
+Environment.versionLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+Environment.versionLabel.TextXAlignment = Enum.TextXAlignment.Left
+Environment.versionLabel.ZIndex = 16
 
 -- ════════════════════════════════════════
---    (Button bestLatencyBtn)
+-- (History Servers)
 -- ════════════════════════════════════════
 
-bestLatencyBtn = Instance.new("TextButton")
-bestLatencyBtn.Parent = headerFrame
-bestLatencyBtn.AnchorPoint = Vector2.new(1, 1)
-bestLatencyBtn.Size = UDim2.new(0, 100, 0, 26)
-bestLatencyBtn.Position = UDim2.new(1, -10, 1, -6)
+Environment.historyServers = {}
+Environment.historyById = {}
+Environment.isHistoryMode = false
+Environment.allServers = {}
 
-bestLatencyBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
-bestLatencyBtn.BorderSizePixel = 0
-bestLatencyBtn.Text = "Best Latency"
-bestLatencyBtn.Font = Enum.Font.Ubuntu
-bestLatencyBtn.TextSize = 14
-bestLatencyBtn.TextColor3 = Color3.fromRGB(255,255,255)
-bestLatencyBtn.ZIndex = 35
+-- ════════════════════════════════════════
+-- (Button Best Latency)
+-- ════════════════════════════════════════
 
-bestCorner = Instance.new("UICorner")
-bestCorner.Parent = bestLatencyBtn
+Environment.bestLatencyBtn = Environment.InstanceNew("TextButton")
+Environment.bestLatencyBtn.Parent = Environment.headerFrame
+Environment.bestLatencyBtn.AnchorPoint = Vector2.new(1, 1)
+Environment.bestLatencyBtn.Size = UDim2.new(0, 100, 0, 26)
+Environment.bestLatencyBtn.Position = UDim2.new(1, -10, 1, -6)
+Environment.bestLatencyBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+Environment.bestLatencyBtn.BorderSizePixel = 0
+Environment.bestLatencyBtn.Text = "Best Latency"
+Environment.bestLatencyBtn.Font = Enum.Font.Ubuntu
+Environment.bestLatencyBtn.TextSize = 14
+Environment.bestLatencyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+Environment.bestLatencyBtn.ZIndex = 35
 
-local clickSound = Instance.new("Sound", bestLatencyBtn)
-clickSound.SoundId = "rbxassetid://9120093264"
-clickSound.Volume = 1
-clickSound.PlayOnRemove = false
+Environment.bestCorner = Environment.InstanceNew("UICorner")
+Environment.bestCorner.Parent = Environment.bestLatencyBtn
 
-bestLatencyBtn.MouseButton1Click:Connect(function()
-	local soundOk, soundErr = pcall(function()
-		clickSound:Play()
-	end)
+Environment.clickSound = Environment.InstanceNew("Sound", Environment.bestLatencyBtn)
+Environment.clickSound.SoundId = "rbxassetid://9120093264"
+Environment.clickSound.Volume = 1
+Environment.clickSound.PlayOnRemove = false
 
-	local ok, err = pcall(function()
-		refreshServers("BestLatency")
-	end)
+Environment.bestLatencyBtn.MouseButton1Click:Connect(function()
+    local soundOk, soundErr = pcall(function()
+        Environment.clickSound:Play()
+    end)
 
-	if not ok then
-		warn("Error while searching for Best Latency:", err)
-	end
+    local ok, err = pcall(function()
+        Environment.refreshServers("BestLatency")
+    end)
+
+    if not ok then
+        warn("Error while searching for Best Latency:", err)
+    end
 end)
 
+-- ════════════════════════════════════════
+-- (History Button)
+-- ════════════════════════════════════════
 
-historyBtn = Instance.new("TextButton")
-historyBtn.Parent = headerFrame
-historyBtn.AnchorPoint = Vector2.new(1, 1)
-historyBtn.Size = UDim2.new(0, 110, 0, 26)
-historyBtn.Position = UDim2.new(1, -120, 1, -6)
-historyBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
-historyBtn.BorderSizePixel = 0
-historyBtn.Text = "History Servers"
-historyBtn.Font = Enum.Font.Ubuntu
-historyBtn.TextSize = 14
-historyBtn.TextColor3 = Color3.fromRGB(255,255,255)
-historyBtn.ZIndex = 35
+Environment.historyBtn = Environment.InstanceNew("TextButton")
+Environment.historyBtn.Parent = Environment.headerFrame
+Environment.historyBtn.AnchorPoint = Vector2.new(1, 1)
+Environment.historyBtn.Size = UDim2.new(0, 110, 0, 26)
+Environment.historyBtn.Position = UDim2.new(1, -120, 1, -6)
+Environment.historyBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+Environment.historyBtn.BorderSizePixel = 0
+Environment.historyBtn.Text = "History Servers"
+Environment.historyBtn.Font = Enum.Font.Ubuntu
+Environment.historyBtn.TextSize = 14
+Environment.historyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+Environment.historyBtn.ZIndex = 35
 
-local historyCorner = Instance.new("UICorner")
-historyCorner.Parent = historyBtn
+Environment.historyCorner = Environment.InstanceNew("UICorner")
+Environment.historyCorner.Parent = Environment.historyBtn
 
-local clickSoundHistory = Instance.new("Sound", historyBtn)
-clickSoundHistory.SoundId = "rbxassetid://9120093264"
-clickSoundHistory.Volume = 1
-clickSoundHistory.PlayOnRemove = false
+Environment.clickSoundHistory = Environment.InstanceNew("Sound", Environment.historyBtn)
+Environment.clickSoundHistory.SoundId = "rbxassetid://9120093264"
+Environment.clickSoundHistory.Volume = 1
+Environment.clickSoundHistory.PlayOnRemove = false
 
+-- ════════════════════════════════════════
+-- (Back Button)
+-- ════════════════════════════════════════
 
-backFromHistoryBtn = Instance.new("TextButton")
-backFromHistoryBtn.Parent = headerFrame
-backFromHistoryBtn.AnchorPoint = Vector2.new(1, 1)
-backFromHistoryBtn.Size = UDim2.new(0, 100, 0, 26)
-backFromHistoryBtn.Position = UDim2.new(1, -10, 1, -6)
-backFromHistoryBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
-backFromHistoryBtn.BorderSizePixel = 0
-backFromHistoryBtn.Text = "Back"
-backFromHistoryBtn.Font = Enum.Font.Ubuntu
-backFromHistoryBtn.TextSize = 14
-backFromHistoryBtn.TextColor3 = Color3.fromRGB(255,255,255)
-backFromHistoryBtn.ZIndex = 35
-backFromHistoryBtn.Visible = false
+Environment.backFromHistoryBtn = Environment.InstanceNew("TextButton")
+Environment.backFromHistoryBtn.Parent = Environment.headerFrame
+Environment.backFromHistoryBtn.AnchorPoint = Vector2.new(1, 1)
+Environment.backFromHistoryBtn.Size = UDim2.new(0, 100, 0, 26)
+Environment.backFromHistoryBtn.Position = UDim2.new(1, -10, 1, -6)
+Environment.backFromHistoryBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+Environment.backFromHistoryBtn.BorderSizePixel = 0
+Environment.backFromHistoryBtn.Text = "Back"
+Environment.backFromHistoryBtn.Font = Enum.Font.Ubuntu
+Environment.backFromHistoryBtn.TextSize = 14
+Environment.backFromHistoryBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+Environment.backFromHistoryBtn.ZIndex = 35
+Environment.backFromHistoryBtn.Visible = false
 
-local backCorner = Instance.new("UICorner")
-backCorner.Parent = backFromHistoryBtn
+Environment.backCorner = Environment.InstanceNew("UICorner")
+Environment.backCorner.Parent = Environment.backFromHistoryBtn
 
-local clickSoundBack = Instance.new("Sound", backFromHistoryBtn)
-clickSoundBack.SoundId = "rbxassetid://9120093264"
-clickSoundBack.Volume = 1
-clickSoundBack.PlayOnRemove = false
+Environment.clickSoundBack = Environment.InstanceNew("Sound", Environment.backFromHistoryBtn)
+Environment.clickSoundBack.SoundId = "rbxassetid://9120093264"
+Environment.clickSoundBack.Volume = 1
+Environment.clickSoundBack.PlayOnRemove = false
 
+-- ════════════════════════════════════════
+-- (Refresh History Button)
+-- ════════════════════════════════════════
 
-refreshHistoryBtn = Instance.new("TextButton")
-refreshHistoryBtn.Parent = headerFrame
-refreshHistoryBtn.AnchorPoint = Vector2.new(1, 1)
-refreshHistoryBtn.Size = UDim2.new(0, 110, 0, 26)
-refreshHistoryBtn.Position = UDim2.new(1, -120, 1, -6)
-refreshHistoryBtn.BackgroundColor3 = Color3.fromRGB(60,60,60)
-refreshHistoryBtn.BorderSizePixel = 0
-refreshHistoryBtn.Text = "Refresh History"
-refreshHistoryBtn.Font = Enum.Font.Ubuntu
-refreshHistoryBtn.TextSize = 14
-refreshHistoryBtn.TextColor3 = Color3.fromRGB(255,255,255)
-refreshHistoryBtn.ZIndex = 35
-refreshHistoryBtn.Visible = false
+Environment.refreshHistoryBtn = Environment.InstanceNew("TextButton")
+Environment.refreshHistoryBtn.Parent = Environment.headerFrame
+Environment.refreshHistoryBtn.AnchorPoint = Vector2.new(1, 1)
+Environment.refreshHistoryBtn.Size = UDim2.new(0, 110, 0, 26)
+Environment.refreshHistoryBtn.Position = UDim2.new(1, -120, 1, -6)
+Environment.refreshHistoryBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+Environment.refreshHistoryBtn.BorderSizePixel = 0
+Environment.refreshHistoryBtn.Text = "Refresh History"
+Environment.refreshHistoryBtn.Font = Enum.Font.Ubuntu
+Environment.refreshHistoryBtn.TextSize = 14
+Environment.refreshHistoryBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+Environment.refreshHistoryBtn.ZIndex = 35
+Environment.refreshHistoryBtn.Visible = false
 
-local refreshHistCorner = Instance.new("UICorner")
-refreshHistCorner.Parent = refreshHistoryBtn
+Environment.refreshHistCorner = Environment.InstanceNew("UICorner")
+Environment.refreshHistCorner.Parent = Environment.refreshHistoryBtn
 
-local clickSoundRefreshHist = Instance.new("Sound", refreshHistoryBtn)
-clickSoundRefreshHist.SoundId = "rbxassetid://9120093264"
-clickSoundRefreshHist.Volume = 1
-clickSoundRefreshHist.PlayOnRemove = false
+Environment.clickSoundRefreshHist = Environment.InstanceNew("Sound", Environment.refreshHistoryBtn)
+Environment.clickSoundRefreshHist.SoundId = "rbxassetid://9120093264"
+Environment.clickSoundRefreshHist.Volume = 1
+Environment.clickSoundRefreshHist.PlayOnRemove = false
 
-local function enterHistoryMode()
-	isHistoryMode = true
-	bestLatencyBtn.Visible = false
-	historyBtn.Visible = false
-	backFromHistoryBtn.Visible = true
-	refreshHistoryBtn.Visible = true
-	updateServerList(historyServers)
+-- ════════════════════════════════════════
+-- (History Functions)
+-- ════════════════════════════════════════
+
+Environment.enterHistoryMode = function()
+    Environment.isHistoryMode = true
+    Environment.bestLatencyBtn.Visible = false
+    Environment.historyBtn.Visible = false
+    Environment.backFromHistoryBtn.Visible = true
+    Environment.refreshHistoryBtn.Visible = true
+
+    local success, err = pcall(function()
+        Environment.updateServerList(Environment.historyServers)
+    end)
+
+    if not success then
+        warn("[SFD] UpdateServersList Error:", err)
+    end
 end
 
-local function exitHistoryMode()
-	isHistoryMode = false
-	bestLatencyBtn.Visible = true
-	historyBtn.Visible = true
-	backFromHistoryBtn.Visible = false
-	refreshHistoryBtn.Visible = false
-	updateServerList(allServers)
+Environment.exitHistoryMode = function()
+    Environment.isHistoryMode = false
+    Environment.bestLatencyBtn.Visible = true
+    Environment.historyBtn.Visible = true
+    Environment.backFromHistoryBtn.Visible = false
+    Environment.refreshHistoryBtn.Visible = false
+
+    local success, err = pcall(function()
+        Environment.updateServerList(Environment.allServers)
+    end)
+
+    if not success then
+        warn("[SFD] UpdateServersList Error:", err)
+    end
 end
 
-historyBtn.MouseButton1Click:Connect(function()
-	pcall(function() clickSoundHistory:Play() end)
-	enterHistoryMode()
+Environment.historyBtn.MouseButton1Click:Connect(function()
+    pcall(function()
+        Environment.clickSoundHistory:Play()
+    end)
+
+    Environment.enterHistoryMode()
 end)
 
-backFromHistoryBtn.MouseButton1Click:Connect(function()
-	pcall(function() clickSoundBack:Play() end)
-	exitHistoryMode()
+Environment.backFromHistoryBtn.MouseButton1Click:Connect(function()
+    pcall(function()
+        Environment.clickSoundBack:Play()
+    end)
+
+    Environment.exitHistoryMode()
 end)
 
-refreshHistoryBtn.MouseButton1Click:Connect(function()
-	pcall(function() clickSoundRefreshHist:Play() end)
-	updateServerList(historyServers)
-end)
+Environment.refreshHistoryBtn.MouseButton1Click:Connect(function()
+    pcall(function()
+        Environment.clickSoundRefreshHist:Play()
+    end)
 
+    local success, err = pcall(function()
+        Environment.updateServerList(Environment.historyServers)
+    end)
+
+    if not success then
+        warn("[SFD] UpdateServersList Error:", err)
+    end
+end)
 --------------------------------------------------------------------------------------------------------------------
 
 -- ════════════════════════════════════════
 --               (Scroll Frame)
 -- ════════════════════════════════════════
 
-local scrollFrame = Instance.new("ScrollingFrame", mainFrame)
-scrollFrame.Position = UDim2.new(0, 10, 0, 140)
-scrollFrame.Size = UDim2.new(1, -20, 1, -150)
-scrollFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
-scrollFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
-scrollFrame.ScrollBarThickness = 6
-scrollFrame.BackgroundTransparency = 1
-scrollFrame.ClipsDescendants = true
-scrollFrame.ZIndex = 11
+Environment.scrollFrame = Environment.InstanceNew("ScrollingFrame", Environment.mainFrame)
+Environment.scrollFrame.Position = UDim2.new(0, 10, 0, 140)
+Environment.scrollFrame.Size = UDim2.new(1, -20, 1, -150)
+Environment.scrollFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+Environment.scrollFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
+Environment.scrollFrame.ScrollBarThickness = 6
+Environment.scrollFrame.BackgroundTransparency = 1
+Environment.scrollFrame.ClipsDescendants = true
+Environment.scrollFrame.ZIndex = 11
 
-local layout = Instance.new("UIListLayout", scrollFrame)
-layout.SortOrder = Enum.SortOrder.LayoutOrder
-layout.Padding = UDim.new(0, 10)
-layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+Environment.layout = Environment.InstanceNew("UIListLayout", Environment.scrollFrame)
+Environment.layout.SortOrder = Enum.SortOrder.LayoutOrder
+Environment.layout.Padding = UDim.new(0, 10)
+Environment.layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
 
+Environment.isScrolling = false
 
-local isScrolling = false
-
-scrollFrame.InputBegan:Connect(function(input)
-	if input.UserInputType == Enum.UserInputType.MouseWheel or input.UserInputType == Enum.UserInputType.Touch then
-		isScrolling = true
-		mainFrame.Active = false
-	end
+Environment.scrollFrame.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseWheel or input.UserInputType == Enum.UserInputType.Touch then
+        Environment.isScrolling = true
+        Environment.mainFrame.Active = false
+    end
 end)
 
-scrollFrame.InputEnded:Connect(function(input)
-	if input.UserInputType == Enum.UserInputType.MouseWheel or input.UserInputType == Enum.UserInputType.Touch then
-		task.delay(0.1, function()
-			isScrolling = false
-			mainFrame.Active = true
-		end)
-	end
+Environment.scrollFrame.InputEnded:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseWheel or input.UserInputType == Enum.UserInputType.Touch then
+        task.delay(0.1, function()
+            Environment.isScrolling = false
+            Environment.mainFrame.Active = true
+        end)
+    end
 end)
 
-headerFrame.Visible = true
-if separator then separator.Visible = true end
+Environment.headerFrame.Visible = true
 
+if Environment.separator then
+    Environment.separator.Visible = true
+end
 
 --------------------------------------------------------------------------------------------------------------------
 
 -- ═══════════════════════════════════════════════
--- (Le code qui scann tout les servers publics)
+-- (Le code qui scann tous les servers publics)
 -- ═══════════════════════════════════════════════
 
 -- ═══════════════════════════════════════════════
 -- (Récupération des nombres de joueurs (API v1))
 -- ═══════════════════════════════════════════════
 
-local function GetTotalPlayers(placeId)
+Environment.GetTotalPlayers = function(placeId)
     local total = "N/A"
+
     xpcall(function()
-        
         local placeUrl = "https://apis.roblox.com/universes/v1/places/" .. tostring(placeId) .. "/universe"
-        local placeRes = game:GetService("HttpService"):JSONDecode(game:HttpGet(placeUrl))
+        local placeRes = Environment.Services.HttpService:JSONDecode(game:HttpGet(placeUrl))
         local universeId = placeRes and placeRes.universeId
 
         if universeId then
-            
             local universeUrl = "https://games.roblox.com/v1/games?universeIds=" .. tostring(universeId)
-            local universeRes = game:GetService("HttpService"):JSONDecode(game:HttpGet(universeUrl))
+            local universeRes = Environment.Services.HttpService:JSONDecode(game:HttpGet(universeUrl))
+
             if universeRes and universeRes.data and universeRes.data[1] then
                 total = tostring(universeRes.data[1].playing or "N/A")
             end
@@ -2051,60 +2109,65 @@ local function GetTotalPlayers(placeId)
     end, function(err)
         warn("Erreur GetTotalPlayers :", err)
     end)
+
     return total
 end
 
-print(GetTotalPlayers(game.PlaceId))
+print(Environment.GetTotalPlayers(game.PlaceId))
 
-
-local posChange = 8
-local serverFrames = {}
-local cachedTotalPlayers = "Loading..."
-
+Environment.posChange = 8
+Environment.serverFrames = {}
+Environment.cachedTotalPlayers = "Loading..."
 
 -- ════════════════════════════════════════════════════
---   (Récupération des Serveurs (API v1) / BestLacency)
+-- (Récupération des Serveurs (API v1) / BestLacency)
 -- ════════════════════════════════════════════════════
 
-local function GetAllServers(PlaceID, orderBy)
-    getgenv().NextServer = nil
-    getgenv().HasScannedAll = false
+Environment.GetAllServers = function(PlaceID, orderBy)
+    Environment.NextServer = nil
+    Environment.HasScannedAll = false
+
     local T = {}
 
     xpcall(function()
         if orderBy == "BestLatency" then
-            
+
             local baseUrl = 'https://games.roblox.com/v1/games/' .. PlaceID .. '/servers/Public?orderBy=BestLatency&limit=100'
-            local Site = HttpService:JSONDecode(game:HttpGet(baseUrl))
-            
+            local Site = Environment.Services.HttpService:JSONDecode(game:HttpGet(baseUrl))
+
             if Site.nextPageCursor and Site.nextPageCursor ~= "null" then
-                getgenv().NextServer = HttpService:JSONDecode(game:HttpGet(baseUrl .. '&cursor=' .. Site.nextPageCursor))
-                table.insert(T, (getgenv().NextServer).data)
-                while not getgenv().HasScannedAll do
+                Environment.NextServer = Environment.Services.HttpService:JSONDecode(game:HttpGet(baseUrl .. '&cursor=' .. Site.nextPageCursor))
+                table.insert(T, (Environment.NextServer).data)
+
+                while not Environment.HasScannedAll do
                     task.wait()
-                    if (getgenv().NextServer).nextPageCursor and (getgenv().NextServer).nextPageCursor ~= "null" then
-                        getgenv().NextServer = HttpService:JSONDecode(game:HttpGet(baseUrl .. '&cursor=' .. (getgenv().NextServer).nextPageCursor))
-                        table.insert(T, (getgenv().NextServer).data)
+
+                    if (Environment.NextServer).nextPageCursor and (Environment.NextServer).nextPageCursor ~= "null" then
+                        Environment.NextServer = Environment.Services.HttpService:JSONDecode(game:HttpGet(baseUrl .. '&cursor=' .. (Environment.NextServer).nextPageCursor))
+                        table.insert(T, (Environment.NextServer).data)
                     else
-                        getgenv().HasScannedAll = true
+                        Environment.HasScannedAll = true
                     end
                 end
             else
                 table.insert(T, Site.data)
             end
         else
-            
-            local Site = HttpService:JSONDecode(game:HttpGet('https://games.roblox.com/v1/games/' .. PlaceID .. '/servers/Public?sortOrder=Desc&limit=100'))
+
+            local Site = Environment.Services.HttpService:JSONDecode(game:HttpGet('https://games.roblox.com/v1/games/' .. PlaceID .. '/servers/Public?sortOrder=Desc&limit=100'))
+
             if Site.nextPageCursor and Site.nextPageCursor ~= "null" then
-                getgenv().NextServer = HttpService:JSONDecode(game:HttpGet('https://games.roblox.com/v1/games/' .. PlaceID .. '/servers/Public?sortOrder=Desc&limit=100&cursor=' .. Site.nextPageCursor))
-                table.insert(T, (getgenv().NextServer).data)
-                while not getgenv().HasScannedAll do
+                Environment.NextServer = Environment.Services.HttpService:JSONDecode(game:HttpGet('https://games.roblox.com/v1/games/' .. PlaceID .. '/servers/Public?sortOrder=Desc&limit=100&cursor=' .. Site.nextPageCursor))
+                table.insert(T, (Environment.NextServer).data)
+
+                while not Environment.HasScannedAll do
                     task.wait()
-                    if (getgenv().NextServer).nextPageCursor and (getgenv().NextServer).nextPageCursor ~= "null" then
-                        getgenv().NextServer = HttpService:JSONDecode(game:HttpGet('https://games.roblox.com/v1/games/' .. PlaceID .. '/servers/Public?sortOrder=Desc&limit=100&cursor=' .. (getgenv().NextServer).nextPageCursor))
-                        table.insert(T, (getgenv().NextServer).data)
+
+                    if (Environment.NextServer).nextPageCursor and (Environment.NextServer).nextPageCursor ~= "null" then
+                        Environment.NextServer = Environment.Services.HttpService:JSONDecode(game:HttpGet('https://games.roblox.com/v1/games/' .. PlaceID .. '/servers/Public?sortOrder=Desc&limit=100&cursor=' .. (Environment.NextServer).nextPageCursor))
+                        table.insert(T, (Environment.NextServer).data)
                     else
-                        getgenv().HasScannedAll = true
+                        Environment.HasScannedAll = true
                     end
                 end
             else
@@ -2117,94 +2180,91 @@ local function GetAllServers(PlaceID, orderBy)
 
     return T
 end
+
 --------------------------------------------------------------------------------------------------------------------
 
 -- ═════════════════════════════════════════════════════════════════
---   (Players/PING/FPS/ID/Server-Quality/Heure /Total Players)
+-- (Players/PING/FPS/ID/Server-Quality/Heure /Total Players)
 -- ═════════════════════════════════════════════════════════════════
 
- 
-local function formatTime()
-	local success, result = pcall(function()
-		local dt = DateTime.now():ToLocalTime()
-		local hour = dt.Hour
-		local ampm = "AM"
+Environment.formatTime = function()
+    local success, result = pcall(function()
+        local dt = DateTime.now():ToLocalTime()
+        local hour = dt.Hour
+        local ampm = "AM"
 
-		if hour >= 12 then
-			ampm = "PM"
-		end
+        if hour >= 12 then
+            ampm = "PM"
+        end
 
-		hour = hour % 12
-		if hour == 0 then
-			hour = 12
-		end
+        hour = hour % 12
 
-		return string.format("%02d:%02d %s", hour, dt.Minute, ampm)
-	end)
+        if hour == 0 then
+            hour = 12
+        end
 
-	if success then
-		return result
-	else
-		warn("formatTime failed: unable to get the local time.")
-		return "N/A"
-	end
+        return string.format("%02d:%02d %s", hour, dt.Minute, ampm)
+    end)
+
+    if success then
+        return result
+    else
+        warn("formatTime failed: unable to get the local time.")
+        return "N/A"
+    end
 end
 
+Environment.CreateServerFrame = function(server)
+    local serverFrame = Environment.InstanceNew("Frame", Environment.scrollFrame)
+    serverFrame.Size = UDim2.new(1, 0, 0, 120)
+    serverFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    serverFrame.BorderSizePixel = 0
+    serverFrame.ZIndex = 11
 
+    server.timeObtained = server.timeObtained or Environment.formatTime()
 
-local function CreateServerFrame(server)
-	local serverFrame = Instance.new("Frame", scrollFrame)
-	serverFrame.Size = UDim2.new(1, 0, 0, 120)
-	serverFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
-	serverFrame.BorderSizePixel = 0
-	serverFrame.ZIndex = 11
+    local infoLabel = Environment.InstanceNew("TextLabel", serverFrame)
+    infoLabel.Size = UDim2.new(0, 300, 0, 60)
+    infoLabel.Position = UDim2.new(0, 10, 0, 10)
+    infoLabel.BackgroundTransparency = 1
+    infoLabel.TextWrapped = true
+    infoLabel.TextXAlignment = Enum.TextXAlignment.Left
+    infoLabel.TextYAlignment = Enum.TextYAlignment.Top
+    infoLabel.Font = Enum.Font.Ubuntu
+    infoLabel.TextSize = 16
+    infoLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    infoLabel.ZIndex = 12
 
-	server.timeObtained = server.timeObtained or formatTime()
+    local ping = server.ping or 0
+    local players = server.playing or 0
+    local maxPlayers = server.maxPlayers or 0
+    local rawFps = tonumber(server.fps) or 0
+    local fps = string.format("%.1f", rawFps)
 
-	
-	local infoLabel = Instance.new("TextLabel", serverFrame)
-	infoLabel.Size = UDim2.new(0, 300, 0, 60)
-	infoLabel.Position = UDim2.new(0, 10, 0, 10)
-	infoLabel.BackgroundTransparency = 1
-	infoLabel.TextWrapped = true
-	infoLabel.TextXAlignment = Enum.TextXAlignment.Left
-	infoLabel.TextYAlignment = Enum.TextYAlignment.Top
-	infoLabel.Font = Enum.Font.Ubuntu
-	infoLabel.TextSize = 16
-	infoLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-	infoLabel.ZIndex = 12
-	
-	local ping = server.ping or 0
-	local players = server.playing or 0
-	local maxPlayers = server.maxPlayers or 0
-	local rawFps = tonumber(server.fps) or 0
-    local fps = string.format("%.1f", rawFps)  
+    local quality, qualityColor
 
-	
-	local quality, qualityColor
-	pcall(function()
-		quality = "Good"
-		qualityColor = Color3.fromRGB(0, 255, 0)
+    pcall(function()
+        quality = "Good"
+        qualityColor = Color3.fromRGB(0, 255, 0)
 
-		if ping > 250 or players >= maxPlayers then
-			quality = "Bad"
-			qualityColor = Color3.fromRGB(255, 60, 60)
-		elseif ping > 150 then
-			quality = "Medium"
-			qualityColor = Color3.fromRGB(255, 170, 0)
-		end
-	end)
+        if ping > 250 or players >= maxPlayers then
+            quality = "Bad"
+            qualityColor = Color3.fromRGB(255, 60, 60)
+        elseif ping > 150 then
+            quality = "Medium"
+            qualityColor = Color3.fromRGB(255, 170, 0)
+        end
+    end)
 
+    infoLabel.Text =
+        "Ping : " .. (ping > 0 and ping or "N/A") ..
+        "\nFPS : " .. fps ..
+        "\nPlayers : " .. players .. "/" .. maxPlayers ..
+        "\nServer Quality : " .. quality
 
-	infoLabel.Text =
-		"Ping : " .. (ping > 0 and ping or "N/A") ..
-		"\nFPS : " .. fps ..
-		"\nPlayers : " .. players .. "/" .. maxPlayers ..
-		"\nServer Quality : " .. quality
+    infoLabel.TextColor3 = qualityColor
 
-	infoLabel.TextColor3 = qualityColor
-
-	local totalPlayersLabel = Instance.new("TextLabel", serverFrame)
+    local totalPlayersLabel = Environment.InstanceNew("TextLabel", serverFrame)
     totalPlayersLabel.Size = UDim2.new(0, 300, 0, 20)
     totalPlayersLabel.Position = UDim2.new(0, 10, 0, 58)
     totalPlayersLabel.BackgroundTransparency = 1
@@ -2213,75 +2273,77 @@ local function CreateServerFrame(server)
     totalPlayersLabel.Font = Enum.Font.Ubuntu
     totalPlayersLabel.TextSize = 14
     totalPlayersLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
-    totalPlayersLabel.Text = "Total Servers Players : " .. tostring(cachedTotalPlayers)
+    totalPlayersLabel.Text = "Total Servers Players : " .. tostring(Environment.cachedTotalPlayers)
     totalPlayersLabel.ZIndex = 12
 
-	
-	local placeIdLabel = Instance.new("TextLabel", serverFrame)
-	placeIdLabel.Size = UDim2.new(0, 300, 0, 20)
-	placeIdLabel.Position = UDim2.new(0, 10, 0, 76)
-	placeIdLabel.BackgroundTransparency = 1
-	placeIdLabel.TextWrapped = true
-	placeIdLabel.TextXAlignment = Enum.TextXAlignment.Left
-	placeIdLabel.TextYAlignment = Enum.TextYAlignment.Top
-	placeIdLabel.Font = Enum.Font.Ubuntu
-	placeIdLabel.TextSize = 14
-	placeIdLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
-	placeIdLabel.Text = "Game ID : " .. tostring(game.PlaceId)
-	placeIdLabel.ZIndex = 12
+    local placeIdLabel = Environment.InstanceNew("TextLabel", serverFrame)
+    placeIdLabel.Size = UDim2.new(0, 300, 0, 20)
+    placeIdLabel.Position = UDim2.new(0, 10, 0, 76)
+    placeIdLabel.BackgroundTransparency = 1
+    placeIdLabel.TextWrapped = true
+    placeIdLabel.TextXAlignment = Enum.TextXAlignment.Left
+    placeIdLabel.TextYAlignment = Enum.TextYAlignment.Top
+    placeIdLabel.Font = Enum.Font.Ubuntu
+    placeIdLabel.TextSize = 14
+    placeIdLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+    placeIdLabel.Text = "Game ID : " .. tostring(game.PlaceId)
+    placeIdLabel.ZIndex = 12
 
-	
-	local idLabel = Instance.new("TextLabel", serverFrame)
-	idLabel.Size = UDim2.new(0, 300, 0, 20)
-	idLabel.Position = UDim2.new(0, 10, 0, 94)
-	idLabel.BackgroundTransparency = 1
-	idLabel.TextWrapped = true
-	idLabel.TextXAlignment = Enum.TextXAlignment.Left
-	idLabel.TextYAlignment = Enum.TextYAlignment.Top
-	idLabel.Font = Enum.Font.Ubuntu
-	idLabel.TextSize = 14
-	idLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
-	idLabel.Text = "ID : " .. server.id
-	idLabel.ZIndex = 12
+    local idLabel = Environment.InstanceNew("TextLabel", serverFrame)
+    idLabel.Size = UDim2.new(0, 300, 0, 20)
+    idLabel.Position = UDim2.new(0, 10, 0, 94)
+    idLabel.BackgroundTransparency = 1
+    idLabel.TextWrapped = true
+    idLabel.TextXAlignment = Enum.TextXAlignment.Left
+    idLabel.TextYAlignment = Enum.TextYAlignment.Top
+    idLabel.Font = Enum.Font.Ubuntu
+    idLabel.TextSize = 14
+    idLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+    idLabel.Text = "ID : " .. server.id
+    idLabel.ZIndex = 12
 
-	
-	local joinButton = Instance.new("TextButton", serverFrame)
-	joinButton.Size = UDim2.new(0, 100, 0, 40)
-	joinButton.Position = UDim2.new(1, -110, 0.5, -20)
-	joinButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
-	joinButton.Text = "Join"
-	joinButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-	joinButton.Font = Enum.Font.Ubuntu
-	joinButton.TextSize = 18
-	joinButton.ZIndex = 12
+    local joinButton = Environment.InstanceNew("TextButton", serverFrame)
+    joinButton.Size = UDim2.new(0, 100, 0, 40)
+    joinButton.Position = UDim2.new(1, -110, 0.5, -20)
+    joinButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    joinButton.Text = "Join"
+    joinButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    joinButton.Font = Enum.Font.Ubuntu
+    joinButton.TextSize = 18
+    joinButton.ZIndex = 12
 
-	local clickSound = Instance.new("Sound", joinButton)
-	clickSound.SoundId = "rbxassetid://9120093264"
-	clickSound.Volume = 1
-	clickSound.PlayOnRemove = false
+    local clickSound = Environment.InstanceNew("Sound", joinButton)
+    clickSound.SoundId = "rbxassetid://9120093264"
+    clickSound.Volume = 1
+    clickSound.PlayOnRemove = false
 
-	joinButton.MouseButton1Click:Connect(function()
-		local soundOk, soundErr = pcall(function()
-			clickSound:Play()
-		end)
-		if not soundOk then
-			warn("Failed to play click sound Join:", soundErr)
-		end
+    joinButton.MouseButton1Click:Connect(function()
+        local soundOk, soundErr = pcall(function()
+            clickSound:Play()
+        end)
 
-		local ok, err = pcall(function()
-			TeleportService:TeleportToPlaceInstance(game.PlaceId, server.id, LocalPlayer)
-		end)
-		if not ok then
-			warn("An error occurred on the join button. Please try again.", err)
-		end
-	end)
+        if not soundOk then
+            warn("Failed to play click sound Join:", soundErr)
+        end
 
-       server.timeObtained = server.timeObtained or formatTime()
-    
-        
-    local timeLabel = Instance.new("TextLabel", serverFrame)
+        local ok, err = pcall(function()
+            Environment.Services.TeleportService:TeleportToPlaceInstance(
+                game.PlaceId,
+                server.id,
+                Environment.Services.Players.LocalPlayer
+            )
+        end)
+
+        if not ok then
+            warn("An error occurred on the join button. Please try again.", err)
+        end
+    end)
+
+    server.timeObtained = server.timeObtained or Environment.formatTime()
+
+    local timeLabel = Environment.InstanceNew("TextLabel", serverFrame)
     timeLabel.Size = UDim2.new(0, 100, 0, 20)
-    timeLabel.Position = UDim2.new(1, -110, 0.5, -50) 
+    timeLabel.Position = UDim2.new(1, -110, 0.5, -50)
     timeLabel.BackgroundTransparency = 1
     timeLabel.TextXAlignment = Enum.TextXAlignment.Center
     timeLabel.Font = Enum.Font.Ubuntu
@@ -2290,42 +2352,42 @@ local function CreateServerFrame(server)
     timeLabel.ZIndex = 12
     timeLabel.Text = server.timeObtained
 
-        
-	local copyJoinButton = Instance.new("TextButton", serverFrame)
-	copyJoinButton.Size = UDim2.new(0, 100, 0, 30)
-	copyJoinButton.Position = UDim2.new(1, -110, 0.5, 25)
-	copyJoinButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
-	copyJoinButton.Text = "Copy Join"
-	copyJoinButton.TextColor3 = Color3.fromRGB(255, 255, 255)
-	copyJoinButton.Font = Enum.Font.Ubuntu
-	copyJoinButton.TextSize = 16
-	copyJoinButton.ZIndex = 12
+    local copyJoinButton = Environment.InstanceNew("TextButton", serverFrame)
+    copyJoinButton.Size = UDim2.new(0, 100, 0, 30)
+    copyJoinButton.Position = UDim2.new(1, -110, 0.5, 25)
+    copyJoinButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+    copyJoinButton.Text = "Copy Join"
+    copyJoinButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    copyJoinButton.Font = Enum.Font.Ubuntu
+    copyJoinButton.TextSize = 16
+    copyJoinButton.ZIndex = 12
 
-	local clickSoundCopy = Instance.new("Sound", copyJoinButton)
-	clickSoundCopy.SoundId = "rbxassetid://9120093264"
-	clickSoundCopy.Volume = 1
-	clickSoundCopy.PlayOnRemove = false
+    local clickSoundCopy = Environment.InstanceNew("Sound", copyJoinButton)
+    clickSoundCopy.SoundId = "rbxassetid://9120093264"
+    clickSoundCopy.Volume = 1
+    clickSoundCopy.PlayOnRemove = false
 
-	copyJoinButton.MouseButton1Click:Connect(function()
-		local soundOk, soundErr = pcall(function()
-			clickSoundCopy:Play()
-		end)
-		if not soundOk then
-			warn("Failed to play click sound CopyJoin:", soundErr)
-		end
+    copyJoinButton.MouseButton1Click:Connect(function()
+        local soundOk, soundErr = pcall(function()
+            clickSoundCopy:Play()
+        end)
 
-		local ok, err = pcall(function()
-			local joinCommand = 'Roblox.GameLauncher.joinGameInstance(' .. game.PlaceId .. ', "' .. server.id .. '")'
-			setclipboard(joinCommand)
-		end)
-		if not ok then
-			warn("An error occurred on the copy join button. Please try again.", err)
-		end
-	end)
+        if not soundOk then
+            warn("Failed to play click sound CopyJoin:", soundErr)
+        end
 
-	table.insert(serverFrames, serverFrame)
+        local ok, err = pcall(function()
+            local joinCommand = 'Roblox.GameLauncher.joinGameInstance(' .. game.PlaceId .. ', "' .. server.id .. '")'
+            setclipboard(joinCommand)
+        end)
+
+        if not ok then
+            warn("An error occurred on the copy join button. Please try again.", err)
+        end
+    end)
+
+    table.insert(Environment.serverFrames, serverFrame)
 end
-
 
 --------------------------------------------------------------------------------------------------------------------
 
@@ -2333,151 +2395,147 @@ end
 --     (Global/Servers/FPS/PING)
 -- ════════════════════════════════════════
 
-local fpsCheckInterval = 1
-local minFPS = 21
-local maxPing = 350 
-local smoothMode = false
+Environment.fpsCheckInterval = 1
+Environment.minFPS = 21
+Environment.maxPing = 350
+Environment.smoothMode = false
 
--- FPS Calculateurs
-local RunService = game:GetService("RunService")
-local lastTime = tick()
-local frames = 0
 
-RunService.RenderStepped:Connect(function()
-	frames += 1
-	if tick() - lastTime >= fpsCheckInterval then
-		local fps = frames / (tick() - lastTime)
-		smoothMode = fps < minFPS 
-		frames = 0
-		lastTime = tick()
-	end
+Environment.RunService = Environment.Services.RunService
+Environment.lastTime = tick()
+Environment.frames = 0
+
+Environment.RunService.RenderStepped:Connect(function()
+    Environment.frames += 1
+    if tick() - Environment.lastTime >= Environment.fpsCheckInterval then
+        local fps = Environment.frames / (tick() - Environment.lastTime)
+        Environment.smoothMode = fps < Environment.minFPS
+        Environment.frames = 0
+        Environment.lastTime = tick()
+    end
 end)
 
-
-local function hasHighPing(servers)
-	if typeof(servers) ~= "table" then return false end
-	for _, server in ipairs(servers) do
-		if (server.ping or 0) > maxPing then
-			return true
-		end
-	end
-	return false
+Environment.hasHighPing = function(servers)
+    if typeof(servers) ~= "table" then return false end
+    for _, server in ipairs(servers) do
+        if (server.ping or 0) > Environment.maxPing then
+            return true
+        end
+    end
+    return false
 end
 
-function updateServerList(servers)
-	local ok, err = pcall(function()
-		-- sécurité
-		if typeof(servers) ~= "table" then return end
+Environment.updateServerList = function(servers)
+    local ok, err = pcall(function()
+        
+        if typeof(servers) ~= "table" then return end
 
-		for _, v in pairs(serverFrames) do
-			v:Destroy()
-		end
-		posChange = 8
-		table.clear(serverFrames)
+        for _, v in pairs(Environment.serverFrames) do
+            v:Destroy()
+        end
+        Environment.posChange = 8
+        table.clear(Environment.serverFrames)
 
-		
-		if smoothMode or hasHighPing(servers) then
-			task.spawn(function()
-				for _, server in ipairs(servers) do
-					CreateServerFrame(server)
-					posChange += 154
-					task.wait(0.05)
-				end
-			end)
-		else
-			for _, server in ipairs(servers) do
-				CreateServerFrame(server)
-				posChange += 154
-			end
-		end
-	end)
+        if Environment.smoothMode or Environment.hasHighPing(servers) then
+            task.spawn(function()
+                for _, server in ipairs(servers) do
+                    Environment.CreateServerFrame(server)
+                    Environment.posChange += 154
+                    task.wait(0.05)
+                end
+            end)
+        else
+            for _, server in ipairs(servers) do
+                Environment.CreateServerFrame(server)
+                Environment.posChange += 154
+            end
+        end
+    end)
 
-	if not ok then
-		warn("Error in updateServerList.", err)
-	end
+    if not ok then
+        warn("Error in updateServerList.", err)
+    end
 end
 
+Environment.refreshServers = function(orderBy)
+    task.spawn(function()
+        Environment.success, Environment.result = pcall(function()
+            return Environment.GetTotalPlayers(game.PlaceId)
+        end)
 
-function refreshServers(orderBy)
-	task.spawn(function()
-		success, result = pcall(function()
-			return GetTotalPlayers(game.PlaceId)
-		end)
+        if Environment.success and Environment.result then
+            Environment.cachedTotalPlayers = Environment.result
+        else
+            Environment.cachedTotalPlayers = "N/A"
+            warn("Unable to retrieve the total number of players :", Environment.result)
+        end
+    end)
 
-		if success and result then
-			cachedTotalPlayers = result
-		else
-			cachedTotalPlayers = "N/A"
-			warn("Unable to retrieve the total number of players :", result)
-		end
-	end)
+    Environment.ok, Environment.servers = pcall(Environment.GetAllServers, game.PlaceId, orderBy)
 
-	ok, servers = pcall(GetAllServers, game.PlaceId, orderBy)
+    if typeof(Environment.servers) == "table" and #Environment.servers > 0 then
+        Environment.allServersFlat = {}
 
-	if typeof(servers) == "table" and #servers > 0 then
-		allServersFlat = {}
+        Environment.success, Environment.err = pcall(function()
+            for _, batch in ipairs(Environment.servers) do
+                for _, s in ipairs(batch) do
+                    table.insert(Environment.allServersFlat, {
+                        id = s.id,
+                        playing = s.playing,
+                        maxPlayers = s.maxPlayers,
+                        ping = s.ping,
+                        fps = s.fps,
+                        timeObtained = Environment.formatTime()
+                    })
+                end
+            end
+        end)
 
-		success, err = pcall(function()
-			for _, batch in ipairs(servers) do
-				for _, s in ipairs(batch) do
-					table.insert(allServersFlat, {
-						id = s.id,
-						playing = s.playing,
-						maxPlayers = s.maxPlayers,
-						ping = s.ping,
-						fps = s.fps,
-						timeObtained = formatTime()
-					})
-				end
-			end
-		end)
+        if not Environment.success then
+            warn("Flatten error:", Environment.err)
+            return
+        end
 
-		if not success then
-			warn("Flatten error:", err)
-			return
-		end
+        Environment.allServers = Environment.allServersFlat
 
-		allServers = allServersFlat
+        Environment.successHist, Environment.errHist = pcall(function()
+            for _, s in ipairs(Environment.allServersFlat) do
+                if s.id and not Environment.historyById[s.id] then
+                    Environment.historyById[s.id] = true
+                    table.insert(Environment.historyServers, {
+                        id = s.id,
+                        playing = s.playing,
+                        maxPlayers = s.maxPlayers,
+                        ping = s.ping,
+                        fps = s.fps,
+                        timeObtained = s.timeObtained or Environment.formatTime()
+                    })
+                end
+            end
+        end)
 
-		successHist, errHist = pcall(function()
-			for _, s in ipairs(allServersFlat) do
-				if s.id and not historyById[s.id] then
-					historyById[s.id] = true
-					table.insert(historyServers, {
-						id = s.id,
-						playing = s.playing,
-						maxPlayers = s.maxPlayers,
-						ping = s.ping,
-						fps = s.fps,
-						timeObtained = s.timeObtained or formatTime()
-					})
-				end
-			end
-		end)
+        if not Environment.successHist then
+            warn("History insert error:", Environment.errHist)
+        end
 
-		if not successHist then
-			warn("History insert error:", errHist)
-		end
-
-		if isHistoryMode then
-			updateServerList(historyServers)
-		else
-			updateServerList(allServers)
-		end
-	else
-		warn("No server found or API error.")
-		showErrorTween()
-	end
+        if Environment.isHistoryMode then
+            Environment.updateServerList(Environment.historyServers)
+        else
+            Environment.updateServerList(Environment.allServers)
+        end
+    else
+        warn("No server found or API error.")
+        Environment.showErrorTween()
+    end
 end
 
+Environment.refreshServers()
 
-refreshServers()
-
-UserInputService.InputBegan:Connect(function(input, gameProcessed)
-	if gameProcessed then return end
-	if input.KeyCode == Enum.KeyCode.RightControl then
-		screenGui:Destroy()
-	end
+Environment.UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    if input.KeyCode == Enum.KeyCode.RightControl then
+        Environment.screenGui:Destroy()
+    end
 end)
 
 --------------------------------------------------------------------------------------------------------------------
@@ -2486,166 +2544,162 @@ end)
 --           (Button/Refresh)
 -- ════════════════════════════════════════
 
-local langText = {
-	["fr"] = "Erreur de chargement. Réessaie.",
-	["en"] = "Error loading. Please try again.",
-	["es"] = "Error al cargar. Inténtalo de nuevo.",
-	["pt"] = "Erro ao carregar. Por favor, tente novamente.",
-	["tr"] = "Yükleme hatası. Lütfen tekrar deneyin.",
-	["it"] = "Errore nel caricamento. Riprova.",
-	["de"] = "Fehler beim Laden. Bitte versuche es erneut.",
-	["ar"] = "حدث خطأ أثناء التحميل. الرجاء المحاولة مرة أخرى.",
-	["ja"] = "読み込みエラーが発生しました。もう一度お試しください。",
-	["ru"] = "Ошибка загрузки. Пожалуйста, попробуйте еще раз.",
-	["zh"] = "加载错误。请重试。"
+Environment.langText = {
+    ["fr"] = "Erreur de chargement. Réessaie.",
+    ["en"] = "Error loading. Please try again.",
+    ["es"] = "Error al cargar. Inténtalo de nuevo.",
+    ["pt"] = "Erro ao carregar. Por favor, tente novamente.",
+    ["tr"] = "Yükleme hatası. Lütfen tekrar deneyin.",
+    ["it"] = "Errore nel caricamento. Riprova.",
+    ["de"] = "Fehler beim Laden. Bitte versuche es erneut.",
+    ["ar"] = "حدث خطأ أثناء التحميل. الرجاء المحاولة مرة أخرى.",
+    ["ja"] = "読み込みエラーが発生しました。もう一度お試しください。",
+    ["ru"] = "Ошибка загрузки. Пожалуйста, попробуйте еще раз.",
+    ["zh"] = "加载错误。请重试。"
 }
 
-local function getTranslatedMessage()
-	local langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1,2)
-	return langText[langCode] or langText["en"]
+Environment.getTranslatedMessage = function()
+    local langCode = (Environment.LocalizationService.RobloxLocaleId or "en"):sub(1,2)
+    return Environment.langText[langCode] or Environment.langText["en"]
 end
 
-
-local NotificationLib = {
-	_notifications = {},
-	_theme = {
-		primaryColor = Color3.fromRGB(30, 30, 30),
-		textColor = Color3.fromRGB(255, 255, 255),
-		font = Enum.Font.GothamSemibold,
-		cornerRadius = UDim.new(0, 8)
-	},
-	_settings = {
-		duration = 4,
-		spacing = 12,
-		fadeTime = 0.28,
-		slideDistance = 18
-	},
-	_icons = { info = "rbxassetid://9405926389" }
+Environment.NotificationLib = {
+    _notifications = {},
+    _theme = {
+        primaryColor = Color3.fromRGB(30, 30, 30),
+        textColor = Color3.fromRGB(255, 255, 255),
+        font = Enum.Font.GothamSemibold,
+        cornerRadius = UDim.new(0, 8)
+    },
+    _settings = {
+        duration = 4,
+        spacing = 12,
+        fadeTime = 0.28,
+        slideDistance = 18
+    },
+    _icons = { info = "rbxassetid://9405926389" }
 }
 
-function NotificationLib:_init()
-	if not self._container then
-		self._container = Instance.new("ScreenGui")
-		self._container.Name = "NotificationLibrary"
-		self._container.ResetOnSpawn = false
-		self._container.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-		self._container.Parent = game:GetService("CoreGui")
-	end
+function Environment.NotificationLib:_init()
+    if not self._container then
+        self._container = Environment.InstanceNew("ScreenGui")
+        self._container.Name = "NotificationLibrary"
+        self._container.ResetOnSpawn = false
+        self._container.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+        self._container.Parent = Environment.Services.CoreGui
+    end
 end
 
-function NotificationLib:_calculatePosition(index)
-	local spacing = self._settings.spacing
-	local height = 90
-	return UDim2.new(1, -24, 1, -24 - (index-1)*(height+spacing))
+function Environment.NotificationLib:_calculatePosition(index)
+    local spacing = self._settings.spacing
+    local height = 90
+    return UDim2.new(1, -24, 1, -24 - (index-1)*(height+spacing))
 end
 
-function NotificationLib:_animateOut(frame, callback)
-	local tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
-		Position = frame.Position + UDim2.new(0,0,0,self._settings.slideDistance),
-		BackgroundTransparency = 1
-	})
-	tween:Play()
-	tween.Completed:Connect(function()
-		if frame and frame.Parent then frame:Destroy() end
-		if callback then callback() end
-	end)
+function Environment.NotificationLib:_animateOut(frame, callback)
+    local tween = Environment.TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
+        Position = frame.Position + UDim2.new(0,0,0,self._settings.slideDistance),
+        BackgroundTransparency = 1
+    })
+    tween:Play()
+    tween.Completed:Connect(function()
+        if frame and frame.Parent then frame:Destroy() end
+        if callback then callback() end
+    end)
 end
 
-function NotificationLib:Notify(opt)
-	self:_init()
-	opt = opt or {}
-	local title = opt.Title or "Notification"
-	local message = opt.Message or ""
-	local duration = opt.Duration or self._settings.duration
+function Environment.NotificationLib:Notify(opt)
+    self:_init()
+    opt = opt or {}
+    local title = opt.Title or "Notification"
+    local message = opt.Message or ""
+    local duration = opt.Duration or self._settings.duration
 
-	local frame = Instance.new("Frame")
-	frame.BackgroundColor3 = self._theme.primaryColor
-	frame.Size = UDim2.new(0, 340, 0, 90)
-	frame.AnchorPoint = Vector2.new(1,1)
-	frame.Position = self:_calculatePosition(#self._notifications + 1)
-	frame.Parent = self._container
-	Instance.new("UICorner", frame).CornerRadius = self._theme.cornerRadius
+    local frame = Environment.InstanceNew("Frame")
+    frame.BackgroundColor3 = self._theme.primaryColor
+    frame.Size = UDim2.new(0, 340, 0, 90)
+    frame.AnchorPoint = Vector2.new(1,1)
+    frame.Position = self:_calculatePosition(#self._notifications + 1)
+    frame.Parent = self._container
+    Environment.InstanceNew("UICorner", frame).CornerRadius = self._theme.cornerRadius
 
-	local icon = Instance.new("ImageLabel", frame)
-	icon.Image = self._icons.info
-	icon.Size = UDim2.new(0,28,0,28)
-	icon.Position = UDim2.new(0,12,0,12)
-	icon.BackgroundTransparency = 1
+    local icon = Environment.InstanceNew("ImageLabel", frame)
+    icon.Image = self._icons.info
+    icon.Size = UDim2.new(0,28,0,28)
+    icon.Position = UDim2.new(0,12,0,12)
+    icon.BackgroundTransparency = 1
 
-	local titleLabel = Instance.new("TextLabel", frame)
-	titleLabel.Font = self._theme.font
-	titleLabel.TextColor3 = self._theme.textColor
-	titleLabel.TextSize = 16
-	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
-	titleLabel.Text = title
-	titleLabel.BackgroundTransparency = 1
-	titleLabel.Size = UDim2.new(1,-60,0,22)
-	titleLabel.Position = UDim2.new(0,48,0,10)
+    local titleLabel = Environment.InstanceNew("TextLabel", frame)
+    titleLabel.Font = self._theme.font
+    titleLabel.TextColor3 = self._theme.textColor
+    titleLabel.TextSize = 16
+    titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    titleLabel.Text = title
+    titleLabel.BackgroundTransparency = 1
+    titleLabel.Size = UDim2.new(1,-60,0,22)
+    titleLabel.Position = UDim2.new(0,48,0,10)
 
-	local msgLabel = Instance.new("TextLabel", frame)
-	msgLabel.Font = Enum.Font.Gotham
-	msgLabel.TextColor3 = self._theme.textColor
-	msgLabel.TextSize = 14
-	msgLabel.TextWrapped = true
-	msgLabel.TextXAlignment = Enum.TextXAlignment.Left
-	msgLabel.Text = message
-	msgLabel.BackgroundTransparency = 1
-	msgLabel.Size = UDim2.new(1,-60,0,48)
-	msgLabel.Position = UDim2.new(0,48,0,30)
+    local msgLabel = Environment.InstanceNew("TextLabel", frame)
+    msgLabel.Font = Enum.Font.Gotham
+    msgLabel.TextColor3 = self._theme.textColor
+    msgLabel.TextSize = 14
+    msgLabel.TextWrapped = true
+    msgLabel.TextXAlignment = Enum.TextXAlignment.Left
+    msgLabel.Text = message
+    msgLabel.BackgroundTransparency = 1
+    msgLabel.Size = UDim2.new(1,-60,0,48)
+    msgLabel.Position = UDim2.new(0,48,0,30)
 
-	table.insert(self._notifications, frame)
+    table.insert(self._notifications, frame)
 
-	task.delay(duration, function()
-		if frame and frame.Parent then
-			self:_animateOut(frame, function()
-				for i,v in ipairs(self._notifications) do
-					if v == frame then table.remove(self._notifications,i); break end
-				end
-			end)
-		end
-	end)
+    task.delay(duration, function()
+        if frame and frame.Parent then
+            self:_animateOut(frame, function()
+                for i,v in ipairs(self._notifications) do
+                    if v == frame then table.remove(self._notifications,i); break end
+                end
+            end)
+        end
+    end)
 end
-
 
 local function CreateRefreshButton(mainFrame)
-	local refreshBtn = Instance.new("ImageButton")
-	refreshBtn.Parent = mainFrame
-	refreshBtn.AnchorPoint = Vector2.new(0.5,0.5)
-	refreshBtn.Size = UDim2.new(0,47,0,47)
-	refreshBtn.Position = UDim2.new(0.5,250,0.5,-220)
-	refreshBtn.Image = "http://www.roblox.com/asset/?id=126446661859683"
-	refreshBtn.BackgroundTransparency = 1
-	refreshBtn.ZIndex = 7
+    local refreshBtn = Environment.InstanceNew("ImageButton")
+    refreshBtn.Parent = mainFrame
+    refreshBtn.AnchorPoint = Vector2.new(0.5,0.5)
+    refreshBtn.Size = UDim2.new(0,47,0,47)
+    refreshBtn.Position = UDim2.new(0.5,250,0.5,-220)
+    refreshBtn.Image = "http://www.roblox.com/asset/?id=126446661859683"
+    refreshBtn.BackgroundTransparency = 1
+    refreshBtn.ZIndex = 7
 
-	local clickSound = Instance.new("Sound", refreshBtn)
-	clickSound.SoundId = "rbxassetid://9120093264"
-	clickSound.Volume = 1
-	clickSound.PlayOnRemove = false
+    local clickSound = Environment.InstanceNew("Sound", refreshBtn)
+    clickSound.SoundId = "rbxassetid://9120093264"
+    clickSound.Volume = 1
+    clickSound.PlayOnRemove = false
 
-	refreshBtn.MouseButton1Click:Connect(function()
+    refreshBtn.MouseButton1Click:Connect(function()
+        local soundOk, soundErr = pcall(function()
+            clickSound:Play()
+        end)
+        if not soundOk then
+            warn("Failed to play click sound refresh:", soundErr)
+        end
 
-		local soundOk, soundErr = pcall(function()
-			clickSound:Play()
-		end)
-		if not soundOk then
-			warn("Failed to play click sound refresh:", soundErr)
-		end
+        local success, err = pcall(Environment.refreshServers)
+        if not success then
+            Environment.NotificationLib:Notify({
+                Title = "Error",
+                Message = Environment.getTranslatedMessage(),
+                Duration = 4
+            })
+        end
+    end)
 
-		local success, err = pcall(refreshServers)
-		if not success then
-			NotificationLib:Notify({
-				Title = "Error",
-				Message = getTranslatedMessage(),
-				Duration = 4
-			})
-		end
-	end)
-
-	return refreshBtn
+    return refreshBtn
 end
 
-
-local refreshBtn = CreateRefreshButton(mainFrame)
+Environment.refreshBtn = CreateRefreshButton(Environment.mainFrame)
 
 --------------------------------------------------------------------------------------------------------------------
 
@@ -2653,113 +2707,112 @@ local refreshBtn = CreateRefreshButton(mainFrame)
 --     (Button/LowPlayers/MaxPlayers)
 -- ════════════════════════════════════════
 
-local function sortServers(servers, currentSort)
-	if typeof(servers) ~= "table" then return {} end
+Environment.sortServers = function(servers, currentSort)
+    if typeof(servers) ~= "table" then return {} end
 
-	if currentSort == "lowPlayers" then
-		table.sort(servers, function(a, b)
-			return (a.playing or 0) < (b.playing or 0)
-		end)
-	elseif currentSort == "maxPlayers" then
-		table.sort(servers, function(a, b)
-			return (a.playing or 0) > (b.playing or 0)
-		end)
-	elseif currentSort == "fastest" then
-		table.sort(servers, function(a, b)
-			return (a.ping or 9999) < (b.ping or 9999)
-		end)
-	elseif currentSort == "slowest" then
-		table.sort(servers, function(a, b)
-			return (a.ping or 0) > (b.ping or 0)
-		end)
-	end
+    if currentSort == "lowPlayers" then
+        table.sort(servers, function(a, b)
+            return (a.playing or 0) < (b.playing or 0)
+        end)
+    elseif currentSort == "maxPlayers" then
+        table.sort(servers, function(a, b)
+            return (a.playing or 0) > (b.playing or 0)
+        end)
+    elseif currentSort == "fastest" then
+        table.sort(servers, function(a, b)
+            return (a.ping or 9999) < (b.ping or 9999)
+        end)
+    elseif currentSort == "slowest" then
+        table.sort(servers, function(a, b)
+            return (a.ping or 0) > (b.ping or 0)
+        end)
+    end
 
-	return servers
+    return servers
 end
 
-lowPlayersBtn = Instance.new("TextButton")
-lowPlayersBtn.Parent = mainFrame
-lowPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-lowPlayersBtn.Size = UDim2.new(0, 65, 0, 30)
-lowPlayersBtn.Position = UDim2.new(0.5, -165, 0.5, -224)
-lowPlayersBtn.Text = "Ping ↓"
-lowPlayersBtn.Font = Enum.Font.GothamBold
-lowPlayersBtn.TextSize = 14
-lowPlayersBtn.TextColor3 = Color3.fromRGB(255,255,255)
-lowPlayersBtn.BackgroundColor3 = Color3.fromRGB(45,45,45)
-lowPlayersBtn.BorderSizePixel = 1
-lowPlayersBtn.BorderColor3 = Color3.fromRGB(0,0,0)
-lowPlayersBtn.ZIndex = 12
+Environment.lowPlayersBtn = Environment.InstanceNew("TextButton")
+Environment.lowPlayersBtn.Parent = Environment.mainFrame
+Environment.lowPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+Environment.lowPlayersBtn.Size = UDim2.new(0, 65, 0, 30)
+Environment.lowPlayersBtn.Position = UDim2.new(0.5, -165, 0.5, -224)
+Environment.lowPlayersBtn.Text = "Ping ↓"
+Environment.lowPlayersBtn.Font = Enum.Font.GothamBold
+Environment.lowPlayersBtn.TextSize = 14
+Environment.lowPlayersBtn.TextColor3 = Color3.fromRGB(255,255,255)
+Environment.lowPlayersBtn.BackgroundColor3 = Color3.fromRGB(45,45,45)
+Environment.lowPlayersBtn.BorderSizePixel = 1
+Environment.lowPlayersBtn.BorderColor3 = Color3.fromRGB(0,0,0)
+Environment.lowPlayersBtn.ZIndex = 12
 
-lowCorner = Instance.new("UICorner")
-lowCorner.Parent = lowPlayersBtn
-lowCorner.CornerRadius = UDim.new(0,8)
+Environment.lowCorner = Environment.InstanceNew("UICorner")
+Environment.lowCorner.Parent = Environment.lowPlayersBtn
+Environment.lowCorner.CornerRadius = UDim.new(0,8)
 
+Environment.maxPlayersBtn = Environment.InstanceNew("TextButton")
+Environment.maxPlayersBtn.Parent = Environment.mainFrame
+Environment.maxPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+Environment.maxPlayersBtn.Size = UDim2.new(0, 65, 0, 30)
+Environment.maxPlayersBtn.Position = UDim2.new(0.5, -235, 0.5, -224)
+Environment.maxPlayersBtn.Text = "Ping ↑"
+Environment.maxPlayersBtn.Font = Enum.Font.GothamBold
+Environment.maxPlayersBtn.TextSize = 14
+Environment.maxPlayersBtn.TextColor3 = Color3.fromRGB(255,255,255)
+Environment.maxPlayersBtn.BackgroundColor3 = Color3.fromRGB(45,45,45)
+Environment.maxPlayersBtn.BorderSizePixel = 1
+Environment.maxPlayersBtn.BorderColor3 = Color3.fromRGB(0,0,0)
+Environment.maxPlayersBtn.ZIndex = 12
 
-maxPlayersBtn = Instance.new("TextButton")
-maxPlayersBtn.Parent = mainFrame
-maxPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-maxPlayersBtn.Size = UDim2.new(0, 65, 0, 30)
-maxPlayersBtn.Position = UDim2.new(0.5, -235, 0.5, -224)
-maxPlayersBtn.Text = "Ping ↑"
-maxPlayersBtn.Font = Enum.Font.GothamBold
-maxPlayersBtn.TextSize = 14
-maxPlayersBtn.TextColor3 = Color3.fromRGB(255,255,255)
-maxPlayersBtn.BackgroundColor3 = Color3.fromRGB(45,45,45)
-maxPlayersBtn.BorderSizePixel = 1
-maxPlayersBtn.BorderColor3 = Color3.fromRGB(0,0,0)
-maxPlayersBtn.ZIndex = 12
+Environment.maxCorner = Environment.InstanceNew("UICorner")
+Environment.maxCorner.Parent = Environment.maxPlayersBtn
+Environment.maxCorner.CornerRadius = UDim.new(0,8)
 
-maxCorner = Instance.new("UICorner")
-maxCorner.Parent = maxPlayersBtn
-maxCorner.CornerRadius = UDim.new(0,8)
-
-local clickSoundLow = Instance.new("Sound", lowPlayersBtn)
+local clickSoundLow = Environment.InstanceNew("Sound", Environment.lowPlayersBtn)
 clickSoundLow.SoundId = "rbxassetid://9120093264"
 clickSoundLow.Volume = 1
 clickSoundLow.PlayOnRemove = false
 
-local clickSoundMax = Instance.new("Sound", maxPlayersBtn)
+local clickSoundMax = Environment.InstanceNew("Sound", Environment.maxPlayersBtn)
 clickSoundMax.SoundId = "rbxassetid://9120093264"
 clickSoundMax.Volume = 1
 clickSoundMax.PlayOnRemove = false
 
+Environment.lowPlayersBtn.MouseButton1Click:Connect(function()
+    local soundOk, soundErr = pcall(function()
+        clickSoundLow:Play()
+    end)
+    if not soundOk then
+        warn("Failed to play click sound lowPlayers:", soundErr)
+    end
 
-lowPlayersBtn.MouseButton1Click:Connect(function()
-	local soundOk, soundErr = pcall(function()
-		clickSoundLow:Play()
-	end)
-	if not soundOk then
-		warn("Failed to play click sound lowPlayers:", soundErr)
-	end
-
-	local ok, err = pcall(function()
-		local source = isHistoryMode and historyServers or allServers
-		local sorted = sortServers(source, "lowPlayers")
-		updateServerList(sorted)
-	end)
-	if not ok then
-		warn("API error during lowPlayers. Please try again.", err)
-	end
+    local ok, err = pcall(function()
+        local source = Environment.isHistoryMode and Environment.historyServers or Environment.allServers
+        local sorted = Environment.sortServers(source, "lowPlayers")
+        Environment.updateServerList(sorted)
+    end)
+    if not ok then
+        warn("API error during lowPlayers. Please try again.", err)
+    end
 end)
 
-maxPlayersBtn.MouseButton1Click:Connect(function()
-	local soundOk, soundErr = pcall(function()
-		clickSoundMax:Play()
-	end)
-	if not soundOk then
-		warn("Failed to play click sound maxPlayers:", soundErr)
-	end
+Environment.maxPlayersBtn.MouseButton1Click:Connect(function()
+    local soundOk, soundErr = pcall(function()
+        clickSoundMax:Play()
+    end)
+    if not soundOk then
+        warn("Failed to play click sound maxPlayers:", soundErr)
+    end
 
-	local ok, err = pcall(function()
-		local source = isHistoryMode and historyServers or allServers
-		local sorted = sortServers(source, "maxPlayers")
-		updateServerList(sorted)
-	end)
-	if not ok then
-		warn("API error during MaxPlayers. Please try again.", err)
-	end
+    local ok, err = pcall(function()
+        local source = Environment.isHistoryMode and Environment.historyServers or Environment.allServers
+        local sorted = Environment.sortServers(source, "maxPlayers")
+        Environment.updateServerList(sorted)
+    end)
+    if not ok then
+        warn("API error during MaxPlayers. Please try again.", err)
+    end
 end)
+
 
 --------------------------------------------------------------------------------------------------------------------
 
@@ -2767,37 +2820,36 @@ end)
 --         (Button/Close)
 -- ════════════════════════════════════════
 
-local closeBtn = Instance.new("ImageButton", mainFrame)
-closeBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-closeBtn.Size = UDim2.new(0, 40, 0, 40)
-closeBtn.Position = UDim2.new(0.5, 298, 0.5, -220)
-closeBtn.Image = "http://www.roblox.com/asset/?id=138896199949173"
-closeBtn.BackgroundTransparency = 1
-closeBtn.ZIndex = 6
+Environment.closeBtn = Environment.InstanceNew("ImageButton", Environment.mainFrame)
+Environment.closeBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+Environment.closeBtn.Size = UDim2.new(0, 40, 0, 40)
+Environment.closeBtn.Position = UDim2.new(0.5, 298, 0.5, -220)
+Environment.closeBtn.Image = "http://www.roblox.com/asset/?id=138896199949173"
+Environment.closeBtn.BackgroundTransparency = 1
+Environment.closeBtn.ZIndex = 6
 
-local clickSoundClose = Instance.new("Sound")
-clickSoundClose.SoundId = "rbxassetid://9120093264"
-clickSoundClose.Volume = 1
-clickSoundClose.Parent = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui") 
+Environment.clickSoundClose = Environment.InstanceNew("Sound")
+Environment.clickSoundClose.SoundId = "rbxassetid://9120093264"
+Environment.clickSoundClose.Volume = 1
+Environment.clickSoundClose.Parent = Environment.Services.Players.LocalPlayer:WaitForChild("PlayerGui")
 
-closeBtn.MouseButton1Click:Connect(function()
-	local soundOk, soundErr = pcall(function()
-		clickSoundClose:Play()
-	end)
-	if not soundOk then
-		warn("Failed to play click sound closeBtn:", soundErr)
-	end
+Environment.closeBtn.MouseButton1Click:Connect(function()
+    local soundOk, soundErr = pcall(function()
+        Environment.clickSoundClose:Play()
+    end)
+    if not soundOk then
+        warn("Failed to play click sound closeBtn:", soundErr)
+    end
 
-	
-	task.delay(0.1, function()
-		pcall(function()
-			_G.SFD_LOADED = false
-			_G.SFD_CAN_RELOAD = true
-			if screenGui then
-				screenGui:Destroy()
-			end
-		end)
-	end)
+    task.delay(0.1, function()
+        pcall(function()
+            _G.SFD_LOADED = false
+            _G.SFD_CAN_RELOAD = true
+            if Environment.screenGui then
+                Environment.screenGui:Destroy()
+            end
+        end)
+    end)
 end)
 
 --------------------------------------------------------------------------------------------------------------------
@@ -2806,189 +2858,185 @@ end)
 --         (Button/Rejoin)
 -- ════════════════════════════════════════
 
-local langText = {
-	["fr"] = "Reconnexion au serveur...",
-	["en"] = "Reconnecting to server...",
-	["es"] = "Reconectando al servidor...",
-	["de"] = "Wiederverbindung zum Server...",
-	["it"] = "Riconnessione al server...",
-	["pt"] = "Reconectando ao servidor...",
-	["ru"] = "Переподключение к серверу...",
-	["zh"] = "正在重新连接服务器...",
-	["tr"] = "Sunucuya yeniden bağlanılıyor...",
-	["ja"] = "サーバーに再接続中...",
-	["ar"] = "إعادة الاتصال بالخادم...",
+Environment.langText = {
+    ["fr"] = "Reconnexion au serveur...",
+    ["en"] = "Reconnecting to server...",
+    ["es"] = "Reconectando al servidor...",
+    ["de"] = "Wiederverbindung zum Server...",
+    ["it"] = "Riconnessione al server...",
+    ["pt"] = "Reconectando ao servidor...",
+    ["ru"] = "Переподключение к серверу...",
+    ["zh"] = "正在重新连接服务器...",
+    ["tr"] = "Sunucuya yeniden bağlanılıyor...",
+    ["ja"] = "サーバーに再接続中...",
+    ["ar"] = "إعادة الاتصال بالخادم...",
 }
 
-local function getTranslatedMessage()
-
-	local tries = 0
-	while (not LocalizationService.RobloxLocaleId or #LocalizationService.RobloxLocaleId < 2) and tries < 20 do
-		tries = tries + 1
-		task.wait(0.05)
-	end
-	local langCode = (LocalizationService.RobloxLocaleId or "en"):sub(1, 2)
-	return langText[langCode] or langText["en"]
+Environment.getTranslatedMessage = function()
+    local tries = 0
+    while (not Environment.LocalizationService.RobloxLocaleId or #Environment.LocalizationService.RobloxLocaleId < 2) and tries < 20 do
+        tries = tries + 1
+        task.wait(0.05)
+    end
+    local langCode = (Environment.LocalizationService.RobloxLocaleId or "en"):sub(1, 2)
+    return Environment.langText[langCode] or Environment.langText["en"]
 end
 
+Environment.startTime = os.clock()
 
-local startTime = os.clock()
-
-
-local NotificationLib = {
-	_notifications = {},
-	_theme = {
-		primaryColor = Color3.fromRGB(30, 30, 30),
-		textColor = Color3.fromRGB(255, 255, 255),
-		font = Enum.Font.GothamSemibold,
-		cornerRadius = UDim.new(0, 8)
-	},
-	_settings = {
-		duration = 4,
-		position = "BottomRight",
-		maxNotifications = 5,
-		spacing = 12,
-		fadeTime = 0.28,
-		slideDistance = 18
-	},
-	_icons = {
-		info = "rbxassetid://9405926389"
-	}
+Environment.NotificationLib = {
+    _notifications = {},
+    _theme = {
+        primaryColor = Color3.fromRGB(30, 30, 30),
+        textColor = Color3.fromRGB(255, 255, 255),
+        font = Enum.Font.GothamSemibold,
+        cornerRadius = UDim.new(0, 8)
+    },
+    _settings = {
+        duration = 4,
+        position = "BottomRight",
+        maxNotifications = 5,
+        spacing = 12,
+        fadeTime = 0.28,
+        slideDistance = 18
+    },
+    _icons = {
+        info = "rbxassetid://9405926389"
+    }
 }
 
-function NotificationLib:_init()
-	if not self._container then
-		self._container = Instance.new("ScreenGui")
-		self._container.Name = "NotificationLibrary"
-		self._container.ResetOnSpawn = false
-		self._container.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-		self._container.Parent = game:GetService("CoreGui")
-	end
+function Environment.NotificationLib:_init()
+    if not self._container then
+        self._container = Environment.InstanceNew("ScreenGui")
+        self._container.Name = "NotificationLibrary"
+        self._container.ResetOnSpawn = false
+        self._container.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+        self._container.Parent = Environment.Services.CoreGui
+    end
 end
 
-function NotificationLib:_calculatePosition(index)
-	local spacing = self._settings.spacing
-	local height = 90
-	return UDim2.new(1, -24, 1, -24 - (index - 1) * (height + spacing))
+function Environment.NotificationLib:_calculatePosition(index)
+    local spacing = self._settings.spacing
+    local height = 90
+    return UDim2.new(1, -24, 1, -24 - (index - 1) * (height + spacing))
 end
 
-function NotificationLib:_animateOut(frame, callback)
-	local tween = TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
-		Position = frame.Position + UDim2.new(0, 0, 0, self._settings.slideDistance),
-		BackgroundTransparency = 1
-	})
-	tween:Play()
-	tween.Completed:Connect(function()
-		if frame and frame.Parent then frame:Destroy() end
-		if callback then callback() end
-	end)
+function Environment.NotificationLib:_animateOut(frame, callback)
+    local tween = Environment.TweenService:Create(frame, TweenInfo.new(self._settings.fadeTime, Enum.EasingStyle.Quad), {
+        Position = frame.Position + UDim2.new(0, 0, 0, self._settings.slideDistance),
+        BackgroundTransparency = 1
+    })
+    tween:Play()
+    tween.Completed:Connect(function()
+        if frame and frame.Parent then frame:Destroy() end
+        if callback then callback() end
+    end)
 end
 
-function NotificationLib:Notify(opt)
-	self:_init()
-	opt = opt or {}
-	local title = opt.Title or "Notification"
-	local message = opt.Message or ""
-	local duration = opt.Duration or self._settings.duration
+function Environment.NotificationLib:Notify(opt)
+    self:_init()
+    opt = opt or {}
+    local title = opt.Title or "Notification"
+    local message = opt.Message or ""
+    local duration = opt.Duration or self._settings.duration
 
-	local frame = Instance.new("Frame")
-	frame.BackgroundColor3 = self._theme.primaryColor
-	frame.Size = UDim2.new(0, 340, 0, 90)
-	frame.AnchorPoint = Vector2.new(1, 1)
-	frame.Position = self:_calculatePosition(#self._notifications + 1)
-	frame.Parent = self._container
-	Instance.new("UICorner", frame).CornerRadius = self._theme.cornerRadius
+    local frame = Environment.InstanceNew("Frame")
+    frame.BackgroundColor3 = self._theme.primaryColor
+    frame.Size = UDim2.new(0, 340, 0, 90)
+    frame.AnchorPoint = Vector2.new(1, 1)
+    frame.Position = self:_calculatePosition(#self._notifications + 1)
+    frame.Parent = self._container
+    Environment.InstanceNew("UICorner", frame).CornerRadius = self._theme.cornerRadius
 
-	local icon = Instance.new("ImageLabel", frame)
-	icon.Image = self._icons.info
-	icon.Size = UDim2.new(0, 28, 0, 28)
-	icon.Position = UDim2.new(0, 12, 0, 12)
-	icon.BackgroundTransparency = 1
+    local icon = Environment.InstanceNew("ImageLabel", frame)
+    icon.Image = self._icons.info
+    icon.Size = UDim2.new(0, 28, 0, 28)
+    icon.Position = UDim2.new(0, 12, 0, 12)
+    icon.BackgroundTransparency = 1
 
-	local titleLabel = Instance.new("TextLabel", frame)
-	titleLabel.Font = self._theme.font
-	titleLabel.TextColor3 = self._theme.textColor
-	titleLabel.TextSize = 16
-	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
-	titleLabel.Text = title
-	titleLabel.BackgroundTransparency = 1
-	titleLabel.Size = UDim2.new(1, -60, 0, 22)
-	titleLabel.Position = UDim2.new(0, 48, 0, 10)
+    local titleLabel = Environment.InstanceNew("TextLabel", frame)
+    titleLabel.Font = self._theme.font
+    titleLabel.TextColor3 = self._theme.textColor
+    titleLabel.TextSize = 16
+    titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+    titleLabel.Text = title
+    titleLabel.BackgroundTransparency = 1
+    titleLabel.Size = UDim2.new(1, -60, 0, 22)
+    titleLabel.Position = UDim2.new(0, 48, 0, 10)
 
-	local msgLabel = Instance.new("TextLabel", frame)
-	msgLabel.Font = Enum.Font.Gotham
-	msgLabel.TextColor3 = self._theme.textColor
-	msgLabel.TextSize = 14
-	msgLabel.TextWrapped = true
-	msgLabel.TextXAlignment = Enum.TextXAlignment.Left
-	msgLabel.Text = message
-	msgLabel.BackgroundTransparency = 1
-	msgLabel.Size = UDim2.new(1, -60, 0, 48)
-	msgLabel.Position = UDim2.new(0, 48, 0, 30)
+    local msgLabel = Environment.InstanceNew("TextLabel", frame)
+    msgLabel.Font = Enum.Font.Gotham
+    msgLabel.TextColor3 = self._theme.textColor
+    msgLabel.TextSize = 14
+    msgLabel.TextWrapped = true
+    msgLabel.TextXAlignment = Enum.TextXAlignment.Left
+    msgLabel.Text = message
+    msgLabel.BackgroundTransparency = 1
+    msgLabel.Size = UDim2.new(1, -60, 0, 48)
+    msgLabel.Position = UDim2.new(0, 48, 0, 30)
 
-	table.insert(self._notifications, frame)
+    table.insert(self._notifications, frame)
 
-	task.delay(duration, function()
-		if frame and frame.Parent then
-			self:_animateOut(frame, function()
-				for i, v in ipairs(self._notifications) do
-					if v == frame then table.remove(self._notifications, i); break end
-				end
-			end)
-		end
-	end)
+    task.delay(duration, function()
+        if frame and frame.Parent then
+            self:_animateOut(frame, function()
+                for i, v in ipairs(self._notifications) do
+                    if v == frame then table.remove(self._notifications, i); break end
+                end
+            end)
+        end
+    end)
 end
 
 task.wait(0.1)
 
-local SCRIPT_SOURCE_SERVER_FINDER_DELUXE = [=[
+Environment.SCRIPT_SOURCE_SERVER_FINDER_DELUXE = [=[
 loadstring(game:HttpGet("https://raw.githubusercontent.com/MaxproGlitcher/Server_Finder_Deluxe_Back_Up/refs/heads/main/.luau"))()
 ]=]
 
-local RejoinButton = Instance.new("ImageButton")
-RejoinButton.Parent = mainFrame
-RejoinButton.AnchorPoint = Vector2.new(0.5, 0.5)
-RejoinButton.Size = UDim2.new(0, 40, 0, 40)
-RejoinButton.Position = UDim2.new(0.5, 204, 0.5, -220)
-RejoinButton.Image = "rbxassetid://103864549538113"
-RejoinButton.BackgroundTransparency = 1
-RejoinButton.ZIndex = 12
+Environment.RejoinButton = Environment.InstanceNew("ImageButton")
+Environment.RejoinButton.Parent = Environment.mainFrame
+Environment.RejoinButton.AnchorPoint = Vector2.new(0.5, 0.5)
+Environment.RejoinButton.Size = UDim2.new(0, 40, 0, 40)
+Environment.RejoinButton.Position = UDim2.new(0.5, 204, 0.5, -220)
+Environment.RejoinButton.Image = "rbxassetid://103864549538113"
+Environment.RejoinButton.BackgroundTransparency = 1
+Environment.RejoinButton.ZIndex = 12
 
+Environment.clickSoundRejoin = Environment.InstanceNew("Sound", Environment.RejoinButton)
+Environment.clickSoundRejoin.SoundId = "rbxassetid://9120093264"
+Environment.clickSoundRejoin.Volume = 1
+Environment.clickSoundRejoin.PlayOnRemove = false
 
-local clickSoundRejoin = Instance.new("Sound", RejoinButton)
-clickSoundRejoin.SoundId = "rbxassetid://9120093264"
-clickSoundRejoin.Volume = 1
-clickSoundRejoin.PlayOnRemove = false
+Environment.RejoinButton.MouseButton1Click:Connect(function()
+    local soundOk, soundErr = pcall(function()
+        Environment.clickSoundRejoin:Play()
+    end)
+    if not soundOk then
+        warn("Failed to play click sound RejoinButton:", soundErr)
+    end
 
-RejoinButton.MouseButton1Click:Connect(function()
-	
-	local soundOk, soundErr = pcall(function()
-		clickSoundRejoin:Play()
-	end)
-	if not soundOk then
-		warn("Failed to play click sound RejoinButton:", soundErr)
-	end
+    local success, err = pcall(function()
+        Environment.NotificationLib:Notify({
+            Title = string.format("Time used: %.3f s", os.clock() - Environment.startTime),
+            Message = Environment.getTranslatedMessage(),
+            Type = "info",
+            Duration = 5
+        })
 
-	
-	local success, err = pcall(function()	
-		NotificationLib:Notify({
-			Title = string.format("Time used: %.3f s", os.clock() - startTime),
-			Message = getTranslatedMessage(),
-			Type = "info",
-			Duration = 5
-		})
+        queue_on_teleport(Environment.SCRIPT_SOURCE_SERVER_FINDER_DELUXE)
+        task.wait(1)
 
-		queue_on_teleport(SCRIPT_SOURCE_SERVER_FINDER_DELUXE)
-		task.wait(1)
+        Environment.Services.TeleportService:Teleport(
+            game.PlaceId,
+            Environment.Services.Players.LocalPlayer
+        )
+    end)
 
-		TeleportService:Teleport(game.PlaceId, LocalPlayer)
-	end)
-
-	if not success then
-		warn("An error occurred on the button rejoint button servers. Please try again", err)
-	end
+    if not success then
+        warn("An error occurred on the button rejoint button servers. Please try again", err)
+    end
 end)
-
 
 --------------------------------------------------------------------------------------------------------------------
 
@@ -2996,139 +3044,134 @@ end)
 --         (Resize Button/Code)
 -- ════════════════════════════════════════
 
+Environment.resizeButton = Environment.InstanceNew("ImageButton", Environment.mainFrame)
+Environment.resizeButton.AnchorPoint = Vector2.new(0.5, 0.5)
+Environment.resizeButton.Size = UDim2.new(0, 40, 0, 40)
+Environment.resizeButton.Position = UDim2.new(0.5, 157, 0.5, -220)
+Environment.resizeButton.Image = "http://www.roblox.com/asset/?id=92176830367195"
+Environment.resizeButton.BackgroundTransparency = 1
+Environment.resizeButton.ZIndex = 12
 
-local resizeButton = Instance.new("ImageButton", mainFrame)
-resizeButton.AnchorPoint = Vector2.new(0.5, 0.5)
-resizeButton.Size = UDim2.new(0, 40, 0, 40)
-resizeButton.Position = UDim2.new(0.5, 157, 0.5, -220)
-resizeButton.Image = "http://www.roblox.com/asset/?id=92176830367195"
-resizeButton.BackgroundTransparency = 1
-resizeButton.ZIndex = 12
+Environment.isSmall = true
 
-local isSmall = true 
+Environment.clickSoundResize = Environment.InstanceNew("Sound", Environment.resizeButton)
+Environment.clickSoundResize.SoundId = "rbxassetid://9120093264"
+Environment.clickSoundResize.Volume = 1
+Environment.clickSoundResize.PlayOnRemove = false
 
-local clickSoundResize = Instance.new("Sound", resizeButton)
-clickSoundResize.SoundId = "rbxassetid://9120093264"
-clickSoundResize.Volume = 1
-clickSoundResize.PlayOnRemove = false
+Environment.toggleGuiSize = function()
+    local soundOk, soundErr = pcall(function()
+        Environment.clickSoundResize:Play()
+    end)
+    if not soundOk then
+        warn("Failed to play click sound resizeButton:", soundErr)
+    end
 
-local function toggleGuiSize()
-	
-	local soundOk, soundErr = pcall(function()
-		clickSoundResize:Play()
-	end)
-	if not soundOk then
-		warn("Failed to play click sound resizeButton:", soundErr)
-	end
+    if Environment.isSmall then
 
-	 if isSmall then
-        
-        mainFrame.Size = UDim2.new(0, 650, 0, 500)
-        scrollFrame.Position = UDim2.new(0, 10, 0, 140)
-        scrollFrame.Size = UDim2.new(1, -20, 1, -150)
-    
-        headerFrame.Size = UDim2.new(1, -20, 0, 80)
-        headerFrame.Position = UDim2.new(0, 10, 0, 50)
+        Environment.mainFrame.Size = UDim2.new(0, 650, 0, 500)
+        Environment.scrollFrame.Position = UDim2.new(0, 10, 0, 140)
+        Environment.scrollFrame.Size = UDim2.new(1, -20, 1, -150)
 
-        if separator then
-            separator.Size = UDim2.new(1, -40, 0, 1)
-            separator.Position = UDim2.new(0, 20, 0, 134)
+        Environment.headerFrame.Size = UDim2.new(1, -20, 0, 80)
+        Environment.headerFrame.Position = UDim2.new(0, 10, 0, 50)
+
+        if Environment.separator then
+            Environment.separator.Size = UDim2.new(1, -40, 0, 1)
+            Environment.separator.Position = UDim2.new(0, 20, 0, 134)
         end
 
-        if refreshBtn then
-            refreshBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-            refreshBtn.Size = UDim2.new(0, 47, 0, 47)
-            refreshBtn.Position = UDim2.new(0.5, 250, 0.5, -220)
+        if Environment.refreshBtn then
+            Environment.refreshBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+            Environment.refreshBtn.Size = UDim2.new(0, 47, 0, 47)
+            Environment.refreshBtn.Position = UDim2.new(0.5, 250, 0.5, -220)
         end
 
-        if closeBtn then
-            closeBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-            closeBtn.Size = UDim2.new(0, 40, 0, 40)
-            closeBtn.Position = UDim2.new(0.5, 298, 0.5, -220)
+        if Environment.closeBtn then
+            Environment.closeBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+            Environment.closeBtn.Size = UDim2.new(0, 40, 0, 40)
+            Environment.closeBtn.Position = UDim2.new(0.5, 298, 0.5, -220)
         end
 
-        if resizeButton then
-            resizeButton.AnchorPoint = Vector2.new(0.5, 0.5)
-            resizeButton.Size = UDim2.new(0, 40, 0, 40)
-            resizeButton.Position = UDim2.new(0.5, 157, 0.5, -220)
+        if Environment.resizeButton then
+            Environment.resizeButton.AnchorPoint = Vector2.new(0.5, 0.5)
+            Environment.resizeButton.Size = UDim2.new(0, 40, 0, 40)
+            Environment.resizeButton.Position = UDim2.new(0.5, 157, 0.5, -220)
         end
 
-        if RejoinButton then
-            RejoinButton.AnchorPoint = Vector2.new(0.5, 0.5)
-            RejoinButton.Size = UDim2.new(0, 40, 0, 40)
-            RejoinButton.Position = UDim2.new(0.5, 204, 0.5, -220)
+        if Environment.RejoinButton then
+            Environment.RejoinButton.AnchorPoint = Vector2.new(0.5, 0.5)
+            Environment.RejoinButton.Size = UDim2.new(0, 40, 0, 40)
+            Environment.RejoinButton.Position = UDim2.new(0.5, 204, 0.5, -220)
         end
 
-        if lowPlayersBtn then
-            lowPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-            lowPlayersBtn.Size = UDim2.new(0, 65, 0, 30)
-            lowPlayersBtn.Position = UDim2.new(0.5, -165, 0.5, -224)
+        if Environment.lowPlayersBtn then
+            Environment.lowPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+            Environment.lowPlayersBtn.Size = UDim2.new(0, 65, 0, 30)
+            Environment.lowPlayersBtn.Position = UDim2.new(0.5, -165, 0.5, -224)
         end
 
-        if maxPlayersBtn then
-            maxPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-            maxPlayersBtn.Size = UDim2.new(0, 65, 0, 30)
-            maxPlayersBtn.Position = UDim2.new(0.5, -235, 0.5, -224)
+        if Environment.maxPlayersBtn then
+            Environment.maxPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+            Environment.maxPlayersBtn.Size = UDim2.new(0, 65, 0, 30)
+            Environment.maxPlayersBtn.Position = UDim2.new(0.5, -235, 0.5, -224)
         end
 
-		
-   
     else
-        
-        mainFrame.Size = UDim2.new(0, 575, 0, 390)
-        scrollFrame.Position = UDim2.new(0, 5, 0, 130)
-        scrollFrame.Size = UDim2.new(1, -10, 1, -135)
 
-        headerFrame.Size = UDim2.new(1, -10, 0, 80)
-        headerFrame.Position = UDim2.new(0, 5, 0, 40)
+        Environment.mainFrame.Size = UDim2.new(0, 575, 0, 390)
+        Environment.scrollFrame.Position = UDim2.new(0, 5, 0, 130)
+        Environment.scrollFrame.Size = UDim2.new(1, -10, 1, -135)
 
-        if separator then
-            separator.Size = UDim2.new(1, -30, 0, 1)
-            separator.Position = UDim2.new(0, 15, 0, 124)
+        Environment.headerFrame.Size = UDim2.new(1, -10, 0, 80)
+        Environment.headerFrame.Position = UDim2.new(0, 5, 0, 40)
+
+        if Environment.separator then
+            Environment.separator.Size = UDim2.new(1, -30, 0, 1)
+            Environment.separator.Position = UDim2.new(0, 15, 0, 124)
         end
 
-        if refreshBtn then
-            refreshBtn.Position = UDim2.new(0.5, 234, 0.5, -175)
-            refreshBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-            refreshBtn.Size = UDim2.new(0, 30, 0, 30)
+        if Environment.refreshBtn then
+            Environment.refreshBtn.Position = UDim2.new(0.5, 234, 0.5, -175)
+            Environment.refreshBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+            Environment.refreshBtn.Size = UDim2.new(0, 30, 0, 30)
         end
 
-        if closeBtn then
-            closeBtn.Position = UDim2.new(0.5, 265, 0.5, -175)
-            closeBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-            closeBtn.Size = UDim2.new(0, 25, 0, 25)
+        if Environment.closeBtn then
+            Environment.closeBtn.Position = UDim2.new(0.5, 265, 0.5, -175)
+            Environment.closeBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+            Environment.closeBtn.Size = UDim2.new(0, 25, 0, 25)
         end
 
-        if RejoinButton then
-            RejoinButton.AnchorPoint = Vector2.new(0.5, 0.5)
-            RejoinButton.Size = UDim2.new(0, 25, 0, 25)
-            RejoinButton.Position = UDim2.new(0.5, 204, 0.5, -175)
+        if Environment.RejoinButton then
+            Environment.RejoinButton.AnchorPoint = Vector2.new(0.5, 0.5)
+            Environment.RejoinButton.Size = UDim2.new(0, 25, 0, 25)
+            Environment.RejoinButton.Position = UDim2.new(0.5, 204, 0.5, -175)
         end
 
-        if maxPlayersBtn then
-            maxPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-            maxPlayersBtn.Size = UDim2.new(0, 49, 0, 24)
-            maxPlayersBtn.Position = UDim2.new(0, 77, 0, 20)
+        if Environment.maxPlayersBtn then
+            Environment.maxPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+            Environment.maxPlayersBtn.Size = UDim2.new(0, 49, 0, 24)
+            Environment.maxPlayersBtn.Position = UDim2.new(0, 77, 0, 20)
         end
 
-        if lowPlayersBtn then
-           lowPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
-           lowPlayersBtn.Size = UDim2.new(0, 49, 0, 24)
-           lowPlayersBtn.Position = UDim2.new(0, 133, 0, 20)
+        if Environment.lowPlayersBtn then
+            Environment.lowPlayersBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+            Environment.lowPlayersBtn.Size = UDim2.new(0, 49, 0, 24)
+            Environment.lowPlayersBtn.Position = UDim2.new(0, 133, 0, 20)
         end
 
-		
-        if resizeButton then
-            resizeButton.AnchorPoint = Vector2.new(0.5, 0.5)
-            resizeButton.Size = UDim2.new(0, 25, 0, 25)
-            resizeButton.Position = UDim2.new(0.5, 175, 0.5, -175)
+        if Environment.resizeButton then
+            Environment.resizeButton.AnchorPoint = Vector2.new(0.5, 0.5)
+            Environment.resizeButton.Size = UDim2.new(0, 25, 0, 25)
+            Environment.resizeButton.Position = UDim2.new(0.5, 175, 0.5, -175)
         end
     end
 
-    isSmall = not isSmall
+    Environment.isSmall = not Environment.isSmall
 end
 
-resizeButton.MouseButton1Click:Connect(toggleGuiSize)
+Environment.resizeButton.MouseButton1Click:Connect(Environment.toggleGuiSize)
 
 --------------------------------------------------------------------------------------------------------------------
 
@@ -3139,110 +3182,110 @@ resizeButton.MouseButton1Click:Connect(toggleGuiSize)
 -- ════════════════════════════════════════
 
 pcall(function()
-local Modules = {
-	Colors = {
-		["Grey"] = "254, 254, 254",
-		["Cyan"] = "33, 161, 163"
-	}
-}
+    Environment.Modules = {
+        Colors = {
+            ["Grey"] = "254, 254, 254",
+            ["Cyan"] = "33, 161, 163"
+        }
+    }
 
-Modules.ChangeColor = function() 
-	game:GetService("RunService").Heartbeat:Connect(function()
-		local console = game:GetService("CoreGui"):FindFirstChild("DevConsoleMaster")
-		if console then
-			for _, v in pairs(console:GetDescendants()) do
-				if v:IsA("TextLabel") then 
-					v.RichText = true 
-				end 
-			end
-		end
-	end)
-end
+    Environment.Modules.ChangeColor = function()
+        Environment.Services.RunService.Heartbeat:Connect(function()
+            local console = Environment.Services.CoreGui:FindFirstChild("DevConsoleMaster")
+            if console then
+                for _, v in pairs(console:GetDescendants()) do
+                    if v:IsA("TextLabel") then
+                        v.RichText = true
+                    end
+                end
+            end
+        end)
+    end
 
-Modules.print = function(color, text, size)
-	if not Modules.Colors[color] then 
-		warn("Color was not found!")
-		return 
-	end 
+    Environment.Modules.print = function(color, text, size)
+        if not Environment.Modules.Colors[color] then
+            warn("Color was not found!")
+            return
+        end
 
-	local Text = '<font color="rgb(' .. Modules.Colors[color] .. ')"'
-	if size then
-		Text = Text .. ' size="' .. tostring(size) .. '"'
-	end
-	Text = Text .. '>' .. tostring(text) .. '</font>'
-	print(Text)
-end
+        local Text = '<font color="rgb(' .. Environment.Modules.Colors[color] .. ')"'
+        if size then
+            Text = Text .. ' size="' .. tostring(size) .. '"'
+        end
+        Text = Text .. '>' .. tostring(text) .. '</font>'
+        print(Text)
+    end
 
-local version = "8.5"
+    Environment.version = "8.6"
 
-local translations = {
-	["fr"] = {
-		line = "-------------------------------------------------------------------------------------",
-		executed = "Script Server Finder Deluxe lancé !!!",
-		contact = "Si vous avez un problème avec le script, contactez maxproglitcher sur Discord.",
-	},
-	["en"] = {
-		line = "-------------------------------------------------------------------------------------",
-		executed = "Script Server Finder Deluxe is executed !!!",
-		contact = "If you have a problem with the script, contact maxproglitcher on Discord.",
-	},
-	["es"] = {
-		line = "-------------------------------------------------------------------------------------",
-		executed = "¡Script Server Finder Deluxe ejecutado!",
-		contact = "Si tienes un problema con el script, contacta a maxproglitcher en Discord.",
-	},
-	["de"] = {
-		line = "-------------------------------------------------------------------------------------",
-		executed = "Script Server Finder Deluxe wurde ausgeführt!",
-		contact = "Bei Problemen mit dem Skript kontaktiere maxproglitcher auf Discord.",
-	},
-	["it"] = {
-		line = "-------------------------------------------------------------------------------------",
-		executed = "Script Server Finder Deluxe eseguito!",
-		contact = "Se hai problemi con lo script, contatta maxproglitcher su Discord.",
-	},
-	["pt"] = {
-		line = "-------------------------------------------------------------------------------------",
-		executed = "Script Server Finder Deluxe executado!",
-		contact = "Se você tiver problemas com o script, contate maxproglitcher no Discord.",
-	},
-	["ru"] = {
-		line = "-------------------------------------------------------------------------------------",
-		executed = "Скрипт Server Finder Deluxe запущен!",
-		contact = "Если у вас есть проблемы со скриптом, свяжитесь с maxproglitcher в Discord.",
-	},
-	["zh"] = {
-		line = "-------------------------------------------------------------------------------------",
-		executed = "脚本 Server Finder Deluxe 已执行！",
-		contact = "如果您遇到脚本问题，请在 Discord 上联系 maxproglitcher。",
-	},
-	["tr"] = {
-		line = "-------------------------------------------------------------------------------------",
-		executed = "Script Server Finder Deluxe çalıştırıldı!",
-		contact = "Script ile ilgili bir sorun yaşarsanız, Discord üzerinden maxproglitcher ile iletişime geçin.",
-	},
-	["ja"] = {
-		line = "-------------------------------------------------------------------------------------",
-		executed = "スクリプト Server Finder Deluxe を実行しました！",
-		contact = "スクリプトに問題がある場合は、Discord で maxproglitcher に連絡してください。",
-	},
-	["ar"] = {
-		line = "-------------------------------------------------------------------------------------",
-		executed = "تم تنفيذ سكربت Server Finder Deluxe!",
-		contact = "إذا واجهت مشكلة في السكربت، تواصل مع maxproglitcher على ديسكورد.",
-	}
-}
+    Environment.translations = {
+        ["fr"] = {
+            line = "-------------------------------------------------------------------------------------",
+            executed = "Script Server Finder Deluxe lancé !!!",
+            contact = "Si vous avez un problème avec le script, contactez maxproglitcher sur Discord.",
+        },
+        ["en"] = {
+            line = "-------------------------------------------------------------------------------------",
+            executed = "Script Server Finder Deluxe is executed !!!",
+            contact = "If you have a problem with the script, contact maxproglitcher on Discord.",
+        },
+        ["es"] = {
+            line = "-------------------------------------------------------------------------------------",
+            executed = "¡Script Server Finder Deluxe ejecutado!",
+            contact = "Si tienes un problema con el script, contacta a maxproglitcher en Discord.",
+        },
+        ["de"] = {
+            line = "-------------------------------------------------------------------------------------",
+            executed = "Script Server Finder Deluxe wurde ausgeführt!",
+            contact = "Bei Problemen mit dem Skript kontaktiere maxproglitcher auf Discord.",
+        },
+        ["it"] = {
+            line = "-------------------------------------------------------------------------------------",
+            executed = "Script Server Finder Deluxe eseguito!",
+            contact = "Se hai problemi con lo script, contatta maxproglitcher su Discord.",
+        },
+        ["pt"] = {
+            line = "-------------------------------------------------------------------------------------",
+            executed = "Script Server Finder Deluxe executado!",
+            contact = "Se você tiver problemas com o script, contate maxproglitcher no Discord.",
+        },
+        ["ru"] = {
+            line = "-------------------------------------------------------------------------------------",
+            executed = "Скрипт Server Finder Deluxe запущен!",
+            contact = "Если у вас есть проблемы со скриптом, свяжитесь с maxproglitcher в Discord.",
+        },
+        ["zh"] = {
+            line = "-------------------------------------------------------------------------------------",
+            executed = "脚本 Server Finder Deluxe 已执行！",
+            contact = "如果您遇到脚本问题，请在 Discord 上联系 maxproglitcher。",
+        },
+        ["tr"] = {
+            line = "-------------------------------------------------------------------------------------",
+            executed = "Script Server Finder Deluxe çalıştırıldı!",
+            contact = "Script ile ilgili bir sorun yaşarsanız, Discord üzerinden maxproglitcher ile iletişime geçin.",
+        },
+        ["ja"] = {
+            line = "-------------------------------------------------------------------------------------",
+            executed = "スクリプト Server Finder Deluxe を実行しました！",
+            contact = "スクリプトに問題がある場合は、Discord で maxproglitcher に連絡してください。",
+        },
+        ["ar"] = {
+            line = "-------------------------------------------------------------------------------------",
+            executed = "تم تنفيذ سكربت Server Finder Deluxe!",
+            contact = "إذا واجهت مشكلة في السكربت، تواصل مع maxproglitcher على ديسكورد.",
+        }
+    }
 
+    Environment.langCode = Environment.LocalizationService.RobloxLocaleId:lower():match("^([a-z][a-z])") or "en"
+    Environment.msg = Environment.translations[Environment.langCode] or Environment.translations["en"]
 
-local langCode = game:GetService("LocalizationService").RobloxLocaleId:lower():match("^([a-z][a-z])") or "en"
-local msg = translations[langCode] or translations["en"]
-
-Modules.ChangeColor()
-Modules.print("Grey", msg.line, 20)
-Modules.print("Grey", msg.executed, 20)
-Modules.print("Grey", "Version "..version, 20)
-Modules.print("Grey", msg.line, 20)
-Modules.print("Grey", msg.contact, 20)
-Modules.print("Grey", msg.line, 20)
+    Environment.Modules.ChangeColor()
+    Environment.Modules.print("Grey", Environment.msg.line, 20)
+    Environment.Modules.print("Grey", Environment.msg.executed, 20)
+    Environment.Modules.print("Grey", "Version " .. Environment.version, 20)
+    Environment.Modules.print("Grey", Environment.msg.line, 20)
+    Environment.Modules.print("Grey", Environment.msg.contact, 20)
+    Environment.Modules.print("Grey", Environment.msg.line, 20)
 end)
+
 --------------------------------------------------------------------------------------------------------------------
