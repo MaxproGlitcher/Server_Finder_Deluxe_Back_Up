@@ -16,7 +16,7 @@
 
 -- Server Finder Deluxe® – Developed by MaxproGlitcher.
 
--- © 2026 MaxproGlitcher. All rights reserved.
+-- © 2027 MaxproGlitcher. All rights reserved.
 
 -- Official version Back Up only.
    
